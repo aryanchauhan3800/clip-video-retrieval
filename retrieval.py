@@ -38,19 +38,25 @@ def videos_in(folder):
 
 
 def decoded_frames(path):
-    """Timestamps are relative to the first displayed frame, including for VFR."""
+    """Use the container's video start when available, else the first displayed PTS."""
     with av.open(str(path)) as container:
         stream = container.streams.video[0]
         stream.thread_type = "AUTO"
-        start = None
+        start = (stream.start_time * stream.time_base
+                 if stream.start_time is not None else None)
+        decoded = False
         for frame in container.decode(stream):
             if frame.pts is None:
                 raise ValueError(f"Missing timestamp in {path.name}")
             pts = frame.pts * frame.time_base
             if start is None:
                 start = pts
+            # Ignore pre-roll samples before the declared presentation origin.
+            if pts < start:
+                continue
+            decoded = True
             yield pts - start, frame
-        if start is None:
+        if not decoded:
             raise ValueError(f"No decoded frames in {path.name}")
 
 
@@ -125,8 +131,11 @@ class Index:
     def best(self, query_id, vector):
         scores = self.vectors @ vector
         i = int(np.argmax(scores))
+        return self.answer(query_id, i, scores[i])
+
+    def answer(self, query_id, i, score):
         return {"id": query_id, "status": "FOUND", "video_id": str(self.ids[i]),
-                "time_s": round(float(self.times[i]), 6), "score": round(float(scores[i]), 6)}
+                "time_s": round(float(self.times[i]), 6), "score": round(float(score), 6)}
 
 
 def build_index(folder, encoder, fps=2, batch_size=16):

@@ -8,6 +8,7 @@ from statistics import median
 from time import perf_counter
 
 from retrieval import MODEL, REVISION, Encoder, Index, build_index, target_clause
+from temporal import ordered_best, parse_order
 
 
 def read_queries(path):
@@ -21,12 +22,16 @@ def read_queries(path):
     return queries
 
 
-def search(index, queries, encoder, full_query=False):
+def search(index, queries, encoder, mode="temporal", trace=None):
     results, latency_ms = [], []
     for q in queries:
         start = perf_counter()
-        text = q["text"] if full_query else target_clause(q["text"])
-        results.append(index.best(q["id"], encoder.text(text)))
+        order = parse_order(q["text"]) if mode == "temporal" else None
+        if order:
+            results.append(ordered_best(index, q["id"], order, encoder, trace))
+        else:
+            text = target_clause(q["text"]) if mode == "action" else q["text"]
+            results.append(index.best(q["id"], encoder.text(text)))
         latency_ms.append(1000 * (perf_counter() - start))
     return results, latency_ms
 
@@ -41,7 +46,12 @@ def main():
     find = commands.add_parser("search")
     find.add_argument("--index", type=Path, required=True)
     find.add_argument("--queries", type=Path, required=True)
-    find.add_argument("--full-query", action="store_true", help="Use the original CLIP baseline")
+    modes = find.add_mutually_exclusive_group()
+    modes.add_argument("--full-query", dest="mode", action="store_const", const="full",
+                       help="Use the original CLIP baseline")
+    modes.add_argument("--action-only", dest="mode", action="store_const", const="action",
+                       help="Use the earlier baseline that drops the time condition")
+    find.set_defaults(mode="temporal")
     find.add_argument("--benchmark-runs", type=int, default=0,
                       help="Repeat the query list N times after the initial pass for timing")
     for cmd in (build, find):
@@ -67,18 +77,21 @@ def main():
         queries = read_queries(args.queries)
         index = Index.load(args.index)
         encoder = Encoder(args.device)
-        answers, times = search(index, queries, encoder, args.full_query)
+        trace = []
+        answers, times = search(index, queries, encoder, args.mode, trace)
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(answers, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-        stats = dict(queries=len(queries), full_query=args.full_query,
+        stats = dict(queries=len(queries), mode=args.mode, temporal_checks=trace,
                      first_pass_ms=[round(t, 3) for t in times])
         warm = []
         for _ in range(args.benchmark_runs):
-            _, times = search(index, queries, encoder, args.full_query)
+            _, times = search(index, queries, encoder, args.mode)
             warm.extend(times)
         if warm:
+            per_query = [round(median(warm[i::len(queries)]), 3) for i in range(len(queries))]
             stats.update(warm_queries=len(warm), median_ms=round(median(warm), 3),
-                         mean_ms=round(sum(warm) / len(warm), 3))
+                         mean_ms=round(sum(warm) / len(warm), 3),
+                         median_ms_in_query_order=per_query)
     stats.update(model=MODEL, revision=REVISION, device=encoder.device)
     print(json.dumps(stats, indent=2), file=sys.stderr)
 

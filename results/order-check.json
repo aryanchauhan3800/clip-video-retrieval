@@ -4,13 +4,13 @@
     "status": "FOUND",
     "video_id": "V2",
     "time_s": 49.0,
-    "score": 0.234407
+    "score": 0.239431
   },
   {
     "id": "before",
     "status": "FOUND",
     "video_id": "V2",
-    "time_s": 49.0,
-    "score": 0.234407
+    "time_s": 12.5,
+    "score": 0.221372
   }
 ]

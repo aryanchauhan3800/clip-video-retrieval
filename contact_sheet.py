@@ -71,7 +71,7 @@ def render(folder, queries, answers):
         draw.text((26, y + 61), f"{video}   /   {t:g} s", font=font(32, True), fill=ink)
         draw.multiline_text((26, y + 132), wrap(q["text"], body, 336), font=body,
                             spacing=9, fill=ink)
-        draw.text((26, y + 350), f"Cosine score    {answer['score']:.4f}",
+        draw.text((26, y + 350), f"Ranking score    {answer['score']:.4f}",
                   font=font(20), fill=muted)
         draw.line((26, y + 412, 1096, y + 412), fill="#c6d4d0", width=2)
     draw.text((26, height - 19), "MEVA   /   Kitware and IARPA   /   CC BY 4.0   /   "

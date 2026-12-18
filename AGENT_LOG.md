@@ -6,4 +6,12 @@
 
 **Decision.** Keep the disk index and the exact cosine search. Inspection revealed that full-query CLIP returned a bus for the pedestrian question. Retain that result for comparison, use the requested action for single-frame scoring and document the outstanding event-order limitation.
 
-**Follow-up check.** Codex changed only “after” to “before” in a separate copy of Q05. Both searches returned V2 at 49.0 s with the same score, 0.234407. The [case study](README.md#q05-case-study) separates this observed limitation from the proposed Stage 4 approach. The original queries and answers are unchanged.
+**Follow-up check.** Codex changed only “after” to “before” in a separate copy of Q05. Both searches returned V2 at 49.0 s with the same score, 0.234407. That result is retained in [the action-only control](results/order-action-only.json).
+
+## Temporal search revision
+
+**Instruction.** Use the existing embeddings to solve Q05 dynamically and measure the effect of the sampling rate and time constraints.
+
+**Verification.** Codex recorded 20 labeled queries before running them. At 2 fps the new search matched 18 windows compared with 12 for the earlier rule. All three order pairs passed. In a replay with the same pedestrian on both sides of the crossings, the first rule returned 1 s twice. Temporal search selected 1 s and 61 s. The original reversed prompt had no clear earlier walking event, so its 12.5 s result counts as a false match. The 14 offline tests passed.
+
+**Decision.** Keep 2 fps for half-second sampling and retain both controls. Report the heuristic interval boundaries and the remaining failure on absent targets. The time windows belong to evaluation only.

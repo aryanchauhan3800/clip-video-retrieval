@@ -1,0 +1,456 @@
+[
+  {
+    "index": {
+      "fps": 1,
+      "batch_size": 16,
+      "frames": 120,
+      "per_video": {
+        "V1": 60,
+        "V2": 60
+      },
+      "index_bytes": 249436,
+      "model_load_s": 5.739,
+      "index_s": 7.162,
+      "total_s": 12.9,
+      "model": "openai/clip-vit-base-patch32",
+      "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "device": "mps"
+    },
+    "comparisons": [
+      {
+        "fps": 1,
+        "mode": "full",
+        "hits": 11,
+        "scenes": 8,
+        "order": 3,
+        "pairs": 0,
+        "fallbacks": 0
+      },
+      {
+        "fps": 1,
+        "mode": "action",
+        "hits": 13,
+        "scenes": 8,
+        "order": 5,
+        "pairs": 0,
+        "fallbacks": 0
+      },
+      {
+        "fps": 1,
+        "mode": "temporal",
+        "hits": 18,
+        "scenes": 8,
+        "order": 10,
+        "pairs": 3,
+        "fallbacks": 0
+      }
+    ],
+    "supplied": [
+      {
+        "id": "Q01",
+        "status": "FOUND",
+        "video_id": "V1",
+        "time_s": 15.0,
+        "score": 0.262005
+      },
+      {
+        "id": "Q02",
+        "status": "FOUND",
+        "video_id": "V2",
+        "time_s": 19.0,
+        "score": 0.319821
+      },
+      {
+        "id": "Q03",
+        "status": "FOUND",
+        "video_id": "V2",
+        "time_s": 31.0,
+        "score": 0.275979
+      },
+      {
+        "id": "Q04",
+        "status": "FOUND",
+        "video_id": "V1",
+        "time_s": 27.0,
+        "score": 0.250953
+      },
+      {
+        "id": "Q05",
+        "status": "FOUND",
+        "video_id": "V2",
+        "time_s": 49.0,
+        "score": 0.2401
+      }
+    ],
+    "order_checks": [
+      {
+        "id": "Q05",
+        "target": "Show a pedestrian walking left across the foreground",
+        "relation": "after",
+        "references": [
+          "bus",
+          "bicycle"
+        ],
+        "video_id": "V2",
+        "events": [
+          {
+            "start_s": 13.0,
+            "peak_s": 19.0,
+            "end_s": 23.0,
+            "peak_score": 0.2834259867668152
+          },
+          {
+            "start_s": 29.0,
+            "peak_s": 31.0,
+            "end_s": 35.0,
+            "peak_score": 0.23093247413635254
+          }
+        ],
+        "fallback": false,
+        "eligible_s": [
+          38.0,
+          59.0
+        ],
+        "chosen_s": 49.0,
+        "target_score": 0.23440656065940857
+      }
+    ]
+  },
+  {
+    "index": {
+      "fps": 2,
+      "batch_size": 16,
+      "frames": 240,
+      "per_video": {
+        "V1": 120,
+        "V2": 120
+      },
+      "index_bytes": 497116,
+      "model_load_s": 4.396,
+      "index_s": 8.583,
+      "total_s": 12.979,
+      "model": "openai/clip-vit-base-patch32",
+      "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "device": "mps"
+    },
+    "comparisons": [
+      {
+        "fps": 2,
+        "mode": "full",
+        "hits": 10,
+        "scenes": 8,
+        "order": 2,
+        "pairs": 0,
+        "fallbacks": 0
+      },
+      {
+        "fps": 2,
+        "mode": "action",
+        "hits": 12,
+        "scenes": 8,
+        "order": 4,
+        "pairs": 0,
+        "fallbacks": 0
+      },
+      {
+        "fps": 2,
+        "mode": "temporal",
+        "hits": 18,
+        "scenes": 8,
+        "order": 10,
+        "pairs": 3,
+        "fallbacks": 0
+      }
+    ],
+    "supplied": [
+      {
+        "id": "Q01",
+        "status": "FOUND",
+        "video_id": "V1",
+        "time_s": 14.5,
+        "score": 0.263689
+      },
+      {
+        "id": "Q02",
+        "status": "FOUND",
+        "video_id": "V2",
+        "time_s": 17.5,
+        "score": 0.320653
+      },
+      {
+        "id": "Q03",
+        "status": "FOUND",
+        "video_id": "V2",
+        "time_s": 30.5,
+        "score": 0.283729
+      },
+      {
+        "id": "Q04",
+        "status": "FOUND",
+        "video_id": "V1",
+        "time_s": 25.5,
+        "score": 0.251987
+      },
+      {
+        "id": "Q05",
+        "status": "FOUND",
+        "video_id": "V2",
+        "time_s": 49.0,
+        "score": 0.239431
+      }
+    ],
+    "order_checks": [
+      {
+        "id": "Q05",
+        "target": "Show a pedestrian walking left across the foreground",
+        "relation": "after",
+        "references": [
+          "bus",
+          "bicycle"
+        ],
+        "video_id": "V2",
+        "events": [
+          {
+            "start_s": 13.5,
+            "peak_s": 17.0,
+            "end_s": 23.0,
+            "peak_score": 0.2816222235560417
+          },
+          {
+            "start_s": 28.5,
+            "peak_s": 31.0,
+            "end_s": 35.5,
+            "peak_score": 0.2273843064904213
+          }
+        ],
+        "fallback": false,
+        "eligible_s": [
+          38.5,
+          59.5
+        ],
+        "chosen_s": 49.0,
+        "target_score": 0.23440656065940857
+      }
+    ],
+    "replay": {
+      "action": {
+        "answers": [
+          {
+            "id": "after",
+            "status": "FOUND",
+            "video_id": "replay",
+            "time_s": 1.0,
+            "score": 0.234407
+          },
+          {
+            "id": "before",
+            "status": "FOUND",
+            "video_id": "replay",
+            "time_s": 1.0,
+            "score": 0.234407
+          }
+        ],
+        "checks": []
+      },
+      "temporal": {
+        "answers": [
+          {
+            "id": "after",
+            "status": "FOUND",
+            "video_id": "replay",
+            "time_s": 61.0,
+            "score": 0.239431
+          },
+          {
+            "id": "before",
+            "status": "FOUND",
+            "video_id": "replay",
+            "time_s": 1.0,
+            "score": 0.239431
+          }
+        ],
+        "checks": [
+          {
+            "id": "after",
+            "target": "Show a pedestrian walking left across the foreground",
+            "relation": "after",
+            "references": [
+              "bus",
+              "bicycle"
+            ],
+            "video_id": "replay",
+            "events": [
+              {
+                "start_s": 25.5,
+                "peak_s": 29.0,
+                "end_s": 35.0,
+                "peak_score": 0.2816222161054611
+              },
+              {
+                "start_s": 40.5,
+                "peak_s": 43.0,
+                "end_s": 47.5,
+                "peak_score": 0.2273843139410019
+              }
+            ],
+            "fallback": false,
+            "eligible_s": [
+              50.5,
+              71.5
+            ],
+            "chosen_s": 61.0,
+            "target_score": 0.23440656065940857
+          },
+          {
+            "id": "before",
+            "target": "Show a pedestrian walking left across the foreground",
+            "relation": "before",
+            "references": [
+              "bus",
+              "bicycle"
+            ],
+            "video_id": "replay",
+            "events": [
+              {
+                "start_s": 25.5,
+                "peak_s": 29.0,
+                "end_s": 35.0,
+                "peak_score": 0.2816222161054611
+              },
+              {
+                "start_s": 40.5,
+                "peak_s": 43.0,
+                "end_s": 47.5,
+                "peak_score": 0.2273843139410019
+              }
+            ],
+            "fallback": false,
+            "eligible_s": [
+              0.0,
+              25.0
+            ],
+            "chosen_s": 1.0,
+            "target_score": 0.23440656065940857
+          }
+        ]
+      }
+    }
+  },
+  {
+    "index": {
+      "fps": 4,
+      "batch_size": 16,
+      "frames": 480,
+      "per_video": {
+        "V1": 240,
+        "V2": 240
+      },
+      "index_bytes": 992476,
+      "model_load_s": 3.899,
+      "index_s": 11.486,
+      "total_s": 15.385,
+      "model": "openai/clip-vit-base-patch32",
+      "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "device": "mps"
+    },
+    "comparisons": [
+      {
+        "fps": 4,
+        "mode": "full",
+        "hits": 8,
+        "scenes": 6,
+        "order": 2,
+        "pairs": 0,
+        "fallbacks": 0
+      },
+      {
+        "fps": 4,
+        "mode": "action",
+        "hits": 10,
+        "scenes": 6,
+        "order": 4,
+        "pairs": 0,
+        "fallbacks": 0
+      },
+      {
+        "fps": 4,
+        "mode": "temporal",
+        "hits": 15,
+        "scenes": 6,
+        "order": 9,
+        "pairs": 2,
+        "fallbacks": 0
+      }
+    ],
+    "supplied": [
+      {
+        "id": "Q01",
+        "status": "FOUND",
+        "video_id": "V1",
+        "time_s": 14.5,
+        "score": 0.263689
+      },
+      {
+        "id": "Q02",
+        "status": "FOUND",
+        "video_id": "V2",
+        "time_s": 17.266667,
+        "score": 0.322359
+      },
+      {
+        "id": "Q03",
+        "status": "FOUND",
+        "video_id": "V2",
+        "time_s": 30.266667,
+        "score": 0.287073
+      },
+      {
+        "id": "Q04",
+        "status": "FOUND",
+        "video_id": "V1",
+        "time_s": 25.5,
+        "score": 0.251987
+      },
+      {
+        "id": "Q05",
+        "status": "FOUND",
+        "video_id": "V2",
+        "time_s": 49.0,
+        "score": 0.239244
+      }
+    ],
+    "order_checks": [
+      {
+        "id": "Q05",
+        "target": "Show a pedestrian walking left across the foreground",
+        "relation": "after",
+        "references": [
+          "bus",
+          "bicycle"
+        ],
+        "video_id": "V2",
+        "events": [
+          {
+            "start_s": 13.5,
+            "peak_s": 17.0,
+            "end_s": 23.266666666666666,
+            "peak_score": 0.2809270489960909
+          },
+          {
+            "start_s": 28.5,
+            "peak_s": 30.5,
+            "end_s": 35.766666666666666,
+            "peak_score": 0.2265847409144044
+          }
+        ],
+        "fallback": false,
+        "eligible_s": [
+          38.766666666666666,
+          59.766666666666666
+        ],
+        "chosen_s": 49.0,
+        "target_score": 0.23440656065940857
+      }
+    ]
+  }
+]
