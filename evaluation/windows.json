@@ -1,0 +1,22 @@
+[
+  {"id":"S01","text":"Rows of seats in a lobby with bright glass doors.","video":"V1","windows":[[0,60]]},
+  {"id":"S02","text":"A person in a light hoodie sitting on a dark bench.","video":"V1","windows":[[0,60]]},
+  {"id":"S03","text":"An ATM machine beside a service window.","video":"V1","windows":[[0,60]]},
+  {"id":"S04","text":"A dark coat with a fur hood moving through the middle aisle toward the left wall.","video":"V1","windows":[[0,5.5]]},
+  {"id":"S05","text":"A child in pink leggings is walking across the waiting room.","video":"V1","windows":[[4,9],[10,14],[55,60]]},
+  {"id":"S06","text":"A car park with grass and a line of parked vehicles.","video":"V2","windows":[[0,60]]},
+  {"id":"S07","text":"The bus passes the dark blue SUV in the parking lot.","video":"V2","windows":[[14.5,20.5]]},
+  {"id":"S08","text":"A cyclist in the lot is visible riding toward the right.","video":"V2","windows":[[30.5,36],[37,38.5]]},
+  {"id":"S09","text":"A walker in dark clothing in the foreground to the left of the red SUV.","video":"V2","windows":[[46,60]]},
+  {"id":"S10","text":"A coach is partly outside the right edge as it drives out of the foreground.","video":"V2","windows":[[21,24]]},
+  {"id":"T01","text":"Show the parked cars before the bus passes.","video":"V2","windows":[[0,12.5]]},
+  {"id":"T02","text":"Show the parked cars after the bus passes.","video":"V2","windows":[[24,60]]},
+  {"id":"T03","text":"Show the red SUV before the bicycle crosses.","video":"V2","windows":[[0,27.5]]},
+  {"id":"T04","text":"Show the red SUV after the bicycle crosses.","video":"V2","windows":[[38.5,60]]},
+  {"id":"T05","text":"Find a cyclist after the white bus leaves.","video":"V2","windows":[[28.5,36],[37,38.5]]},
+  {"id":"T06","text":"Before the cyclist appears, show the white bus passing in front of the cars.","video":"V2","windows":[[13,23.5]]},
+  {"id":"T07","text":"Once the bicycle disappears, find the person walking across the parking lot.","video":"V2","windows":[[39.5,41.5],[46,60]]},
+  {"id":"T08","text":"Show the blue SUV before the bus and bicycle appear.","video":"V2","windows":[[0,12.5]]},
+  {"id":"T09","text":"Show the blue SUV after the bus and bicycle leave.","video":"V2","windows":[[38.5,60]]},
+  {"id":"T10","text":"Find a cyclist before the pedestrian crosses the foreground.","video":"V2","windows":[[28.5,36],[37,38.5]]}
+]
