@@ -1,0 +1,87 @@
+"""Command line for indexing MP4s and querying the saved frame embeddings."""
+import argparse
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+from statistics import median
+from time import perf_counter
+
+from retrieval import MODEL, REVISION, Encoder, Index, build_index, target_clause
+
+
+def read_queries(path):
+    queries = json.loads(path.read_text(encoding="utf-8-sig"))
+    if not isinstance(queries, list):
+        raise ValueError("Expected a JSON list of queries")
+    for q in queries:
+        if (not isinstance(q, dict) or "id" not in q
+                or not isinstance(q.get("text"), str) or not q["text"].strip()):
+            raise ValueError("Each query needs an id and nonempty text")
+    return queries
+
+
+def search(index, queries, encoder, full_query=False):
+    results, latency_ms = [], []
+    for q in queries:
+        start = perf_counter()
+        text = q["text"] if full_query else target_clause(q["text"])
+        results.append(index.best(q["id"], encoder.text(text)))
+        latency_ms.append(1000 * (perf_counter() - start))
+    return results, latency_ms
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    build = commands.add_parser("index")
+    build.add_argument("--videos", type=Path, required=True)
+    build.add_argument("--fps", type=int, default=2)
+    build.add_argument("--batch-size", type=int, default=16)
+    find = commands.add_parser("search")
+    find.add_argument("--index", type=Path, required=True)
+    find.add_argument("--queries", type=Path, required=True)
+    find.add_argument("--full-query", action="store_true", help="Use the original CLIP baseline")
+    find.add_argument("--benchmark-runs", type=int, default=0,
+                      help="Repeat the query list N times after the initial pass for timing")
+    for cmd in (build, find):
+        cmd.add_argument("--out", type=Path, required=True)
+        cmd.add_argument("--device", choices=["auto", "cpu", "mps", "cuda"], default="auto")
+    args = parser.parse_args()
+    if args.command == "index":
+        if min(args.fps, args.batch_size) <= 0:
+            parser.error("fps and batch size must be positive")
+        start = perf_counter()
+        encoder = Encoder(args.device)
+        loaded = perf_counter()
+        index = build_index(args.videos, encoder, args.fps, args.batch_size)
+        size = index.save(args.out)
+        end = perf_counter()
+        stats = dict(fps=args.fps, batch_size=args.batch_size, frames=len(index.ids),
+                     per_video=dict(Counter(index.ids.tolist())), index_bytes=size,
+                     model_load_s=round(loaded - start, 3), index_s=round(end - loaded, 3),
+                     total_s=round(end - start, 3))
+    else:
+        if args.benchmark_runs < 0:
+            parser.error("benchmark runs must be nonnegative")
+        queries = read_queries(args.queries)
+        index = Index.load(args.index)
+        encoder = Encoder(args.device)
+        answers, times = search(index, queries, encoder, args.full_query)
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(json.dumps(answers, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        stats = dict(queries=len(queries), full_query=args.full_query,
+                     first_pass_ms=[round(t, 3) for t in times])
+        warm = []
+        for _ in range(args.benchmark_runs):
+            _, times = search(index, queries, encoder, args.full_query)
+            warm.extend(times)
+        if warm:
+            stats.update(warm_queries=len(warm), median_ms=round(median(warm), 3),
+                         mean_ms=round(sum(warm) / len(warm), 3))
+    stats.update(model=MODEL, revision=REVISION, device=encoder.device)
+    print(json.dumps(stats, indent=2), file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()

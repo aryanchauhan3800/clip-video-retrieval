@@ -1,0 +1,24 @@
+# Local inputs, generated indexes and model weights
+/videos/
+/index/
+/data/
+/models/
+*.npz
+*.npy
+*.mp4
+*.MP4
+*.mov
+*.mkv
+*.avi
+*.zip
+*.safetensors
+*.pt
+*.bin
+.DS_Store
+__pycache__/
+.venv/
+.env*
+*.pem
+*.key
+.pytest_cache/
+.ruff_cache/
