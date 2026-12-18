@@ -55,7 +55,15 @@ The [first fix](results/action-only.json) scored only the pedestrian action. Tha
 
 ![Q05 similarity curves. The bus peaks first, followed by the bicycle. The eligible target window begins at 38.5 s and the pedestrian score peaks at 49 s.](results/timeline.png)
 
-**Visual check.** At 48, 49 and 50 s the pedestrian moves left from beside the red SUV. The bus and bicycle have passed through the foreground. A bus is visible in the far background. The review interprets the question as referring to the foreground crossing. The cyclist is briefly visible again near 38 s, after its score has faded. The waiting period helps here. On another clip it could exclude an action that follows an exit immediately. These intervals are estimates. The system does not track objects or independently establish walking direction.
+### Why keep 49 seconds?
+
+At 40 s, a pedestrian walks left toward the red SUV. The SUV partly hides the walker at 42 s and blocks the view around 43–45 s. At 46 s, a pedestrian emerges on the left side. The timing and path suggest one continuous walk, though the gap makes that uncertain.
+
+Q05 asks for a moment during the walk. It does not require the first appearance. We kept the top-ranked frame at **49 s** because the pedestrian is fully visible in mid-stride. Comparing 48, 49 and 50 s confirms leftward movement. We checked this by eye. The search code does not track people or verify direction.
+
+**What “gone” means here.** The bus and bicycle have cleared the foreground. A bus is visible on the distant road at 49 s. We interpreted Q05 as referring to the earlier foreground crossings.
+
+**Timing limitation.** The cyclist is briefly visible again near 38 s, after the bicycle score has faded. The three-second buffer helps here, but it could exclude an action that follows an exit immediately in another clip.
 
 ### Does order actually matter?
 
