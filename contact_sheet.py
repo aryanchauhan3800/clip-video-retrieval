@@ -84,7 +84,7 @@ if __name__ == "__main__":
     parser.add_argument("--videos", type=Path, required=True)
     parser.add_argument("--queries", type=Path, default=Path("queries.json"))
     parser.add_argument("--answers", type=Path, default=Path("answers.json"))
-    parser.add_argument("--out", type=Path, default=Path("contact-sheet.jpg"))
+    parser.add_argument("--out", type=Path, default=Path("contact_sheet.png"))
     args = parser.parse_args()
     answers = json.loads(args.answers.read_text(encoding="utf-8"))
     sheet = render(args.videos, read_queries(args.queries), answers)
