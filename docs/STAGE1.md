@@ -1,5 +1,14 @@
 # Stage 1 · Find the moment
 
+## V1 · Waiting room
+
+| Q01 · V1 at 14.5 s | Q04 · V1 at 25.5 s |
+|---|---|
+| ![Several rows of benches in the waiting area](../results/stage1/q01-v1.png) | ![A person sitting on the pink bench near the window](../results/stage1/q04-v1.png) |
+| The black benches form several rows across the room. | A person in a red hat sits on the pink bench by the window. |
+
+These are the two V1 frames from the [submitted Stage 1 contact sheet](https://github.com/aryanchauhan3800/clip-video-retrieval/blob/7749374af4f599ede640e8ca34fb94776ec1c3a9/contact_sheet.png). Stage 1 searched V1 and V2. The [Stage 2 comparison](STAGE2.md) reran the same search over four videos. [Footage credits](../CREDIT.txt)
+
 ## Pipeline and runtime
 
 We chose CLIP ViT-B/32 (openai/clip-vit-base-patch32, revision `3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268`) to encode the footage once. PyAV samples at 2 fps using presentation timestamps relative to each clip’s start. We save a normalized 512-dimensional vector, clip ID and timestamp per padded full frame. A separate process ranks frames by cosine similarity to the text and checks event order for timing questions.
