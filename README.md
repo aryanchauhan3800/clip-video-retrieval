@@ -4,6 +4,22 @@ Search silent MP4s by text. The index stores frame embeddings and timestamps on 
 
 [Stage 1 notes](NOTES.md) · [Contact sheet](contact_sheet.png) · [Answers](answers.json) · [Evaluation](docs/EVALUATION.md) · [Agent log](AGENT_LOG.md) · [Changelog](CHANGELOG.md)
 
+## Stage 1 results
+
+We searched both videos for each of the [five queries](queries.json). The frames below match the [submitted contact sheet](contact_sheet.png).
+
+| Q01 · V1 · 14.5 s | Q04 · V1 · 25.5 s |
+|---|---|
+| ![Rows of benches in the indoor waiting area](results/stage1/q01-v1.png) | ![A person in a red hat seated on the pink bench near the window](results/stage1/q04-v1.png) |
+| Waiting area with rows of benches | Person on the pink bench by the window |
+
+| Q02 · V2 · 17.5 s | Q03 · V2 · 30.5 s | Q05 · V2 · 49 s |
+|---|---|---|
+| ![A white bus passing through the foreground of the parking lot](results/stage1/q02-v2.png) | ![A cyclist on the left side of the aisle near parked cars](results/stage1/q03-v2.png) | ![A pedestrian crossing the foreground to the left of the red SUV](results/stage1/q05-v2.png) |
+| Bus crossing the foreground | Cyclist near parked cars | Pedestrian after the crossings |
+
+[Q05 search analysis](NOTES.md) · [Frame credits](CREDIT.txt)
+
 ## Setup and run
 
 Use Python 3.12 from the repository root. Keep MP4s outside the repository. Replace `videos` with their directory path in both commands that read footage. The first run downloads the [pinned CLIP ViT-B/32 weights](https://huggingface.co/openai/clip-vit-base-patch32/tree/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268). After caching them, set `HF_HUB_OFFLINE=1` to run offline.

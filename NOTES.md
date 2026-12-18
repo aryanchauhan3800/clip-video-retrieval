@@ -1,5 +1,14 @@
 # Stage 1 · Find the moment
 
+## V1 · Waiting room
+
+| Q01 · V1 · 14.5 s | Q04 · V1 · 25.5 s |
+|---|---|
+| ![Several rows of black benches across the waiting room](results/stage1/q01-v1.png) | ![A person in a red hat sitting on the pink bench at the back of the room](results/stage1/q04-v1.png) |
+| The rows of benches identify the waiting area. | The person in the red hat is seated on the pink bench near the window. |
+
+[All five Stage 1 results](contact_sheet.png) · [Frame credits](CREDIT.txt)
+
 ## Pipeline and runtime
 
 We chose CLIP ViT-B/32 (openai/clip-vit-base-patch32, revision `3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268`) to encode the footage once. PyAV samples at 2 fps using presentation timestamps relative to each clip’s start. We save a normalized 512-dimensional vector, clip ID and timestamp per padded full frame. A separate process ranks frames by cosine similarity to the text and checks event order for timing questions.
@@ -29,6 +38,11 @@ After viewing both videos, we wrote and labeled **20 development questions** bef
 ## Q05 · Finding the pedestrian
 
 > Show a pedestrian walking left across the foreground after the bus and bicycle are gone.
+
+| [Full query](results/full-query.json) · V2 · 17.5 s | [Temporal search](answers.json) · V2 · 49 s |
+|---|---|
+| ![The white bus fills the foreground at 17.5 seconds](results/stage1/q02-v2.png) | ![The pedestrian is visible to the left of the red SUV at 49 seconds](results/stage1/q05-v2.png) |
+| The full query returned the same bus frame as Q02. | The walker is visible to the left of the red SUV after the bus and cyclist cleared the foreground. |
 
 CLIP picked the bus at 17.5 s. If naming the bus rewarded its presence, removing the reference words should move the top match away from it. The result shifted to the pedestrian at 49 s, but reversing “after” to “before” still gave 49 s. To enforce order without retraining, we reused the saved vectors to estimate the bus and bicycle end times (23 s and 35.5 s) and added a three-second wait for departures.
 
