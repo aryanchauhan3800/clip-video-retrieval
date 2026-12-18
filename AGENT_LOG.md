@@ -1,4 +1,15 @@
-# Stage 1 agent log
+# Agent log
+
+## Stage 2
+
+| Instruction to Codex | Check | Decision |
+|---|---|---|
+| Run the frozen search on all four clips before editing. | The hallway displaced Q01 and Q11 selected the waiting room. | Save the baseline and record review windows and a prediction for Q11. |
+| Test larger views of small actions. | Six fixed crops helped Q10 but lost Q04 and missed Q11. | Keep that trial and test two crops centered on changes in the scene. |
+| Separate the effect of wording from that of the crops. | The original wording plus motion crops found Q11 at 33.5 s. A new scene prompt alone still picked V1. | Keep both controls and show the bend in adjacent frames. |
+| Rebuild the two indexes and check failures. | The answers and scores repeated. Q06 was visibly plausible outside its window and Q13 showed standing. | Keep the labels fixed and report both misses and the extra cost. |
+
+## Stage 1
 
 | Instruction to Codex | Check | Decision |
 |---|---|---|

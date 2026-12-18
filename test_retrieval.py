@@ -56,7 +56,7 @@ class RetrievalTests(unittest.TestCase):
             write_clip(clips / "west.MP4", [255, 0, 0])
             write_clip(clips / "east.mp4", [0, 0, 255])
             enc = ColorEncoder()
-            index = build_index(clips, enc, fps=2, batch_size=3)
+            index = build_index(clips, enc, fps=2, batch_size=3, views="full")
             self.assertEqual(index.times.tolist(), [0, 0.5, 0, 0.5])
             self.assertEqual(index.ids.tolist(), ["east", "east", "west", "west"])
             index.save(root / "saved")

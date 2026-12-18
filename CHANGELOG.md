@@ -1,5 +1,11 @@
 # Changelog
 
+## Stage 2
+
+- Saved the submitted baseline on four videos and 13 questions before changing search.
+- Compared six fixed crops with two motion-based crops per frame. The default uses motion crops for ordinary search and preserves full-frame ordering. Existing full-frame indexes still load.
+- Added paired frames, prompt and weight controls, timing repeats and five offline tests. Updated the contact sheet, credits and documentation. The two-video results remain available at the submitted Stage 1 commit.
+
 ## Stage 1
 
 - Built timestamp-based MP4 sampling, a persistent CLIP index, search and a contact sheet.

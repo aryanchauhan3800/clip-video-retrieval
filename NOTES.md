@@ -1,43 +1,23 @@
-# Stage 1 · Find the moment
+# Stage 2 · Search for details
 
-## Pipeline and runtime
+The original search returned the waiting room for Q11. The person bending over a bag was in the hallway. Two crops selected from changes in the scene moved the top result from **V1 at 1.5 s** to **V4 at 33.5 s**, during the bend.
 
-We chose CLIP ViT-B/32 (openai/clip-vit-base-patch32, revision `3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268`) to encode the footage once. PyAV samples at 2 fps using presentation timestamps relative to each clip’s start. We save a normalized 512-dimensional vector, clip ID and timestamp per padded full frame. A separate process ranks frames by cosine similarity to the text and checks event order for timing questions.
+![Q11 in V4. The person is upright at 25 s, bent over the bag at 33.5 s and upright again at 36 s.](results/stage2/q11-sequence.jpg)
 
-On an Apple M2 using MPS, we indexed **240 frames** from 3,600 decoded frames. The [index](results/index.json) occupied **497,116 bytes** and took **8.583 s** to build, or **12.979 s** including model loading. [Median warm latency](results/search.json) was **8.473 ms** over 50 searches. This includes parsing, text encoding, scoring and selection. It excludes loading the model and index. Q05 took **21.8 ms** at the median because it also encodes two reference prompts.
+These are magnified views of the same area for manual inspection. The [ranked frames](results/stage2/interactions.jpg) show the whole image. [Footage credits](CREDIT.txt)
 
-## Why sample at 2 fps?
+## Results on all four videos
 
-| FPS | Frames | Index bytes | Build time | Full query | Action only | Temporal | Order pairs |
-|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 120 | 249,436 | 7.162 s | 11/20 | 13/20 | 18/20 | 3/3 |
-| **2** | **240** | **497,116** | **8.583 s** | **10/20** | **12/20** | **18/20** | **3/3** |
-| 4 | 480 | 992,476 | 11.486 s | 8/20 | 10/20 | 15/20 | 2/3 |
+| Search method | Earlier questions | Added questions | Total | Q11 |
+|---|---:|---:|---:|---|
+| [Stage 1 baseline](results/stage2/baseline/answers.json) | 4/5 | 4/8 | 8/13 | V1 · 1.5 s |
+| [Six fixed crops](results/stage2/equal-weight.json) | 3/5 | 5/8 | 8/13 | V1 · 1.5 s |
+| [Two motion crops and scene context](answers.json) | 5/5 | 6/8 | **11/13** | V4 · 33.5 s |
 
-Temporal search tied at 1 and 2 fps. We chose **2 fps** to halve the sampling gap for brief actions. Each rate had a single run, and small shifts near label boundaries can change a hit. At 4 fps, S08 returned [30.27 s](results/predictions.csv), just before the [30.5 s window](evaluation/windows.json). These results do not establish that higher rates generally hurt accuracy. Build times exclude model loading. An order pair requires both directions to match.
+We recorded [approximate time windows](evaluation/stage2.json) after inspecting the baseline and before testing changes. We then selected prompts and weights on these same clips. The counts measure agreement with our development labels. Performance on unseen videos is unknown.
 
-## Which search method worked best at 2 fps?
+- **What helped?** Rewording the full-frame prompt alone left Q11 in V1. Giving motion crops 75% weight found the bend even with the original wording. The two prompts also recovered Q01 and Q10 in the final comparison.
+- **What regressed?** Fixed crops lost Q04. The final method recovered it and kept Q05 at V2, 49 s. Q06 moved to 14.5 s, half a second outside the next labeled interval. The backpack is visible, but we kept the miss. Q12 is a borderline reach. Q13 shows a person already standing.
+- **What did it cost?** We kept the same 480 samples and tripled the image vectors. The index grew from 992,476 to 2,974,400 bytes. In a back-to-back repeat, build time rose from 15.7 to 31.4 s and median warm search from 9.6 to 28.0 ms.
 
-After viewing both videos, we wrote and labeled **20 development questions** before comparing the methods. A [hit](docs/EVALUATION.md) requires the correct clip and a time inside a labeled window. Temporal search added six hits over action-only search, all on timing questions. Performance on unseen footage remains unknown.
-
-| Method | Scene or action | Timing | Total hits |
-|---|---:|---:|---:|
-| Full query | 8/10 | 2/10 | 10/20 |
-| Action only | 8/10 | 4/10 | 12/20 |
-| Temporal search | 8/10 | 10/10 | **18/20** |
-
-## Q05 · Finding the pedestrian
-
-> Show a pedestrian walking left across the foreground after the bus and bicycle are gone.
-
-CLIP picked the bus at 17.5 s. If naming the bus rewarded its presence, removing the reference words should move the top match away from it. The result shifted to the pedestrian at 49 s, but reversing “after” to “before” still gave 49 s. To enforce order without retraining, we reused the saved vectors to estimate the bus and bicycle end times (23 s and 35.5 s) and added a three-second wait for departures.
-
-![V2 similarity curves for the bus, bicycle and pedestrian. The eligible interval starts at 38.5 s and the selected frame is at 49 s.](results/timeline.png)
-
-**Why 49 s?** Among frames from 38.5 s onward, the top match was **V2 at 49 s**. The red SUV briefly hides the walker, so the sightings at 40 s and 49 s may be one continuous walk. We checked leftward movement by eye in adjacent frames. The code does not track people or verify direction.
-
-**Order test.** In a [synthetic replay](docs/EVALUATION.md#order-checks) excluded from the hit counts, we placed the same walk on both sides of the crossings. Action-only search returned 1 s for both directions. Temporal search returned **1 s for “before” and 61 s for “after”**.
-
-## Limits and related work
-
-The timing rules are hand-written. A fixed wait can skip brief actions. Stage 1 always returns a frame, so the [reversed query](results/order-check.json) produced a false match at 12.5 s. We reviewed [Hendricks et al. (2018), MLLC](https://aclanthology.org/D18-1168/) for learning event context and [Lei et al. (2021), Moment-DETR](https://proceedings.neurips.cc/paper_files/paper/2021/hash/62e0973455fd26eb03e91d5741a4a3bb-Abstract.html) for predicting time spans as alternatives to fixed rules. Neither model was run.
+[Paired earlier questions](results/stage2/original.jpg) · [Small objects](results/stage2/objects.jpg) · [Interactions](results/stage2/interactions.jpg) · [Methods and costs](docs/STAGE2.md) · [Stage 1 and Q05](docs/STAGE1.md)

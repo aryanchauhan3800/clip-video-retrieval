@@ -9,6 +9,7 @@ from time import perf_counter
 
 from retrieval import MODEL, REVISION, Encoder, Index, build_index, target_clause
 from temporal import ordered_best, parse_order
+from regions import view_prompts
 
 
 def read_queries(path):
@@ -31,7 +32,11 @@ def search(index, queries, encoder, mode="temporal", trace=None):
             results.append(ordered_best(index, q["id"], order, encoder, trace))
         else:
             text = target_clause(q["text"]) if mode == "action" else q["text"]
-            results.append(index.best(q["id"], encoder.text(text)))
+            if index.boxes is not None:
+                scene, detail = view_prompts(text)
+                results.append(index.best(q["id"], encoder.text(scene), encoder.text(detail)))
+            else:
+                results.append(index.best(q["id"], encoder.text(text)))
         latency_ms.append(1000 * (perf_counter() - start))
     return results, latency_ms
 
@@ -43,16 +48,16 @@ def main():
     build.add_argument("--videos", type=Path, required=True)
     build.add_argument("--fps", type=int, default=2)
     build.add_argument("--batch-size", type=int, default=16)
-    build.add_argument("--full-frames", action="store_true",
-                       help="Build a Stage 1 index without local views")
+    build.add_argument("--views", choices=["motion", "grid", "full"], default="motion",
+                       help="Two motion crops, six fixed crops or just the full frame")
     find = commands.add_parser("search")
     find.add_argument("--index", type=Path, required=True)
     find.add_argument("--queries", type=Path, required=True)
     modes = find.add_mutually_exclusive_group()
     modes.add_argument("--full-query", dest="mode", action="store_const", const="full",
-                       help="Use the original CLIP baseline")
+                       help="Skip order parsing. For raw CLIP scores, index with --views full.")
     modes.add_argument("--action-only", dest="mode", action="store_const", const="action",
-                       help="Use the earlier baseline that drops the time condition")
+                       help="Drop the time condition for supported before/after queries")
     find.set_defaults(mode="temporal")
     find.add_argument("--benchmark-runs", type=int, default=0,
                       help="Repeat the query list N times after the initial pass for timing")
@@ -66,7 +71,7 @@ def main():
         start = perf_counter()
         encoder = Encoder(args.device)
         loaded = perf_counter()
-        index = build_index(args.videos, encoder, args.fps, args.batch_size, use_tiles=not args.full_frames)
+        index = build_index(args.videos, encoder, args.fps, args.batch_size, views=args.views)
         size = index.save(args.out)
         end = perf_counter()
         stats = dict(fps=args.fps, batch_size=args.batch_size, frames=len(index.ids),
@@ -94,6 +99,8 @@ def main():
             stats.update(warm_queries=len(warm), median_ms=round(median(warm), 3),
                          mean_ms=round(sum(warm) / len(warm), 3),
                          median_ms_in_query_order=per_query)
+    stats["views"] = ("motion" if index.boxes is not None else
+                      "grid" if index.tiles is not None else "full")
     stats["tiles_per_frame"] = 0 if index.tiles is None else index.tiles.shape[1]
     stats.update(model=MODEL, revision=REVISION, device=encoder.device)
     print(json.dumps(stats, indent=2), file=sys.stderr)

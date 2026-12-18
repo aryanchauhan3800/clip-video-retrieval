@@ -63,7 +63,7 @@ def main():
     parser.add_argument("--out", type=Path, default=Path("results"))
     args = parser.parse_args()
     labels = read_queries(Path("evaluation/windows.json"))
-    official = read_queries(Path("queries.json"))
+    official = read_queries(Path("evaluation/stage1-queries.json"))
     encoder = Encoder("auto")
     details = []
     runs = []

@@ -1,6 +1,6 @@
 # Stage 1 evaluation
 
-[Brief notes](../NOTES.md) · [Reproduction commands](../README.md#reproduce-the-stage-1-results) · [All predictions](../results/predictions.csv) · [Run summaries](../results/comparison.json)
+[Brief notes](STAGE1.md) · [Reproduction commands](https://github.com/aryanchauhan3800/clip-video-retrieval/blob/7749374af4f599ede640e8ca34fb94776ec1c3a9/README.md#reproduce-the-stage-1-results) · [All predictions](../results/predictions.csv) · [Run summaries](../results/comparison.json)
 
 ## What counts as a hit?
 
@@ -12,20 +12,20 @@ We inspected the supplied footage, then wrote [20 development queries and time w
 
 ## What search can access
 
-[The CLI](../main.py) imports [retrieval](../retrieval.py) and [temporal](../temporal.py). [The evaluator](../evaluate.py) imports search and passes only IDs and text to search, then compares predictions with labels. The V2 replay lives in the evaluator.
+[The CLI](https://github.com/aryanchauhan3800/clip-video-retrieval/blob/7749374af4f599ede640e8ca34fb94776ec1c3a9/main.py) imports [retrieval](https://github.com/aryanchauhan3800/clip-video-retrieval/blob/7749374af4f599ede640e8ca34fb94776ec1c3a9/retrieval.py) and [temporal](https://github.com/aryanchauhan3800/clip-video-retrieval/blob/7749374af4f599ede640e8ca34fb94776ec1c3a9/temporal.py). [The evaluator](https://github.com/aryanchauhan3800/clip-video-retrieval/blob/7749374af4f599ede640e8ca34fb94776ec1c3a9/evaluate.py) imports search and passes only IDs and text to search, then compares predictions with labels. The V2 replay lives in the evaluator.
 
-We copied the three runtime modules, the saved index and the supplied queries into a clean folder. With cached model weights and no videos, labels, evaluator or previous outputs in that folder, a separate search process reproduced the five [saved answers](../answers.json) including scores.
+We copied the three runtime modules, the saved index and the supplied queries into a clean folder. With cached model weights and no videos, labels, evaluator or previous outputs in that folder, a separate search process reproduced the five [saved answers](https://github.com/aryanchauhan3800/clip-video-retrieval/blob/7749374af4f599ede640e8ca34fb94776ec1c3a9/answers.json) including scores.
 
 ## Ranking
 
 - **Frames.** Use each displayed frame's PTS times its time base, relative to the stream start or the first displayed timestamp when no start is available. Skip pre-roll. Take the first frame at or after each sampling point and retain its actual time. Both supplied streams start at zero.
 - **Features.** Fit each entire frame inside 224 × 224 pixels with padding. This keeps the edges visible but leaves few pixels for distant objects. Stage 1 uses one normalized float32 embedding per frame. No tiles or crop experiments contributed to these results.
 - **Reference events.** Split simple expressions such as “A after B” and “Before B, A”. Score each reference separately per clip. Smooth cosine scores with triangular weights reaching zero at ±1 s. The peak must rise at least 0.01 above the 20th percentile. Keep samples at or above that percentile plus 20% of the rise. Join gaps of up to 3 s and keep the group containing the strongest peak.
-- **Selection.** Require every reference in the same clip. Search strictly before the earliest start or after the latest end. For departure wording, wait at least 3 s after that end. Choose each clip's best eligible target, then rank clips with the [weighted score](../README.md#input-and-output). If no clip qualifies, use the best target alone and mark the fallback in the trace. Repeated appearances can fool this single-interval rule.
+- **Selection.** Require every reference in the same clip. Search strictly before the earliest start or after the latest end. For departure wording, wait at least 3 s after that end. Choose each clip's best eligible target, then rank clips with the [weighted score](https://github.com/aryanchauhan3800/clip-video-retrieval/blob/7749374af4f599ede640e8ca34fb94776ec1c3a9/README.md#input-and-output). If no clip qualifies, use the best target alone and mark the fallback in the trace. Repeated appearances can fool this single-interval rule.
 
 ## Review of supplied answers
 
-The [contact sheet](../contact_sheet.png) shows one model-selected frame per [question](../queries.json). These are visual checks. We did not substitute hand-picked timestamps.
+The [contact sheet](https://github.com/aryanchauhan3800/clip-video-retrieval/blob/7749374af4f599ede640e8ca34fb94776ec1c3a9/contact_sheet.png) shows one model-selected frame per [question](../evaluation/stage1-queries.json). These are visual checks. We did not substitute hand-picked timestamps.
 
 | ID | Clip and time | Visible evidence |
 |---|---|---|

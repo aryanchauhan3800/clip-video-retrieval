@@ -8,6 +8,8 @@ import av
 import numpy as np
 from PIL import Image, ImageOps
 
+from regions import MovingRegions
+
 MODEL = "openai/clip-vit-base-patch32"
 REVISION = "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
 
@@ -128,11 +130,14 @@ class Index:
     vectors: np.ndarray
     fps: int
     tiles: np.ndarray | None = None
+    boxes: np.ndarray | None = None  # Pixel bounds for motion-based proposals only.
 
     def save(self, folder: Path):
         folder.mkdir(parents=True, exist_ok=True)
         path = folder / "frames.npz"
         extra = {} if self.tiles is None else {"tiles": self.tiles}
+        if self.boxes is not None:
+            extra["boxes"] = self.boxes
         np.savez(path, ids=self.ids, times=self.times, vectors=self.vectors,
                  fps=self.fps, model=MODEL, revision=REVISION, **extra)
         return path.stat().st_size
@@ -143,18 +148,21 @@ class Index:
             if data["model"].item() != MODEL or data["revision"].item() != REVISION:
                 raise ValueError("Index uses different weights. Rebuild it with this version.")
             return cls(data["ids"], data["times"], data["vectors"], int(data["fps"]),
-                       data["tiles"] if "tiles" in data else None)
+                       data["tiles"] if "tiles" in data else None,
+                       data["boxes"] if "boxes" in data else None)
 
-    def scores(self, vector):
+    def scores(self, vector, detail=None):
         # Pool regions per frame before ranking. All context and detail must share a timestamp.
         full = self.vectors @ vector
         if self.tiles is None:
             return full
+        if detail is not None:
+            return 0.25 * full + 0.75 * (self.tiles @ detail).max(axis=1)
         local = (self.tiles @ vector).max(axis=1)
         return 0.5 * full + 0.5 * local
 
-    def best(self, query_id, vector):
-        scores = self.scores(vector)
+    def best(self, query_id, vector, detail=None):
+        scores = self.scores(vector, detail)
         i = int(np.argmax(scores))
         return self.answer(query_id, i, scores[i])
 
@@ -163,16 +171,19 @@ class Index:
                 "time_s": round(float(self.times[i]), 6), "score": round(float(score), 6)}
 
 
-def build_index(folder, encoder, fps=2, batch_size=16, use_tiles=True):
+def build_index(folder, encoder, fps=2, batch_size=16, views="motion"):
+    if views not in {"full", "grid", "motion"}:
+        raise ValueError("Unknown view type")
+    boxes = []
     ids, times, batch, features, regions = [], [], [], [], []
 
     def flush():
         features.append(encoder.images(batch))
-        if use_tiles:
+        if views != "full":
             # Never pass more than batch_size images to the encoder, even for tiles.
             crops = []
-            for image in batch:
-                for box in tile_boxes(*image.size):
+            for image, bounds in zip(batch, boxes[-len(batch):], strict=True):
+                for box in bounds:
                     crops.append(image.crop(box))
                     if len(crops) == batch_size:
                         regions.append(encoder.images(crops))
@@ -182,14 +193,21 @@ def build_index(folder, encoder, fps=2, batch_size=16, use_tiles=True):
         batch.clear()
 
     for path in videos_in(folder):
+        proposer = MovingRegions(fps) if views == "motion" else None
         for time_s, frame in sample(decoded_frames(path), fps):
             ids.append(path.stem)
             times.append(time_s)
-            batch.append(frame.to_image())
+            image = frame.to_image()
+            batch.append(image)
+            if proposer is not None:
+                boxes.append(proposer.boxes(image))
+            elif views == "grid":
+                boxes.append(tile_boxes(*image.size))
             if len(batch) == batch_size:
                 flush()
     if batch:
         flush()
     vectors = np.concatenate(features)
     tiles = np.concatenate(regions).reshape(len(ids), -1, vectors.shape[1]) if regions else None
-    return Index(np.array(ids), np.array(times), vectors, fps, tiles)
+    bounds = np.asarray(boxes, dtype=np.int32) if views == "motion" else None
+    return Index(np.array(ids), np.array(times), vectors, fps, tiles, bounds)

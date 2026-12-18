@@ -60,7 +60,7 @@ def render(folder, queries, answers):
     draw = ImageDraw.Draw(canvas)
     draw.rectangle((0, 0, 1120, 88), fill=ink)
     draw.text((26, 20), "Video search", font=font(36, True), fill="white")
-    draw.text((1090, 44), "STAGE 1    /    TOP FRAME PER QUERY", font=font(18, True),
+    draw.text((1090, 44), "TOP FRAME PER QUERY", font=font(18, True),
               anchor="rm", fill="#bdeee4")
     body = font(24)
     for i, (q, answer) in enumerate(zip(queries, answers)):
