@@ -43,6 +43,8 @@ def main():
     build.add_argument("--videos", type=Path, required=True)
     build.add_argument("--fps", type=int, default=2)
     build.add_argument("--batch-size", type=int, default=16)
+    build.add_argument("--full-frames", action="store_true",
+                       help="Build a Stage 1 index without local views")
     find = commands.add_parser("search")
     find.add_argument("--index", type=Path, required=True)
     find.add_argument("--queries", type=Path, required=True)
@@ -64,7 +66,7 @@ def main():
         start = perf_counter()
         encoder = Encoder(args.device)
         loaded = perf_counter()
-        index = build_index(args.videos, encoder, args.fps, args.batch_size)
+        index = build_index(args.videos, encoder, args.fps, args.batch_size, use_tiles=not args.full_frames)
         size = index.save(args.out)
         end = perf_counter()
         stats = dict(fps=args.fps, batch_size=args.batch_size, frames=len(index.ids),
@@ -92,6 +94,7 @@ def main():
             stats.update(warm_queries=len(warm), median_ms=round(median(warm), 3),
                          mean_ms=round(sum(warm) / len(warm), 3),
                          median_ms_in_query_order=per_query)
+    stats["tiles_per_frame"] = 0 if index.tiles is None else index.tiles.shape[1]
     stats.update(model=MODEL, revision=REVISION, device=encoder.device)
     print(json.dumps(stats, indent=2), file=sys.stderr)
 

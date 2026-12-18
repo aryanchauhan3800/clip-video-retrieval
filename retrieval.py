@@ -107,18 +107,34 @@ class Encoder:
         return self._encode(self.model.get_text_features, inputs)[0]
 
 
+def tile_boxes(width, height):
+    """Six overlapping views in row-major order. Put three along the longer edge."""
+    def spans(size, count):
+        # Edge-aligned views, including both sides even for odd pixel dimensions.
+        length = min(size, max(1, round(size * (0.40 if count == 3 else 0.64))))
+        for i in range(count):
+            start = round(i * (size - length) / (count - 1))
+            yield start, start + length
+
+    cols, rows = (3, 2) if width >= height else (2, 3)
+    return [(x0, y0, x1, y1) for y0, y1 in spans(height, rows)
+            for x0, x1 in spans(width, cols)]
+
+
 @dataclass
 class Index:
     ids: np.ndarray
     times: np.ndarray
     vectors: np.ndarray
     fps: int
+    tiles: np.ndarray | None = None
 
     def save(self, folder: Path):
         folder.mkdir(parents=True, exist_ok=True)
         path = folder / "frames.npz"
+        extra = {} if self.tiles is None else {"tiles": self.tiles}
         np.savez(path, ids=self.ids, times=self.times, vectors=self.vectors,
-                 fps=self.fps, model=MODEL, revision=REVISION)
+                 fps=self.fps, model=MODEL, revision=REVISION, **extra)
         return path.stat().st_size
 
     @classmethod
@@ -126,10 +142,19 @@ class Index:
         with np.load(folder / "frames.npz", allow_pickle=False) as data:
             if data["model"].item() != MODEL or data["revision"].item() != REVISION:
                 raise ValueError("Index uses different weights. Rebuild it with this version.")
-            return cls(data["ids"], data["times"], data["vectors"], int(data["fps"]))
+            return cls(data["ids"], data["times"], data["vectors"], int(data["fps"]),
+                       data["tiles"] if "tiles" in data else None)
+
+    def scores(self, vector):
+        # Pool regions per frame before ranking. All context and detail must share a timestamp.
+        full = self.vectors @ vector
+        if self.tiles is None:
+            return full
+        local = (self.tiles @ vector).max(axis=1)
+        return 0.5 * full + 0.5 * local
 
     def best(self, query_id, vector):
-        scores = self.vectors @ vector
+        scores = self.scores(vector)
         i = int(np.argmax(scores))
         return self.answer(query_id, i, scores[i])
 
@@ -138,16 +163,33 @@ class Index:
                 "time_s": round(float(self.times[i]), 6), "score": round(float(score), 6)}
 
 
-def build_index(folder, encoder, fps=2, batch_size=16):
-    ids, times, batch, features = [], [], [], []
+def build_index(folder, encoder, fps=2, batch_size=16, use_tiles=True):
+    ids, times, batch, features, regions = [], [], [], [], []
+
+    def flush():
+        features.append(encoder.images(batch))
+        if use_tiles:
+            # Never pass more than batch_size images to the encoder, even for tiles.
+            crops = []
+            for image in batch:
+                for box in tile_boxes(*image.size):
+                    crops.append(image.crop(box))
+                    if len(crops) == batch_size:
+                        regions.append(encoder.images(crops))
+                        crops.clear()
+            if crops:
+                regions.append(encoder.images(crops))
+        batch.clear()
+
     for path in videos_in(folder):
         for time_s, frame in sample(decoded_frames(path), fps):
             ids.append(path.stem)
             times.append(time_s)
             batch.append(frame.to_image())
             if len(batch) == batch_size:
-                features.append(encoder.images(batch))
-                batch.clear()
+                flush()
     if batch:
-        features.append(encoder.images(batch))
-    return Index(np.array(ids), np.array(times), np.concatenate(features), fps)
+        flush()
+    vectors = np.concatenate(features)
+    tiles = np.concatenate(regions).reshape(len(ids), -1, vectors.shape[1]) if regions else None
+    return Index(np.array(ids), np.array(times), vectors, fps, tiles)
