@@ -1,0 +1,15 @@
+[
+  {"id":"Q01","video":"V1","windows":[[0,60]],"check":"Waiting area with rows of benches."},
+  {"id":"Q02","video":"V2","windows":[[13,24]],"check":"Large coach in near lane."},
+  {"id":"Q03","video":"V2","windows":[[30,36],[37,38.5]],"check":"Cyclist crossing the aisle, visible between parked vehicles. Middle of crossing is clearer."},
+  {"id":"Q04","video":"V1","windows":[[0,60]],"check":"Person on pink bench near window."},
+  {"id":"Q05","video":"V2","windows":[[39.5,41.5],[46,60]],"check":"Leftward walk after the foreground crossings, outside the SUV occlusion."},
+  {"id":"Q06","video":"V1","windows":[[0,5.5],[6,12.5],[15,60]],"check":"Camouflage backpack on black bench. Check for partial obstruction by passersby."},
+  {"id":"Q07","video":"V2","windows":[[0,60]],"check":"Red hydrant on grass just above the left parked cars."},
+  {"id":"Q08","video":"V3","windows":[[0,60]],"check":"Silver drink containers on the table beside the bleachers."},
+  {"id":"Q09","video":"V4","windows":[[0,60]],"check":"Orange packets on the near end of the folding table."},
+  {"id":"Q10","video":"V3","windows":[[2.5,10.5]],"check":"Red top standing to the left of the leftmost chair, before crossing toward the rows."},
+  {"id":"Q11","video":"V4","windows":[[26.5,35.5]],"check":"Black jacket, bent over bag on floor with green footwear. Hair and shoes also visible in neighboring frames."},
+  {"id":"Q12","video":"V3","windows":[[42.5,47],[47.5,51],[53.5,54.5]],"check":"Arm extended toward items on drink table. Proximity alone is insufficient."},
+  {"id":"Q13","video":"V4","windows":[[9,10]],"check":"Person in blue rising from chair. Exclude later standing."}
+]
