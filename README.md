@@ -4,6 +4,12 @@ Stage 1 retrieves a single frame for each natural-language query across a collec
 
 [Five retrieved frames](contact-sheet.jpg) · [Answers](answers.json) · [Evaluation protocol](evaluation/README.md) · [Agent log](AGENT_LOG.md)
 
+## How the search works
+
+The two one-minute clips contain 3,600 frames. Sampling twice per second leaves 240 images to encode. CLIP ViT-B/32 turns each one into a list of 512 numbers, called an embedding. The index stores that list alongside the video ID and the time the frame appeared.
+
+A search converts the description into another embedding and compares it with the saved frame embeddings. For a question such as “Find the cyclist”, the highest-scoring frame wins. For “Find the cyclist after the bus leaves”, the system first estimates when the bus was present, then ranks the cyclist frames that follow it.
+
 ## Reproduce the run
 
 Use Python 3.12. The first run downloads the pinned CLIP weights from Hugging Face. All video processing runs locally. Keep the videos outside the repository. The examples below assume a local `videos` directory or a symlink to the packet's video folder. An absolute directory path works too.
@@ -45,7 +51,7 @@ The [first fix](results/action-only.json) scored only the pedestrian action. Tha
 
 1. Split the question into the requested action, the time relation and the reference events. Convert “the bus and bicycle are gone” into two separate positive prompts, “bus” and “bicycle”.
 2. For each video, compare each prompt with every stored frame. In V2 the strongest bus signal was at 17 s and the strongest bicycle signal at 31 s. Their estimated high-similarity intervals ended at 23 and 35.5 s.
-3. Use the later end and a three-second waiting period for departure wording. In this run, the first eligible frame was at 38.5 s. Score the pedestrian action only among eligible frames in each qualifying clip. The winner was **V2 at 49 s**. No video name, object name or event time is fixed in the search code.
+3. Use the later end and a three-second waiting period for departure wording. In this run, the first eligible frame was at 38.5 s. Rank the pedestrian matches inside the eligible part of each qualifying clip. The winner was **V2 at 49 s**. No video name, object name or event time is fixed in the search code.
 
 ![Q05 similarity curves. The bus peaks first, followed by the bicycle. The eligible target window begins at 38.5 s and the pedestrian score peaks at 49 s.](results/timeline.png)
 
@@ -63,6 +69,21 @@ For a stronger check, the evaluation script prepended the last 12 seconds of V2'
 | Temporal search | 1 s | 61 s |
 
 Both target frames are copies of the same image. Only their placement changes. See the replay entry in the [comparison report](results/comparison.json). The replay is excluded from the accuracy counts.
+
+## Research explored for the search problem
+
+**What the experiments established.** On the 20 development questions at 2 fps, scoring the whole sentence produced 10 hits. Dropping the timing clause gave 12 hits. Estimating event intervals from the same embeddings gave 18 hits. The improvement came from the timing questions. Ordinary scene and action queries stayed at 8 out of 10.
+
+**Which decisions are fixed?** We chose the rules for splitting a question, the score thresholds, the three-second gap and the score weights by hand. The frame scores and the estimated event times come from the current video. The replay tests whether those times change when events move. It cannot establish that the same rules will work on unfamiliar footage.
+
+Two papers suggest ways to learn more of the timing decision from examples. Both were reviewed as alternatives. Neither model was trained, integrated or benchmarked in this checkpoint.
+
+| Research | Relevance to Q05 | What a comparison would require |
+|---|---|---|
+| [Hendricks et al., Localizing Moments in Video with Temporal Language, EMNLP 2018](https://aclanthology.org/D18-1168/) | MLLC learns which other moments provide useful context for a candidate event. The TEMPO dataset includes questions involving “before” and “after”. | Test whether learned context can distinguish two similar walks on opposite sides of a crossing, including phrasing the current parser misses. |
+| [Lei et al., QVHighlights, NeurIPS 2021, §4](https://proceedings.neurips.cc/paper/2021/file/62e0973455fd26eb03e91d5741a4a3bb-Paper.pdf) | Moment-DETR predicts relevant time spans and scores individual clips from video and text features. It could reduce reliance on fixed interval thresholds. | The published model combines CLIP with SlowFast video features and uses text-token features. Our saved frame vectors alone do not match those inputs. A comparison needs compatible weights and features or a retrained model. |
+
+**Why keep the current method?** It runs on the existing index and exposes where each timing estimate came from. A fair follow-up would compare both approaches on new videos with repeated events, brief gaps and missing targets. Measure correctly ordered matches, false matches and latency. A learned model would need to earn its extra cost on those tests.
 
 ## Additional questions and sampling rate
 
