@@ -38,13 +38,46 @@ Only indexing and contact sheet generation read video files. Search runs indepen
 | Q04 | V1 · 25.5 s | Person seated on the pink bench by the rear window. |
 | Q05 | V2 · 49.0 s | Pedestrian moving left in the foreground. See the timing check below. |
 
-### Why the first bus result was wrong for Q05
+## Q05 case study
 
-Full-query CLIP put Q02 and Q05 on the same bus frame at 17.5 s. The four highest Q05 scores were all during the bus crossing. One explanation is that the words describing the earlier objects boosted their visual matches, even though the question asks for a later event.
+> Show a pedestrian walking left across the foreground after the bus and bicycle are gone.
 
-To test this, hold the image index fixed and score the requested action alone. For simple “A after B” and “A before B” queries the default uses A. It also accepts the form “After B, A”. The raw query remains available with `--full-query`. This moved Q05 from 17.5 s to 49.0 s and left Q01–Q04 unchanged. The first four results matched on inspection in both runs. The fifth now shows the requested foreground action. These five examples informed the change, so they cannot estimate performance on unseen clips.
+### 1. Why the baseline returned the bus
 
-At 48, 49 and 50 s the pedestrian moves from beside the red SUV toward the left. The earlier foreground bus and cyclist have passed. A bus is visible in the far background at 49 s. This review interprets the query as referring to the earlier foreground crossing. The model itself cannot verify that ordering. A useful counterexample would show the same pedestrian crossing twice, once before and once after the bus. The current rule would give both queries the same ranking.
+The [original search](results/full-query.json) ranked individual frames against the entire sentence. Q05 picked **V2 at 17.5 s**, the same frame as the bus question. All four top-ranked frames showed the bus crossing. A possible explanation is that mentioning the bus and bicycle rewarded frames containing them. The search never compared earlier and later frames.
+
+### 2. What the first fix changed
+
+Keeping all 240 frame embeddings fixed, the [Stage 1 search](retrieval.py) sent only “Show a pedestrian walking left across the foreground” to CLIP. The top result moved to **V2 at 49.0 s**. Q01–Q04 kept their original timestamps.
+
+Manual review of the footage at 48, 49 and 50 s shows the pedestrian moving left from the red SUV. The earlier bus and cyclist have cleared the foreground. A bus is still visible in the distance, so the review treats “gone” as having left the foreground.
+
+### 3. What the fix still misses
+
+Changing just **after** to **before** produced the same result. The rule passes identical action text to CLIP in both cases.
+
+| Search | Top frame | Cosine score | What the frame shows |
+|---|---|---:|---|
+| Original sentence with `--full-query` | V2 · 17.5 s | 0.237796 | Bus crossing |
+| Stage 1 default, “after” | V2 · 49.0 s | 0.234407 | Pedestrian after the crossing |
+| Stage 1 default, “before” | V2 · 49.0 s | 0.234407 | Same pedestrian, wrong order |
+
+The first fix found the requested action. Only the manual review checked its timing. Scores for different prompts are not a measure of improvement. These five queries informed the change, so they cannot establish accuracy on unseen clips.
+
+Repeat the [two-query check](results/order-queries.json) against the saved index and compare with the [recorded output](results/order-check.json).
+
+```sh
+python main.py search --index index --queries results/order-queries.json --out index/order-replay.json
+```
+
+### 4. How a future version could check event order
+
+This is a proposal for Stage 4. Stage 1 still ranks one frame at a time.
+
+1. Read the target action, reference events and timing words from each query. For Q05 the target is the pedestrian walking left. The reference events are the bus and bicycle leaving the foreground.
+2. Score each event separately over time within each video. Group consecutive detections into intervals. Track the relevant objects across neighboring frames to distinguish an exit from a brief occlusion. For the pedestrian, check that the same person moves left.
+3. For Q05, compare each candidate crossing with the later of the two observed exits. Rank the frames that satisfy the requested order. If an exit cannot be verified, flag the timing as uncertain. All times come from the current video.
+4. Test on a new clip with a pedestrian crossing both before and after a bus passes. Reversing the timing word should select the other crossing. Repeat with different objects to check that the method generalizes.
 
 ## Measurements
 

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "after",
+    "text": "Show a pedestrian walking left across the foreground after the bus and bicycle are gone."
+  },
+  {
+    "id": "before",
+    "text": "Show a pedestrian walking left across the foreground before the bus and bicycle are gone."
+  }
+]
