@@ -109,11 +109,14 @@ class Encoder:
                                 return_tensors="pt")
         return self._encode(self.model.get_image_features, inputs)
 
-    def text(self, text):
-        inputs = self.processor(text=[text], truncation=True,
+    def texts(self, texts):
+        inputs = self.processor(text=texts, padding=True, truncation=True,
                                 max_length=self.model.config.text_config.max_position_embeddings,
                                 return_tensors="pt")
-        return self._encode(self.model.get_text_features, inputs)[0]
+        return self._encode(self.model.get_text_features, inputs)
+
+    def text(self, text):
+        return self.texts([text])[0]
 
 
 def tile_boxes(width, height):

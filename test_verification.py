@@ -11,7 +11,7 @@ from grounding import Subject, color_share, extract_subject
 from main import search
 from retrieval import Index, build_index
 from test_retrieval import ColorEncoder, write_clip
-from verification import Verifier, decide, subject_gaps, supported
+from verification import FAST, Verifier, decide, subject_gaps, supported
 
 
 class Checks(unittest.TestCase):
@@ -74,6 +74,7 @@ class Checks(unittest.TestCase):
 
     def test_unresolved_order_returns_no_frame(self):
         engine = Verifier.__new__(Verifier)
+        engine.rule = FAST
         engine.tagger = Mock()
         engine.tagger.tag.return_value = [("kite", "NN")]
         index = Index(np.array(["unknown"]*4), np.arange(4), np.ones((4, 2)), 1)
@@ -120,7 +121,7 @@ class BudgetTests(unittest.TestCase):
         winner, trace = shortlist(rows, (), Rule(), detect)
         self.assertEqual(winner, 3)
         self.assertEqual(detect.call_count, 2)
-        self.assertEqual(trace[2]["reason"], "verification budget reached")
+        self.assertEqual(trace[2]["reason"], "outside verification budget")
 
     def test_diagnostic_does_not_change_decision(self):
         from verification import Rule, ORIGINAL, shortlist
@@ -144,6 +145,7 @@ class BudgetTests(unittest.TestCase):
 
     def test_constant_curve_needs_no_division(self):
         engine = Verifier.__new__(Verifier)
+        engine.rule = FAST
         engine.tagger = Mock()
         engine.tagger.tag.return_value = [("flag", "NN")]
         index = Index(np.array(["other"]*3), np.arange(3), np.ones((3, 2)), 1)

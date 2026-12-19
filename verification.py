@@ -4,7 +4,8 @@ from dataclasses import asdict, dataclass
 import numpy as np
 from PIL import ImageOps
 
-from grounding import Grounder, extract_subject, tagger
+from grounding import Grounder, extract_subject, object_required, tagger
+from competition import LabelBank
 from regions import view_prompts
 from temporal import ordered_best, parse_order
 
@@ -20,8 +21,15 @@ class Rule:
     reject_gap: float | None = .06
     box_budget: int = 2
     preview_edge: int = 512
+    refine: bool = False
+    require_object: bool = False
+    min_margin: float | None = None
 
 
+FAST = Rule()
+PARSED = Rule(refine=True)
+OBJECTS = Rule(refine=True, require_object=True)
+SAFE = Rule(refine=True, require_object=True, min_margin=.01)
 ORIGINAL = Rule(min_prominence=None, reject_gap=None, box_budget=5, preview_edge=768)
 
 
@@ -32,6 +40,8 @@ def route(candidate, colored, rule):
     gap = candidate["gap"]
     if rule.reject_gap is not None and gap > rule.reject_gap:
         return "subject too far from peak"
+    if rule.require_object and candidate.get("object_required", True):
+        return "verify"
     prominent = (rule.min_prominence is not None and
                  candidate.get("prominence", 0.) >= rule.min_prominence)
     if not colored and (gap <= rule.strong_gap or (gap <= rule.max_gap and prominent)):
@@ -50,6 +60,10 @@ def decide(candidate, colored, rule=ORIGINAL):
         return "weak subject match" if weak else "weak detection"
     if colored and max(b["color_share"] for b in boxes) < rule.color_floor:
         return "color mismatch"
+    if (rule.min_margin is not None and not colored and candidate.get("object_required")
+            and boxes[0]["confidence"] < rule.strong_box):
+        if boxes[0]["competition"]["margin"] < rule.min_margin:
+            return "ambiguous label"
     return "pass"
 
 
@@ -61,17 +75,21 @@ def shortlist(candidates, colors, rule, detect, exhaustive=False):
     """
     records = []
     winner = None
-    calls = 0
+    # Spend limited box calls on candidates within the ordinary gap first.
+    # Preserve the rank order and the returned score of each passing result.
+    pending = [i for i, c in enumerate(candidates) if route(c, colors, rule) == "verify"]
+    if rule.require_object:
+        pending.sort(key=lambda i: candidates[i]["gap"] > rule.max_gap)
+    budget = set(pending[:rule.box_budget])
     for i, item in enumerate(candidates):
         c = dict(item, boxes=[])
         reason = route(c, colors, rule)
-        if reason == "verify" and calls >= rule.box_budget:
-            reason = "verification budget reached"
+        if reason == "verify" and i not in budget:
+            reason = "outside verification budget"
         c["checked"] = reason == "verify"
         if c["checked"] or exhaustive:
             c["boxes"] = detect(i)
         if c["checked"]:
-            calls += 1
             reason = decide(c, colors, rule)
         c["reason"] = reason
         records.append(c)
@@ -112,17 +130,20 @@ def rank(index, text, encoder, query_id, trace):
 
 
 class Verifier:
-    rule = Rule()
+    rule = SAFE
+    bank = None
 
-    def __init__(self, device, rule=Rule()):
+    def __init__(self, device, rule=SAFE):
         self.rule = rule
         self.tagger = tagger()
         self.detector = Grounder(device)
 
     def search(self, index, q, encoder, trace=None, exhaustive=False):
         curve, target = rank(index, q["text"], encoder, q["id"], trace)
-        subject = extract_subject(target, self.tagger)
-        gaps = subject_gaps(index, encoder.text(f"a photo of a {subject.noun}."))
+        subject = extract_subject(target, self.tagger, refine=self.rule.refine)
+        concrete = self.rule.require_object and object_required(subject)
+        concept = encoder.text(f"a photo of a {subject.noun}.")
+        gaps = subject_gaps(index, concept)
         rows = np.flatnonzero(np.isfinite(curve))
         scores = curve[rows]
         top = rows[np.argsort(-scores, kind="stable")[:5]]
@@ -133,7 +154,7 @@ class Verifier:
             a = index.answer(q["id"], row, curve[row])
             candidates.append(dict(
                 video=a["video_id"], time=a["time_s"], score=a["score"],
-                gap=round(float(gaps[row]), 6),
+                gap=round(float(gaps[row]), 6), object_required=concrete,
                 prominence=float((curve[row]-mean)/std) if std else 0.,
                 neighbor_supported=not subject.action or supported(index, curve, row),
             ))
@@ -143,7 +164,17 @@ class Verifier:
             edge = self.rule.preview_edge
             if max(image.size) > edge:
                 image = ImageOps.contain(image, (edge, edge))
-            return self.detector.boxes(image, subject)
+            boxes = self.detector.boxes(image, subject)
+            # Color already supplies an independent pixel check. For an
+            # ambiguous uncolored subject use the highest-confidence box.
+            if (concrete and not subject.colors and self.rule.min_margin is not None
+                    and boxes and self.rule.box_floor <= boxes[0]["confidence"] < self.rule.strong_box
+                    and candidates[i]["gap"] <= self.rule.max_gap):
+                if self.bank is None or self.bank.encoder is not encoder:
+                    self.bank = LabelBank(encoder)
+                best = boxes[0]
+                best["competition"] = self.bank.compare(image, best["box"], subject.noun, concept)
+            return boxes
 
         winner, records = shortlist(candidates, subject.colors, self.rule, detect, exhaustive)
         if trace is not None:

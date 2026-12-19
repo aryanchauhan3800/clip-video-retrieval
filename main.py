@@ -67,6 +67,10 @@ def main():
                        help="Reproduce Stage 2, always returning a frame")
     modes.add_argument("--original-verifier", dest="mode", action="store_const", const="original",
                        help="Run the earlier five-box Stage 3 policy for comparison")
+    modes.add_argument("--fast-verifier", dest="mode", action="store_const", const="fast",
+                       help="Reproduce the first speed optimization with its original parser")
+    modes.add_argument("--object-verifier", dest="mode", action="store_const", const="objects",
+                       help="Require object detection without regional label competition")
     find.set_defaults(mode="verified")
     find.add_argument("--exhaustive", action="store_true",
                       help="Record box evidence on all five candidates for offline experiments")
@@ -97,11 +101,12 @@ def main():
         encoder = Encoder(args.device)
         trace = []
         verifier = None
-        if args.mode in {"verified", "original"}:
-            from verification import ORIGINAL, Rule, Verifier
+        if args.mode in {"verified", "original", "fast", "objects"}:
+            from verification import FAST, OBJECTS, ORIGINAL, SAFE, Verifier
             if index.previews is None:
                 parser.error("Rebuild the index for Stage 3 or use --no-rejection.")
-            verifier = Verifier(encoder.device, ORIGINAL if args.mode == "original" else Rule())
+            policies = dict(verified=SAFE, original=ORIGINAL, fast=FAST, objects=OBJECTS)
+            verifier = Verifier(encoder.device, policies[args.mode])
         answers, times = search(index, queries, encoder, args.mode, trace, verifier, args.exhaustive)
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(answers, indent=2, allow_nan=False) + "\n", encoding="utf-8")

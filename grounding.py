@@ -1,6 +1,7 @@
 """Extract a visual subject from free text and check it on an indexed preview."""
 import re
 from dataclasses import dataclass
+from functools import lru_cache
 
 import numpy as np
 from PIL import ImageColor
@@ -28,11 +29,54 @@ def tagger():
         return PerceptronTagger()
 
 
-def extract_subject(text, tagger):
+@lru_cache(maxsize=1)
+def lexicon():
+    import nltk
+    from nltk.corpus import wordnet as wn
+    try:
+        wn.ensure_loaded()
+    except LookupError:
+        try:
+            nltk.download("wordnet", quiet=True, raise_on_error=True)
+            wn.ensure_loaded()
+        except (LookupError, ValueError, OSError) as exc:
+            raise RuntimeError("Cache English WordNet with python -m nltk.downloader wordnet") from exc
+    return wn
+
+
+@lru_cache(maxsize=4096)
+def material(word):
+    """A material before a noun describes the object. A material alone can be the target."""
+    wn = lexicon()
+    senses = wn.synsets(word, pos="n")
+    if not senses:
+        return False
+    return (senses[0].lexname() == "noun.substance" or
+            any(wn.synset("fabric.n.01") in sense.hypernyms() for sense in senses))
+
+
+def object_required(subject):
+    """Treat an unknown subject as concrete. A place or event can be a scene."""
+    if subject.colors:
+        return True
+    senses = lexicon().synsets(subject.noun.split()[-1], pos="n")
+    scene = {"noun.location", "noun.act", "noun.event", "noun.phenomenon", "noun.state"}
+    return not senses or senses[0].lexname() not in scene
+
+
+def extract_subject(text, tagger, *, refine=True):
     """Read the first noun group, preferring a direct object for a generic actor."""
     text = re.sub(r"^(find|show|locate|search for)( me)?\s+", "", text.lower().strip())
     words = re.findall(r"[a-z]+(?:-[a-z]+)*|[,;]", text)
     tags = tagger.tag(words)
+    if refine:
+        # A tagger can mistake the final noun of a material phrase for a
+        # pronoun. Recover a dictionary noun only in that local context.
+        for i, (word, tag) in enumerate(tags):
+            if (i and tag in {"WP", "WDT", "JJ"} and tags[i-1][1].startswith("NN")
+                    and material(words[i-1])
+                    and lexicon().synsets(word, pos="n")):
+                tags[i] = word, "NN"
     # The tagger sometimes treats a participle following a noun as another noun.
     def verb(i):
         word, tag = tags[i]
@@ -64,9 +108,19 @@ def extract_subject(text, tagger):
                     break
                 if verb(i) or tag == "IN":
                     break
+        if refine:
+            while len(phrase) > 1 and material(phrase[0]):
+                phrase.pop(0)
         return " ".join(phrase), tuple(colors)
 
     noun, colors = group(0)
+    if refine and "of" in words:
+        # For collections like a row of seats, ground the items themselves.
+        senses = lexicon().synsets(noun.replace(" ", "_"), pos="n")
+        if senses and senses[0].lexname() == "noun.group":
+            obj, shades = group(words.index("of") + 1)
+            if obj:
+                noun, colors = obj, shades
     actions = [i for i in range(len(tags)) if verb(i)]
     if noun in {"person", "people", "someone", "somebody", "man", "woman", "child", ""}:
         for i in actions:

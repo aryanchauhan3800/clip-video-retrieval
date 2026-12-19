@@ -86,3 +86,18 @@ Freeze settings in a local commit before running [six more questions](audit-quer
 against the same videos. [Separate visual labels](audit-labels.json) cover
 three real objects and three negatives. Count all six including any misses.
 Run the final policy once on this group, without changing it in response.
+
+### Object policy freeze
+
+Treat both Q01–Q20 and H01–H10 as known examples in this iteration.
+The tagger and WordNet recover material modifiers and grouped subjects.
+A concrete or unknown noun needs a detector box. Use the two calls first
+on candidates at most 0.04 below the subject peak, retaining rank order
+within each group. Apply the prior color check when the parsed subject
+has a color. For other concrete subjects where the strongest qualifying
+detection scores below 0.60, compare its tight detector crop with the
+80 fixed COCO names, excluding lexical equivalents and broader terms.
+Require a 0.01 cosine lead. We chose this round margin after examining
+the development examples, including the cart, and will report sensitivity.
+No time, location, answer, query ID or video ID is an input to these rules.
+Do not adjust this policy using the six new judgments.

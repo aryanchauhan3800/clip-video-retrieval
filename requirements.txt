@@ -7,3 +7,4 @@ torch==2.15.0
 # IDEA-Research/grounding-dino-tiny@a2bb814dd30d776dcf7e30523b00659f4f141c71
 transformers==4.57.6
 nltk==3.9.2
+# NLTK data for English parsing: averaged_perceptron_tagger_eng and wordnet
