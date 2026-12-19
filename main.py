@@ -26,10 +26,15 @@ def read_queries(path):
 
 def search(index, queries, encoder, mode="temporal", trace=None, verifier=None, exhaustive=False):
     results, latency_ms = [], []
+    sync = getattr(encoder, "synchronize", None)
     for q in queries:
+        if sync:
+            sync()
         start = perf_counter()
         if verifier is not None:
             results.append(verifier.search(index, q, encoder, trace, exhaustive))
+            if sync:
+                sync()
             latency_ms.append(1000 * (perf_counter() - start))
             continue
         order = parse_order(q["text"]) if mode == "temporal" else None
@@ -42,6 +47,8 @@ def search(index, queries, encoder, mode="temporal", trace=None, verifier=None, 
                 results.append(index.best(q["id"], encoder.text(scene), encoder.text(detail)))
             else:
                 results.append(index.best(q["id"], encoder.text(text)))
+        if sync:
+            sync()
         latency_ms.append(1000 * (perf_counter() - start))
     return results, latency_ms
 
@@ -71,6 +78,10 @@ def main():
                        help="Reproduce the first speed optimization with its original parser")
     modes.add_argument("--object-verifier", dest="mode", action="store_const", const="objects",
                        help="Require object detection without regional label competition")
+    modes.add_argument("--stage3", dest="mode", action="store_const", const="stage3",
+                       help="Use the previous verification rules without relation checks")
+    find.add_argument("--no-detector-cache", action="store_true",
+                      help="Run every detector forward pass, including duplicates")
     find.set_defaults(mode="verified")
     find.add_argument("--exhaustive", action="store_true",
                       help="Record box evidence on all five candidates for offline experiments")
@@ -85,9 +96,11 @@ def main():
             parser.error("fps and batch size must be positive")
         start = perf_counter()
         encoder = Encoder(args.device)
+        encoder.synchronize()
         loaded = perf_counter()
         index = build_index(args.videos, encoder, args.fps, args.batch_size, views=args.views)
         size = index.save(args.out)
+        encoder.synchronize()
         end = perf_counter()
         stats = dict(fps=args.fps, batch_size=args.batch_size, frames=len(index.ids),
                      per_video=dict(Counter(index.ids.tolist())), index_bytes=size,
@@ -101,12 +114,14 @@ def main():
         encoder = Encoder(args.device)
         trace = []
         verifier = None
-        if args.mode in {"verified", "original", "fast", "objects"}:
+        if args.mode in {"verified", "original", "fast", "objects", "stage3"}:
             from verification import FAST, OBJECTS, ORIGINAL, SAFE, Verifier
             if index.previews is None:
                 parser.error("Rebuild the index for Stage 3 or use --no-rejection.")
-            policies = dict(verified=SAFE, original=ORIGINAL, fast=FAST, objects=OBJECTS)
-            verifier = Verifier(encoder.device, policies[args.mode])
+            policies = dict(verified=SAFE, stage3=SAFE, original=ORIGINAL, fast=FAST, objects=OBJECTS)
+            verifier = Verifier(encoder.device, policies[args.mode], relations=args.mode == "verified")
+            if args.no_detector_cache or args.mode == "stage3":
+                verifier.detector.set_cache_size(0)
         answers, times = search(index, queries, encoder, args.mode, trace, verifier, args.exhaustive)
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(answers, indent=2, allow_nan=False) + "\n", encoding="utf-8")
@@ -129,6 +144,8 @@ def main():
                          mean_ms=round(sum(warm) / len(warm), 3),
                          p95_ms=round(sorted(warm)[len(warm)-1-len(warm)//20], 3),
                          median_ms_in_query_order=per_query)
+        if verifier is not None:
+            stats["detector_cache"] = verifier.detector._infer.cache_info()._asdict()
     stats["views"] = ("motion" if index.boxes is not None else
                       "grid" if index.tiles is not None else "full")
     stats["tiles_per_frame"] = 0 if index.tiles is None else index.tiles.shape[1]

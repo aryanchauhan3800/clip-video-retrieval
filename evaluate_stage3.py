@@ -50,7 +50,7 @@ def masked(answers, keep):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--answers", type=Path, default=Path("answers.json"))
+    parser.add_argument("--answers", type=Path, default=Path("results/stage3/answers.json"))
     parser.add_argument("--folder", type=Path, default=Path("results/stage3"))
     args = parser.parse_args()
     root = args.folder

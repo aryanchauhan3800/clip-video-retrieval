@@ -1,0 +1,18 @@
+{
+  "stage3": {
+    "positive": 20,
+    "absent": 4,
+    "rejected_false": 4,
+    "rejected_real": 2,
+    "timed_hits": 14,
+    "correct": 18
+  },
+  "stage4": {
+    "positive": 20,
+    "absent": 4,
+    "rejected_false": 4,
+    "rejected_real": 0,
+    "timed_hits": 18,
+    "correct": 22
+  }
+}

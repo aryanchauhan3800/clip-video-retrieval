@@ -139,7 +139,7 @@ if __name__ == "__main__":
     parser.add_argument("--index", type=Path, required=True)
     parser.add_argument("--queries", type=Path, default=Path("queries.json"))
     parser.add_argument("--answers", type=Path, default=Path("answers.json"))
-    parser.add_argument("--out", type=Path, default=Path("results/stage3/locations.json"))
+    parser.add_argument("--out", type=Path, default=Path("results/stage4/locations.json"))
     parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     args = parser.parse_args()
     result = run(Index.load(args.index), read_queries(args.queries),

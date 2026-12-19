@@ -1,0 +1,25 @@
+id,stage3,stage3_grade,stage4,stage4_grade,changed,check
+Q01,V1 at 39.5 s,in window,V1 at 39.5 s,in window,False,Waiting area with rows of benches.
+Q02,V2 at 20 s,in window,V2 at 20 s,in window,False,Large coach in near lane.
+Q03,V2 at 37.5 s,in window,V2 at 37.5 s,in window,False,"Cyclist crossing the aisle, visible between parked vehicles. Middle of crossing is clearer."
+Q04,V1 at 40.5 s,in window,V1 at 40.5 s,in window,False,Person on pink bench near window.
+Q05,V2 at 49 s,in window,V2 at 49 s,in window,False,"Leftward walk after the foreground crossings, outside the SUV occlusion."
+Q06,V1 at 14.5 s,outside window,V1 at 14.5 s,outside window,False,Camouflage backpack on black bench. Check for partial obstruction by passersby.
+Q07,V2 at 42 s,in window,V2 at 42 s,in window,False,Red hydrant on grass just above the left parked cars.
+Q08,V3 at 44.5 s,in window,V3 at 44.5 s,in window,False,Silver drink containers on the table beside the bleachers.
+Q09,V4 at 52 s,in window,V4 at 52 s,in window,False,Orange packets on the near end of the folding table.
+Q10,V3 at 9 s,in window,V3 at 9 s,in window,False,"Red top standing to the left of the leftmost chair, before crossing toward the rows."
+Q11,V4 at 33.5 s,in window,V4 at 33.5 s,in window,False,"Black jacket, bent over bag on floor with green footwear. Hair and shoes also visible in neighboring frames."
+Q12,V3 at 53.5 s,in window,V3 at 53.5 s,in window,False,Arm extended toward items on drink table. Proximity alone is insufficient.
+Q13,V4 at 44 s,outside window,V4 at 9.5 s,in window,True,Person in blue rising from chair. Exclude later standing.
+Q14,NOT_FOUND,correct rejection,NOT_FOUND,correct rejection,False,"Gym floor and people, no cyclist crossing indoors."
+Q15,V1 at 50 s,in window,V1 at 50 s,in window,False,Small sign on a narrow black pole by the left wall.
+Q16,NOT_FOUND,correct rejection,NOT_FOUND,correct rejection,False,A white coach crosses the lot. No bright yellow school bus.
+Q17,V1 at 59 s,in window,V1 at 59 s,in window,False,Light handbag beside the seated person in a pale top. Check for occlusion.
+Q18,NOT_FOUND,correct rejection,NOT_FOUND,correct rejection,False,No bright yellow motorcycle helmet on the people in the locker hallway.
+Q19,V4 at 11 s,outside window,V4 at 11 s,outside window,False,Customer in dark sunglasses reaches across the snack table to meet the seller's hand.
+Q20,NOT_FOUND,correct rejection,NOT_FOUND,correct rejection,False,"Pink bench indoors, no red bicycle beside it."
+Q21,NOT_FOUND,lost positive,V2 at 49 s,in window,True,Pedestrian visibly left of the red SUV on the near driveway.
+Q22,V2 at 16.5 s,outside window,V2 at 19 s,in window,True,Bus overlaps the orange lift in the image before the cyclist appears.
+Q23,NOT_FOUND,lost positive,V4 at 38 s,in window,True,"After the bend, customer upright with the bag at shoulder level at the snack table."
+Q24,V3 at 54.5 s,in window,V3 at 54.5 s,in window,False,Dark-clothed person moving left toward the table after the light-blue person arrives.

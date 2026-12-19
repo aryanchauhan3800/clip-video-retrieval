@@ -20,7 +20,7 @@ def isolated_search(index, queries, reference):
     """Give a separate process runtime code, new IDs, the saved index and queries."""
     with tempfile.TemporaryDirectory() as temp:
         folder = Path(temp)
-        for module in ("main", "retrieval", "regions", "temporal", "verification", "grounding", "competition"):
+        for module in ("main", "retrieval", "regions", "temporal", "verification", "grounding", "competition", "relations"):
             shutil.copyfile(module+".py", folder/(module+".py"))
         shutil.copyfile("coco_labels.txt", folder/"coco_labels.txt")
         renamed = [{"id": f"example-{i}", "text": q["text"]}
@@ -43,8 +43,8 @@ def isolated_search(index, queries, reference):
 
 
 def audit():
-    given = read_queries(Path("queries.json"))
-    reference = data("answers.json")
+    given = read_queries(ROOT/"queries.json")
+    reference = data(ROOT/"answers.json")
     stats = data(STUDY/"paired.json")["timings"]
     for name, file in (("always", ROOT/"baseline/answers.json"),
                        ("original", ROOT/"original/answers.json"), ("optimized", ROOT/"fast/answers.json")):

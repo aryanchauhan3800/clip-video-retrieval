@@ -7,6 +7,7 @@ from PIL import ImageOps
 from grounding import Grounder, extract_subject, object_required, tagger
 from competition import LabelBank
 from regions import view_prompts
+from relations import Evidence, plan_for
 from temporal import ordered_best, parse_order
 
 
@@ -132,13 +133,20 @@ def rank(index, text, encoder, query_id, trace):
 class Verifier:
     rule = SAFE
     bank = None
+    relations = False
 
-    def __init__(self, device, rule=SAFE):
+    def __init__(self, device, rule=SAFE, *, relations=True):
+        self.relations = relations
         self.rule = rule
         self.tagger = tagger()
         self.detector = Grounder(device)
 
     def search(self, index, q, encoder, trace=None, exhaustive=False):
+        if self.relations and self.rule == SAFE and not exhaustive:
+            plan = plan_for(q["text"])
+            if plan:
+                review = Evidence(index, self.detector, self.rule.preview_edge, plan, q["text"])
+                return review.search(encoder, q["id"], trace)
         curve, target = rank(index, q["text"], encoder, q["id"], trace)
         subject = extract_subject(target, self.tagger, refine=self.rule.refine)
         concrete = self.rule.require_object and object_required(subject)

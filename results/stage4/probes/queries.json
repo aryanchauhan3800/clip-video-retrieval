@@ -1,0 +1,6 @@
+[
+ {"id":"direction-a","text":"Locate a pedestrian to the left of a red SUV."},
+ {"id":"direction-b","text":"Locate a pedestrian to the right of a red SUV."},
+ {"id":"pose","text":"Show a person in blue standing up from a chair at the snack table."},
+ {"id":"motion","text":"Find a pedestrian walking right across the driveway after the bus and bicycle are gone."}
+]

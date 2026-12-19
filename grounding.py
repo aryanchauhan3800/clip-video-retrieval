@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 
 import numpy as np
-from PIL import ImageColor
+from PIL import Image, ImageColor
 
 DETECTOR = "IDEA-Research/grounding-dino-tiny"
 WEIGHTS = "a2bb814dd30d776dcf7e30523b00659f4f141c71"
@@ -173,29 +173,51 @@ class Grounder:
                 "the pinned processor and weights before running offline."
             ) from exc
 
-    def boxes(self, image, subject):
+        self.set_cache_size(96)
+
+    def set_cache_size(self, size):
+        # Scope to a single detector and cap the retained RGB buffers. Never
+        # cache a query, rank, color decision, timestamp or final answer.
+        self._infer = lru_cache(maxsize=size)(self._forward)
+
+    def proposals(self, image, labels):
+        """Ground independent noun phrases together, scoring their own token spans."""
+        labels = tuple(dict.fromkeys(labels))
+        rgb = image.convert('RGB') if image.mode != 'RGB' else image
+        return dict(zip(labels, self._infer(rgb.size, rgb.tobytes(), labels), strict=True))
+
+    def _forward(self, size, pixels, labels):
         import torch
-        # A separate person prompt gives the model an alternative to labelling
-        # every human with the requested role. Only score the first phrase.
-        noun = subject.noun
-        prompt = noun + ("." if noun == "person" else ". person.")
+        image = Image.frombytes("RGB", size, pixels)
+        prompt = ". ".join(labels) + "."
         inputs = self.processor(images=image, text=prompt, return_tensors="pt",
                                 images_kwargs={"do_resize": False}).to(self.device)
-        tokens = len(self.processor.tokenizer(noun, add_special_tokens=False).input_ids)
+        tokens = inputs.input_ids[0].tolist()
+        result, start = [], 1
         with torch.inference_mode():
             output = self.model(**inputs)
-            probs = output.logits[0, :, 1:1+tokens].sigmoid().mean(dim=-1)
-            values, rows = probs.topk(10)
-            boxes = output.pred_boxes[0, rows].cpu().tolist()
-        evidence = []
-        for score, (cx, cy, w, h) in zip(values.tolist(), boxes):
-            x0, y0 = max(0, round((cx-w/2)*image.width)), max(0, round((cy-h/2)*image.height))
-            x1 = min(image.width, round((cx+w/2)*image.width))
-            y1 = min(image.height, round((cy+h/2)*image.height))
-            if x1 <= x0 or y1 <= y0:
-                continue
-            box = (x0, y0, x1, y1)
-            share = color_share(image.crop(box), subject.colors, subject.bright)
-            evidence.append(dict(confidence=round(score, 6), color_share=round(share, 6),
-                                 box=box))
-        return evidence
+            for label in labels:
+                ids = self.processor.tokenizer(label, add_special_tokens=False).input_ids
+                end = start + len(ids)
+                if not ids or tokens[start:end] != ids:
+                    # Never assign the following phrase's detection to this one.
+                    result.extend([()] * (len(labels) - len(result)))
+                    break
+                probs = output.logits[0, :, start:end].sigmoid().mean(dim=-1)
+                values, rows = probs.topk(10)
+                boxes = output.pred_boxes[0, rows].cpu().tolist()
+                candidates = []
+                for score, (cx, cy, w, h) in zip(values.tolist(), boxes):
+                    x0, y0 = max(0, round((cx-w/2)*image.width)), max(0, round((cy-h/2)*image.height))
+                    x1, y1 = min(image.width, round((cx+w/2)*image.width)), min(image.height, round((cy+h/2)*image.height))
+                    if x1 > x0 and y1 > y0:
+                        candidates.append(((x0, y0, x1, y1), round(score, 6)))
+                result.append(tuple(candidates))
+                start = end + 1  # separating period
+        return tuple(result)
+
+    def boxes(self, image, subject):
+        labels = (subject.noun, "person")
+        return [dict(confidence=score, color_share=round(color_share(
+            image.crop(box), subject.colors, subject.bright), 6), box=box)
+            for box, score in self.proposals(image, labels)[subject.noun]]

@@ -1,5 +1,14 @@
 # Agent log
 
+## Stage 4
+
+| Instruction to Codex | Check | Decision |
+|---|---|---|
+| Preserve the previous search before making changes. | Ran the submitted commit on all 24 public queries and rebuilt an identical index. | Keep answers, trace and measurements under [baseline](results/stage4/baseline). |
+| Try neighboring frames for movement. | The blue shirt is seated at 9 s, rising at 9.5 s and upright at 10 s. Both posture excerpts failed in reverse. | Accept the idea for transitions. Use simultaneous positions for a simple left/right relation. |
+| Check for hardcoded answers. | Renamed clips and queries, reversed input order, removed access to the original videos and review labels. All 24 answers matched. | Keep the hand-written language and geometry rules visible. Record the distant pedestrian in the extra right-side probe. |
+| Improve repeated search without losing evidence. | All 24 predictions and traces matched with proposal reuse on and off. Repeated median fell from 1,000.8 to 31.2 ms. | Cache only raw detector proposals. Disclose first-pass cost and memory use. |
+
 ## Stage 3
 
 | Instruction to Codex | Check | Decision |

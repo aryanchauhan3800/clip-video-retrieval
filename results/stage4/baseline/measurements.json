@@ -1,0 +1,279 @@
+{
+  "commit": "010ede84ddeb6bb7df95a439c29ebed14e2b4a4c",
+  "recorded_utc": "2026-12-19T04:17:07.295878+00:00",
+  "machine": "Apple M2",
+  "os": "macOS-27.0.1-arm64-arm-64bit",
+  "python": "3.12.14",
+  "versions": {
+    "av": "19.0.2",
+    "numpy": "2.5.5",
+    "Pillow": "13.0.0",
+    "torch": "2.15.0",
+    "transformers": "4.57.6",
+    "nltk": "3.9.2"
+  },
+  "indexing": {
+    "device": "mps",
+    "model": "openai/clip-vit-base-patch32",
+    "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "frames": 480,
+    "per_video": {
+      "V1": 120,
+      "V2": 120,
+      "V3": 120,
+      "V4": 120
+    },
+    "fps": 2,
+    "batch_size": 16,
+    "views": "motion",
+    "tiles_per_frame": 2,
+    "index_bytes": 44994073,
+    "model_load_s": 5.035251041001175,
+    "extract_s": 31.323815042000206,
+    "save_s": 0.07665241700306069,
+    "index_s": 31.400467459003266,
+    "total_s": 36.43571850000444,
+    "including_script_imports_s": 36.80028529200354
+  },
+  "search": {
+    "mode": "verified",
+    "device": "mps",
+    "detector": "IDEA-Research/grounding-dino-tiny",
+    "weights": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+    "detector_device": "cpu",
+    "detector_threads": 4,
+    "rule": {
+      "strong_gap": 0.02,
+      "max_gap": 0.04,
+      "box_floor": 0.15,
+      "strong_box": 0.6,
+      "color_floor": 0.05,
+      "min_prominence": 1.75,
+      "reject_gap": 0.06,
+      "box_budget": 2,
+      "preview_edge": 512,
+      "refine": true,
+      "require_object": true,
+      "min_margin": 0.01
+    },
+    "queries_per_pass": 24,
+    "warmup_passes": 1,
+    "measured_passes": 3,
+    "startup_to_ready_s": 5.231819666994852,
+    "first_query_s": 6.643104292001226,
+    "launch_to_first_answer_s": 11.8749310839994,
+    "warmup": {
+      "n": 24,
+      "median_ms": 586.9430415004899,
+      "p95_ms": 2488.788583999849,
+      "mean_ms": 962.8114965422961,
+      "total_s": 23.10747591701511
+    },
+    "warm": {
+      "n": 72,
+      "median_ms": 571.1295205037459,
+      "p95_ms": 1274.185166999814,
+      "mean_ms": 692.627653319505,
+      "total_s": 49.86919103900436
+    },
+    "warm_by_pass": [
+      {
+        "n": 24,
+        "median_ms": 539.868520500022,
+        "p95_ms": 1092.5430830029654,
+        "mean_ms": 589.2959791244721,
+        "total_s": 14.14310349898733
+      },
+      {
+        "n": 24,
+        "median_ms": 624.9058749963297,
+        "p95_ms": 2117.864958003338,
+        "mean_ms": 864.5105902084348,
+        "total_s": 20.748254165002436
+      },
+      {
+        "n": 24,
+        "median_ms": 570.9899169996788,
+        "p95_ms": 1225.292625000293,
+        "mean_ms": 624.0763906256083,
+        "total_s": 14.977833375014598
+      }
+    ],
+    "warm_by_query": {
+      "Q01": {
+        "n": 3,
+        "median_ms": 556.5651249999064,
+        "p95_ms": 575.3302500015707,
+        "mean_ms": 562.1792219996374,
+        "total_s": 1.6865376659989124
+      },
+      "Q02": {
+        "n": 3,
+        "median_ms": 561.7645000020275,
+        "p95_ms": 594.3541660017218,
+        "mean_ms": 569.7694720026144,
+        "total_s": 1.7093084160078433
+      },
+      "Q03": {
+        "n": 3,
+        "median_ms": 585.7150420051767,
+        "p95_ms": 1155.7054170043557,
+        "mean_ms": 749.1932086704765,
+        "total_s": 2.2475796260114294
+      },
+      "Q04": {
+        "n": 3,
+        "median_ms": 602.705249999417,
+        "p95_ms": 3829.5198749983683,
+        "mean_ms": 1644.5294166648334,
+        "total_s": 4.9335882499945
+      },
+      "Q05": {
+        "n": 3,
+        "median_ms": 633.7098329968285,
+        "p95_ms": 2117.864958003338,
+        "mean_ms": 1117.4494303340907,
+        "total_s": 3.352348291002272
+      },
+      "Q06": {
+        "n": 3,
+        "median_ms": 534.6420420028153,
+        "p95_ms": 596.07283299556,
+        "mean_ms": 552.5608473326429,
+        "total_s": 1.6576825419979286
+      },
+      "Q07": {
+        "n": 3,
+        "median_ms": 551.0007909979322,
+        "p95_ms": 778.1283750009607,
+        "mean_ms": 615.2083886675731,
+        "total_s": 1.8456251660027192
+      },
+      "Q08": {
+        "n": 3,
+        "median_ms": 1092.5430830029654,
+        "p95_ms": 1305.7432499990682,
+        "mean_ms": 1154.369833333476,
+        "total_s": 3.463109500000428
+      },
+      "Q09": {
+        "n": 3,
+        "median_ms": 592.6125000041793,
+        "p95_ms": 598.8328750026994,
+        "mean_ms": 583.625902669155,
+        "total_s": 1.7508777080074651
+      },
+      "Q10": {
+        "n": 3,
+        "median_ms": 623.2897080044495,
+        "p95_ms": 653.7389169970993,
+        "mean_ms": 615.0224026690315,
+        "total_s": 1.8450672080070945
+      },
+      "Q11": {
+        "n": 3,
+        "median_ms": 556.4277500016033,
+        "p95_ms": 723.5912079995614,
+        "mean_ms": 600.3985416658301,
+        "total_s": 1.80119562499749
+      },
+      "Q12": {
+        "n": 3,
+        "median_ms": 566.649583997787,
+        "p95_ms": 585.786666997592,
+        "mean_ms": 553.4869863307298,
+        "total_s": 1.6604609589921893
+      },
+      "Q13": {
+        "n": 3,
+        "median_ms": 543.4771660002298,
+        "p95_ms": 560.4797080013668,
+        "mean_ms": 534.3987496671616,
+        "total_s": 1.6031962490014848
+      },
+      "Q14": {
+        "n": 3,
+        "median_ms": 34.07099999458296,
+        "p95_ms": 36.74662500270642,
+        "mean_ms": 34.70244433022648,
+        "total_s": 0.10410733299067942
+      },
+      "Q15": {
+        "n": 3,
+        "median_ms": 538.6382910000975,
+        "p95_ms": 661.8828749997192,
+        "mean_ms": 576.4191386673095,
+        "total_s": 1.7292574160019285
+      },
+      "Q16": {
+        "n": 3,
+        "median_ms": 1064.3498330027796,
+        "p95_ms": 1170.9279589995276,
+        "mean_ms": 1079.6206253338216,
+        "total_s": 3.238861876001465
+      },
+      "Q17": {
+        "n": 3,
+        "median_ms": 574.2204580019461,
+        "p95_ms": 594.5910420050495,
+        "mean_ms": 571.9597220013384,
+        "total_s": 1.7158791660040151
+      },
+      "Q18": {
+        "n": 3,
+        "median_ms": 1088.2577080046758,
+        "p95_ms": 1225.292625000293,
+        "mean_ms": 1100.5052220013265,
+        "total_s": 3.3015156660039793
+      },
+      "Q19": {
+        "n": 3,
+        "median_ms": 39.060249997419305,
+        "p95_ms": 71.57412500237115,
+        "mean_ms": 48.50615266574702,
+        "total_s": 0.14551845799724106
+      },
+      "Q20": {
+        "n": 3,
+        "median_ms": 26.455540995812044,
+        "p95_ms": 27.34233299997868,
+        "mean_ms": 26.208832998236176,
+        "total_s": 0.07862649899470853
+      },
+      "Q21": {
+        "n": 3,
+        "median_ms": 1090.3043750004144,
+        "p95_ms": 1274.185166999814,
+        "mean_ms": 1144.8684723315334,
+        "total_s": 3.4346054169946
+      },
+      "Q22": {
+        "n": 3,
+        "median_ms": 523.6420840010396,
+        "p95_ms": 655.9674999953131,
+        "mean_ms": 556.7405973318577,
+        "total_s": 1.6702217919955729
+      },
+      "Q23": {
+        "n": 3,
+        "median_ms": 1110.5655840001418,
+        "p95_ms": 1141.2460840001586,
+        "mean_ms": 1108.7209726659542,
+        "total_s": 3.3261629179978627
+      },
+      "Q24": {
+        "n": 3,
+        "median_ms": 517.118332994869,
+        "p95_ms": 534.7485420061275,
+        "mean_ms": 522.6190973335179,
+        "total_s": 1.5678572920005536
+      }
+    },
+    "all_passes_identical": true,
+    "warmup_detector_calls": 26,
+    "percentile_method": "Nearest rank on all 72 warm calls, excluding the entire first pass.",
+    "timing": "Fresh child process with local weights. Cold is launch through first in-memory answer including Python, imports, queries, index, model loads and Q01. Warm calls time main.search for one query including text features, ranking and any pixel checks. Synchronize MPS before and after every query. No logging, gallery work, JSON file writing or process startup in warm samples.",
+    "caching": "Reuse loaded models, indexed embeddings, stored JPEG previews, tagger, lexical caches and lazy class label vectors. No new caching, no saved queries or answer reuse. Filesystem cache not flushed. No download time.",
+    "inputs": "all_public.json in order for each pass. Unchanged Stage 3 defaults. CLIP 224 px padded, stored previews up to 768 px, detector input up to 512 px on the long side."
+  }
+}

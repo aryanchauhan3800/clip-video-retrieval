@@ -1,5 +1,11 @@
 # Changelog
 
+## Stage 4 · Local review
+
+- Preserved the submitted Stage 3 run on all 24 questions and archived its original 20-query answers, queries and contact sheet.
+- Added relative position, crossing, posture and walking checks over saved frames. Added direction and reverse-order controls. Local hits rose from 18 to 22 of 24.
+- Reused detector proposals across repeated searches. Measured the same Stage 4 search with and without reuse and saved cold and per-query timings. See the [report](docs/STAGE4.md).
+
 ## Stage 3
 
 - Froze six additional questions and labels in `783afb3`. Froze the revised search in `47f90d6` before running them. It rejected three absent targets, kept the construction lift and missed the ATM and basketball hoop.

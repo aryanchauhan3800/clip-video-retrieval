@@ -1,10 +1,22 @@
 # Find the moment
 
-Search silent MP4s by text. Build the index once and query it in a separate process. Stage 3 checks whether a candidate has enough evidence to return a timestamp. The local comparison covers four videos, 20 supplied questions and two groups of additional checks with ten and six questions.
+Search silent MP4s by text. Build the index once, then search from a separate process using only the index and a JSON file of requests.
 
-[Stage 3 notes](NOTES.md) · [Answers](answers.json) · [Contact sheet](contact_sheet.png) · [Experiment results](results/stage3/metrics.json) · [Agent log](AGENT_LOG.md) · [Changelog](CHANGELOG.md)
+[Stage 4 report](docs/STAGE4.md) · [All 24 answers](answers.json) · [Contact sheet](contact_sheet.png) · [Compared with Stage 3](results/stage4/comparison.csv) · [Setup](#setup-and-run) · [Agent log](AGENT_LOG.md) · [Changelog](CHANGELOG.md)
+
+## Stage 4 results
+
+The new search scored **22/24** on our manual windows, up from **18/24** on the same public questions. Three new requests and the earlier chair rise improved. Q06 and Q19 remain outside the windows. These are local development results.
+
+![Final four requests with markers for the subject and visible context](results/stage4/new-queries.jpg)
+
+[Four changed results](results/stage4/changes.jpg) · [Two posture sequences](results/stage4/transitions.jpg) · [Detector evidence](results/stage4/search.json) · [Speed measurements](results/stage4/measurements.json)
+
+Repeated queries in one process took a median **31.2 ms** with cached detector proposals. The same code took **1,000.8 ms** without reuse. A fresh process starts with an empty cache. See [the matched runs](docs/STAGE4.md#measuring-the-detector-bottleneck) for cold time, indexing and p95.
 
 ## Stage 3 results
+
+[Stage 3 notes](NOTES.md) · [20 questions](results/stage3/queries.json) · [Stage 3 answers](results/stage3/answers.json)
 
 On the supplied questions the verifier rejected all four absent requests and kept all 16 genuine requests. Thirteen matches fell in the right time window, giving **17/20** against **13/20** for always returning a frame. Two absent requests were in the original calibration set and two were outside it.
 
@@ -18,7 +30,7 @@ The new checks increased the supplied warm median from **44.2 to 590.4 ms** in t
 
 [What the verifier actually saw](results/stage3/object-review.jpg) · [Changes and timings](docs/OBJECT_CHECKS.md) · [What we tested](NOTES.md#what-we-tested-with-clip-frozen) · [First experiments](docs/STAGE3.md) · [Proposed CLIP fine-tuning with hard negatives](docs/STAGE3.md#proposed-clip-fine-tuning)
 
-The [contact sheet](contact_sheet.png) and the right side of each comparison show estimated locations. Teal outlines mark the subject. Amber marks context only. Salmon outlines on the first ten-question review identify false matches after manual inspection. For Q19 the table is visible while the handoff is missing. The left side keeps the raw frame. [Locations and detection scores](results/stage3/locations.json)
+The [contact sheet](results/stage3/contact_sheet.png) and the right side of each comparison show estimated locations. Teal outlines mark the subject. Amber marks context only. Salmon outlines on the first ten-question review identify false matches after manual inspection. For Q19 the table is visible while the handoff is missing. The left side keeps the raw frame. [Locations and detection scores](results/stage3/locations.json)
 
 | Before and after | What to inspect |
 |---|---|
@@ -28,7 +40,7 @@ The [contact sheet](contact_sheet.png) and the right side of each comparison sho
 | [Q13–16](results/stage3/Q13-Q16.jpg) | Chair rise, gym cyclist, sign and bus color |
 | [Q17–20](results/stage3/Q17-Q20.jpg) | Handbag, helmet, exchange and bicycle |
 
-[Stage 2 on all 20](results/stage3/baseline/answers.json) · [Updated results](answers.json) · [Per-query comparison](results/stage3/comparison.csv) · [Calibration choices](evaluation/stage3-protocol.md) · [Q19 inspection](results/stage3/q19-review.jpg)
+[Stage 2 on all 20](results/stage3/baseline/answers.json) · [Updated results](results/stage3/answers.json) · [Per-query comparison](results/stage3/comparison.csv) · [Calibration choices](evaluation/stage3-protocol.md) · [Q19 inspection](results/stage3/q19-review.jpg)
 
 ## Stage 2 results
 
@@ -61,14 +73,41 @@ VIDEOS=../videos
 
 python main.py index --videos "$VIDEOS" --out index
 python main.py search --index index --queries queries.json --out answers.json
-python localize.py --index index
-python contact_sheet.py --videos "$VIDEOS" --locations results/stage3/locations.json
 python -m unittest -v
 ```
 
 Indexing defaults to 2 fps, batches of 16 images and `--views motion`. Use `--views full` for the Stage 1 index or `--views grid` for six fixed crops. Pair either with `search --no-rejection` to run the earlier ranker. CLIP prefers CUDA, then Apple MPS, then CPU. The box detector uses CUDA when selected and CPU otherwise to limit memory on Apple Silicon. Use `--device cpu` to override. Only indexing and rendering need the original videos. Search reads vectors, video IDs, times and JPEG previews from `frames.npz`. It accepts no source-video path. Weights are pinned in code and listed as model assets in [requirements.txt](requirements.txt). If an asset is unavailable, search stops with a loading error. It never silently disables verification. To prefetch language data, run `python -m nltk.downloader averaged_perceptron_tagger_eng wordnet`.
 
+### Reproduce Stage 4
+
+Search selects a rule from the text and scores up to five separated candidate moments for supported spatial or posture relations. Other queries use the existing verifier. Use the same two commands above for any number of MP4 files with unique stems and any new JSON query list. Use a different output path when trying your own queries.
+
+Run the following checks separately on the four public clips. The benchmark launches a new worker, excludes a warm-up pass and records three timed passes. The Stage 3 switch replays the previous rules in this checkout. The archived baseline used the actual [submitted commit](results/stage4/baseline/commit.txt).
+
+```sh
+python benchmark_stage4.py --index index --stage3 --out index/prior
+python benchmark_stage4.py --index index --no-detector-cache --out index/uncached
+python benchmark_stage4.py --index index --out index/repeated
+diff results/stage4/baseline/answers.json index/prior/answers.json
+diff answers.json index/repeated/answers.json
+diff index/uncached/answers.json index/repeated/answers.json
+diff index/uncached/trace.json index/repeated/trace.json
+python evaluate_stage4.py
+python replay_stage4.py --index index
+python check_stage3.py --index index
+python contact_sheet.py --videos "$VIDEOS" --locations results/stage4/locations.json
+```
+
+The last four commands are offline checks and rendering. The replay uses the saved candidate trace. The isolated search test also checks archived Stage 3 data before renaming video and query IDs for the current answers. The supplied location file uses the target box from each new relation check and reuses display markers for identical older answers. Omit `--locations` for plain frames. Rendered frames and review windows never enter retrieval.
+
+[Extra wording probes](results/stage4/probes/queries.json) run with the same search command. Asking for the pedestrian on the left gave V2 at 49 s. Switching to the right without a same-driveway condition found [a distant pedestrian at 29 s](results/stage4/probes/right.jpg). Rephrasing the chair rise gave V4 at 9.5 s. A request for a rightward walk after both crossings was rejected. These [diagnostics](results/stage4/probes/answers.json) use familiar scenes and do not enter the accuracy count.
+
+<details>
+<summary>Historical Stage 3 reproduction and verification experiments</summary>
+
 ### Reproduce Stage 3
+
+Run this historical section in a separate checkout of the [submitted Stage 3 snapshot](https://github.com/aryanchauhan3800/clip-video-retrieval/tree/010ede84ddeb6bb7df95a439c29ebed14e2b4a4c) with its original 20 queries and the setup above.
 
 The [submitted Stage 2 code](https://github.com/aryanchauhan3800/clip-video-retrieval/tree/74a2f1eb7625030838c5a1368b51ba75d593574a) generated the frozen predictions. The following commands compare them with a fresh run after the models are cached. They write the updated answers and review artifacts in this checkout. Only the offline evaluation and presentation scripts read review files.
 
@@ -156,12 +195,16 @@ python speed_study.py
 
 </details>
 
+</details>
+
 ## Input and output
 
 [Queries](queries.json) are a JSON array of objects with `id` and `text`. Results preserve the IDs and input order. An absent match returns only `{"id":"demo","status":"NOT_FOUND"}`. Each `FOUND` result also includes `video_id` (filename stem), `time_s` (seconds from clip start) and `score`. Scores rank frames within a query and have no probability interpretation. Verification keeps the original score for the first passing candidate.
 
 - For ordinary queries, the default score is 25% full-frame cosine similarity plus 75% of the better of two crop similarities at the same time. The grid uses equal weights. Full-frame mode uses one cosine.
-- For supported ordering questions, all modes use full-frame vectors. The score combines 75% target similarity with 25% mean reference peak similarity. When no interval qualifies, Stage 3 returns `NOT_FOUND`. With `--no-rejection` the target alone determines the result. See [how event order works](docs/EVALUATION.md#ranking).
+- For supported ordering questions, the earlier search used full-frame vectors. The score combines 75% target similarity with 25% mean reference peak similarity. When no interval qualifies, Stage 3 returns `NOT_FOUND`. With `--no-rejection` the target alone determines the result. See [how event order works](docs/EVALUATION.md#ranking).
+
+- Stage 4 ranks left/right positions with full frames and uses the ordinary regional score for chair transitions. A bend followed by standing averages the full-query and regional scores, checking order locally within the video. Moving crossings average regional and ordered scores when a time condition is present. The ordered score restricts eligible times. Directional walks use the ordered score when available. See [relations.py](relations.py). The optional `--exhaustive` switch is a Stage 3 diagnostic and bypasses these new checks.
 
 ## How the two prompts work
 

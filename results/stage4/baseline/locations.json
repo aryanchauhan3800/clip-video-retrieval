@@ -1,0 +1,672 @@
+{
+  "model": "IDEA-Research/grounding-dino-tiny",
+  "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+  "locations": [
+    {
+      "query": {
+        "id": "Q01",
+        "text": "Find the indoor waiting area with several rows of benches."
+      },
+      "answer": {
+        "id": "Q01",
+        "status": "FOUND",
+        "video_id": "V1",
+        "time_s": 39.5,
+        "score": 0.319057
+      },
+      "kind": "subject",
+      "label": "benches",
+      "size": [
+        768,
+        432
+      ],
+      "boxes": [
+        {
+          "box": [
+            244,
+            247,
+            497,
+            430
+          ],
+          "score": 0.63786
+        },
+        {
+          "box": [
+            561,
+            112,
+            679,
+            201
+          ],
+          "score": 0.61111
+        },
+        {
+          "box": [
+            494,
+            167,
+            616,
+            286
+          ],
+          "score": 0.59395
+        },
+        {
+          "box": [
+            228,
+            110,
+            341,
+            194
+          ],
+          "score": 0.57525
+        },
+        {
+          "box": [
+            324,
+            78,
+            437,
+            134
+          ],
+          "score": 0.37383
+        }
+      ],
+      "caption": "indoor waiting area with several rows of benches"
+    },
+    {
+      "query": {
+        "id": "Q02",
+        "text": "Show a large white bus passing through the foreground of a parking lot."
+      },
+      "answer": {
+        "id": "Q02",
+        "status": "FOUND",
+        "video_id": "V2",
+        "time_s": 20.0,
+        "score": 0.364318
+      },
+      "kind": "subject",
+      "label": "bus",
+      "size": [
+        768,
+        432
+      ],
+      "boxes": [
+        {
+          "box": [
+            390,
+            175,
+            719,
+            301
+          ],
+          "score": 0.87576
+        }
+      ],
+      "caption": "large white bus passing through the foreground of a parking lot"
+    },
+    {
+      "query": {
+        "id": "Q03",
+        "text": "Find someone riding a bicycle between parked cars."
+      },
+      "answer": {
+        "id": "Q03",
+        "status": "FOUND",
+        "video_id": "V2",
+        "time_s": 37.5,
+        "score": 0.321503
+      },
+      "kind": "subject",
+      "label": "bicycle",
+      "size": [
+        768,
+        432
+      ],
+      "boxes": [
+        {
+          "box": [
+            678,
+            249,
+            725,
+            286
+          ],
+          "score": 0.65736
+        }
+      ],
+      "caption": "person riding a bicycle between parked cars"
+    },
+    {
+      "query": {
+        "id": "Q04",
+        "text": "Find a person seated on a pink or red bench near a window."
+      },
+      "answer": {
+        "id": "Q04",
+        "status": "FOUND",
+        "video_id": "V1",
+        "time_s": 40.5,
+        "score": 0.272126
+      },
+      "kind": "subject",
+      "label": "person",
+      "size": [
+        768,
+        432
+      ],
+      "boxes": [
+        {
+          "box": [
+            363,
+            66,
+            432,
+            160
+          ],
+          "score": 0.4728
+        }
+      ],
+      "caption": "person seated on a pink or red bench near a window"
+    },
+    {
+      "query": {
+        "id": "Q05",
+        "text": "Show a pedestrian walking left across the foreground after the bus and bicycle are gone."
+      },
+      "answer": {
+        "id": "Q05",
+        "status": "FOUND",
+        "video_id": "V2",
+        "time_s": 49.0,
+        "score": 0.239431
+      },
+      "kind": "subject",
+      "label": "pedestrian",
+      "size": [
+        768,
+        432
+      ],
+      "boxes": [
+        {
+          "box": [
+            448,
+            258,
+            477,
+            315
+          ],
+          "score": 0.58878
+        }
+      ],
+      "caption": "pedestrian walking left across the foreground"
+    },
+    {
+      "query": {
+        "id": "Q06",
+        "text": "Find a camouflage-pattern backpack resting on a black bench."
+      },
+      "answer": {
+        "id": "Q06",
+        "status": "FOUND",
+        "video_id": "V1",
+        "time_s": 14.5,
+        "score": 0.291475
+      },
+      "kind": "subject",
+      "label": "backpack",
+      "size": [
+        768,
+        432
+      ],
+      "boxes": [
+        {
+          "box": [
+            584,
+            118,
+            618,
+            162
+          ],
+          "score": 0.37256
+        }
+      ],
+      "caption": "camouflage-pattern backpack resting on a black bench"
+    },
+    {
+      "query": {
+        "id": "Q07",
+        "text": "Show a small red fire hydrant on grass at the edge of a parking lot."
+      },
+      "answer": {
+        "id": "Q07",
+        "status": "FOUND",
+        "video_id": "V2",
+        "time_s": 42.0,
+        "score": 0.323978
+      },
+      "kind": "subject",
+      "label": "fire hydrant",
+      "size": [
+        768,
+        432
+      ],
+      "boxes": [
+        {
+          "box": [
+            47,
+            194,
+            63,
+            219
+          ],
+          "score": 0.27729
+        }
+      ],
+      "caption": "small red fire hydrant on grass at the edge of a parking lot"
+    },
+    {
+      "query": {
+        "id": "Q08",
+        "text": "Find the silver drink dispensers on a table near the gym bleachers."
+      },
+      "answer": {
+        "id": "Q08",
+        "status": "FOUND",
+        "video_id": "V3",
+        "time_s": 44.5,
+        "score": 0.321246
+      },
+      "kind": "subject",
+      "label": "drink dispensers",
+      "size": [
+        768,
+        432
+      ],
+      "boxes": [
+        {
+          "box": [
+            187,
+            224,
+            211,
+            249
+          ],
+          "score": 0.2862
+        }
+      ],
+      "caption": "silver drink dispensers on a table near the gym bleachers"
+    },
+    {
+      "query": {
+        "id": "Q09",
+        "text": "Find the orange snack packets on a folding table near lockers."
+      },
+      "answer": {
+        "id": "Q09",
+        "status": "FOUND",
+        "video_id": "V4",
+        "time_s": 52.0,
+        "score": 0.353086
+      },
+      "kind": "subject",
+      "label": "snack packets",
+      "size": [
+        768,
+        429
+      ],
+      "boxes": [
+        {
+          "box": [
+            393,
+            247,
+            435,
+            276
+          ],
+          "score": 0.50147
+        }
+      ],
+      "caption": "orange snack packets on a folding table near lockers"
+    },
+    {
+      "query": {
+        "id": "Q10",
+        "text": "Show a person in a red top standing on the wooden gym floor to the left of the entire block of chairs."
+      },
+      "answer": {
+        "id": "Q10",
+        "status": "FOUND",
+        "video_id": "V3",
+        "time_s": 9.0,
+        "score": 0.36364
+      },
+      "kind": "subject",
+      "label": "person",
+      "size": [
+        768,
+        432
+      ],
+      "boxes": [
+        {
+          "box": [
+            306,
+            149,
+            328,
+            207
+          ],
+          "score": 0.78907
+        }
+      ],
+      "caption": "person in a red top standing on the wooden gym floor to the left of the entire block of chairs"
+    },
+    {
+      "query": {
+        "id": "Q11",
+        "text": "Find a person in a black jacket, green shoes and a high bun bending over a bag on the floor."
+      },
+      "answer": {
+        "id": "Q11",
+        "status": "FOUND",
+        "video_id": "V4",
+        "time_s": 33.5,
+        "score": 0.306764
+      },
+      "kind": "subject",
+      "label": "person",
+      "size": [
+        768,
+        429
+      ],
+      "boxes": [
+        {
+          "box": [
+            437,
+            220,
+            479,
+            306
+          ],
+          "score": 0.43619
+        }
+      ],
+      "caption": "person in a black jacket, green shoes and a high bun bending over a bag on the floor"
+    },
+    {
+      "query": {
+        "id": "Q12",
+        "text": "Find someone in light blue reaching toward the drinks on the table next to the gym bleachers."
+      },
+      "answer": {
+        "id": "Q12",
+        "status": "FOUND",
+        "video_id": "V3",
+        "time_s": 53.5,
+        "score": 0.359678
+      },
+      "kind": "subject",
+      "label": "person",
+      "size": [
+        768,
+        432
+      ],
+      "boxes": [
+        {
+          "box": [
+            164,
+            180,
+            198,
+            237
+          ],
+          "score": 0.6665
+        }
+      ],
+      "caption": "person in light blue reaching toward the drinks on the table next to the gym bleachers"
+    },
+    {
+      "query": {
+        "id": "Q13",
+        "text": "Find a person in a blue shirt getting up from the chair behind the snack table."
+      },
+      "answer": {
+        "id": "Q13",
+        "status": "FOUND",
+        "video_id": "V4",
+        "time_s": 44.0,
+        "score": 0.341194
+      },
+      "kind": "subject",
+      "label": "person",
+      "size": [
+        768,
+        429
+      ],
+      "boxes": [
+        {
+          "box": [
+            346,
+            191,
+            391,
+            312
+          ],
+          "score": 0.4127
+        }
+      ],
+      "caption": "person in a blue shirt getting up from the chair behind the snack table"
+    },
+    {
+      "query": {
+        "id": "Q14",
+        "text": "Show a cyclist riding across the wooden floor of the gym."
+      },
+      "answer": {
+        "id": "Q14",
+        "status": "NOT_FOUND"
+      },
+      "kind": "absent",
+      "boxes": []
+    },
+    {
+      "query": {
+        "id": "Q15",
+        "text": "Show the small freestanding sign on a slim black pole beside the pale wall in the waiting room."
+      },
+      "answer": {
+        "id": "Q15",
+        "status": "FOUND",
+        "video_id": "V1",
+        "time_s": 50.0,
+        "score": 0.306053
+      },
+      "kind": "subject",
+      "label": "freestanding sign",
+      "size": [
+        768,
+        432
+      ],
+      "boxes": [
+        {
+          "box": [
+            5,
+            210,
+            63,
+            333
+          ],
+          "score": 0.41633
+        }
+      ],
+      "caption": "small freestanding sign on a slim black pole beside the pale wall in the waiting room"
+    },
+    {
+      "query": {
+        "id": "Q16",
+        "text": "Find a bright yellow school bus driving past the parked cars."
+      },
+      "answer": {
+        "id": "Q16",
+        "status": "NOT_FOUND"
+      },
+      "kind": "absent",
+      "boxes": []
+    },
+    {
+      "query": {
+        "id": "Q17",
+        "text": "Show a light-colored handbag on a black bench beside a seated person wearing a light top."
+      },
+      "answer": {
+        "id": "Q17",
+        "status": "FOUND",
+        "video_id": "V1",
+        "time_s": 59.0,
+        "score": 0.281256
+      },
+      "kind": "subject",
+      "label": "handbag",
+      "size": [
+        768,
+        432
+      ],
+      "boxes": [
+        {
+          "box": [
+            516,
+            198,
+            551,
+            235
+          ],
+          "score": 0.67516
+        }
+      ],
+      "caption": "light-colored handbag on a black bench beside a seated person wearing a light top"
+    },
+    {
+      "query": {
+        "id": "Q18",
+        "text": "Find a person in the locker-lined hallway wearing a bright yellow motorcycle helmet."
+      },
+      "answer": {
+        "id": "Q18",
+        "status": "NOT_FOUND"
+      },
+      "kind": "absent",
+      "boxes": []
+    },
+    {
+      "query": {
+        "id": "Q19",
+        "text": "Show an exchange across the snack table as the customer in dark sunglasses reaches toward the seller."
+      },
+      "answer": {
+        "id": "Q19",
+        "status": "FOUND",
+        "video_id": "V4",
+        "time_s": 11.0,
+        "score": 0.310399
+      },
+      "kind": "context",
+      "label": "snack table",
+      "size": [
+        768,
+        429
+      ],
+      "boxes": [
+        {
+          "box": [
+            369,
+            223,
+            443,
+            285
+          ],
+          "score": 0.43896
+        }
+      ],
+      "caption": "exchange across the snack table as the customer in dark sunglasses reaches toward the seller"
+    },
+    {
+      "query": {
+        "id": "Q20",
+        "text": "Find a red bicycle parked beside the pink bench in the waiting room."
+      },
+      "answer": {
+        "id": "Q20",
+        "status": "NOT_FOUND"
+      },
+      "kind": "absent",
+      "boxes": []
+    },
+    {
+      "query": {
+        "id": "Q21",
+        "text": "Find a pedestrian wearing dark clothes, visible to the left of the red SUV on the same driveway."
+      },
+      "answer": {
+        "id": "Q21",
+        "status": "NOT_FOUND"
+      },
+      "kind": "absent",
+      "boxes": []
+    },
+    {
+      "query": {
+        "id": "Q22",
+        "text": "Show the bus crossing in front of the orange lift, before the cyclist appears."
+      },
+      "answer": {
+        "id": "Q22",
+        "status": "FOUND",
+        "video_id": "V2",
+        "time_s": 16.5,
+        "score": 0.230914
+      },
+      "kind": "subject",
+      "label": "bus",
+      "size": [
+        768,
+        432
+      ],
+      "boxes": [
+        {
+          "box": [
+            40,
+            198,
+            421,
+            374
+          ],
+          "score": 0.68385
+        }
+      ],
+      "caption": "bus crossing in front of the orange lift"
+    },
+    {
+      "query": {
+        "id": "Q23",
+        "text": "After bending down over a black bag, show the customer upright again with the bag on their shoulder at the snack table."
+      },
+      "answer": {
+        "id": "Q23",
+        "status": "NOT_FOUND"
+      },
+      "kind": "absent",
+      "boxes": []
+    },
+    {
+      "query": {
+        "id": "Q24",
+        "text": "Show the dark-clothed person walking left across the open gym floor toward the drinks table after someone in light blue has arrived there."
+      },
+      "answer": {
+        "id": "Q24",
+        "status": "FOUND",
+        "video_id": "V3",
+        "time_s": 54.5,
+        "score": 0.283006
+      },
+      "kind": "subject",
+      "label": "person",
+      "size": [
+        768,
+        432
+      ],
+      "boxes": [
+        {
+          "box": [
+            258,
+            183,
+            299,
+            262
+          ],
+          "score": 0.78172
+        }
+      ],
+      "caption": "dark-clothed person walking left across the open gym floor toward the drinks table"
+    }
+  ]
+}

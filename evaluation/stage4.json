@@ -1,0 +1,6 @@
+[
+  {"id":"Q21","video":"V2","windows":[[47,59.5]],"check":"Pedestrian visibly left of the red SUV on the near driveway."},
+  {"id":"Q22","video":"V2","windows":[[18,22]],"check":"Bus overlaps the orange lift in the image before the cyclist appears."},
+  {"id":"Q23","video":"V4","windows":[[36,40],[48,53]],"check":"After the bend, customer upright with the bag at shoulder level at the snack table."},
+  {"id":"Q24","video":"V3","windows":[[47,56]],"check":"Dark-clothed person moving left toward the table after the light-blue person arrives."}
+]

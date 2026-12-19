@@ -1,0 +1,38 @@
+[
+  {
+    "id": "Q13",
+    "source": "V4",
+    "from_s": 9.0,
+    "to_s": 10.0,
+    "count": 3,
+    "forward": {
+      "id": "probe",
+      "status": "FOUND",
+      "video_id": "excerpt",
+      "time_s": 0.5,
+      "score": 0.332967
+    },
+    "reverse": {
+      "id": "probe",
+      "status": "NOT_FOUND"
+    }
+  },
+  {
+    "id": "Q23",
+    "source": "V4",
+    "from_s": 35.0,
+    "to_s": 38.0,
+    "count": 7,
+    "forward": {
+      "id": "probe",
+      "status": "FOUND",
+      "video_id": "excerpt",
+      "time_s": 3.0,
+      "score": 0.261528
+    },
+    "reverse": {
+      "id": "probe",
+      "status": "NOT_FOUND"
+    }
+  }
+]

@@ -25,7 +25,7 @@ def collect(index_path):
     from verification import Verifier
     encoder = Encoder("auto")
     engine = Verifier(encoder.device, replace(SAFE, min_margin=STRICT))
-    prompts = read_queries(Path("queries.json")) + read_queries(Path("evaluation/fresh-queries.json"))
+    prompts = read_queries(ROOT/"queries.json") + read_queries(Path("evaluation/fresh-queries.json"))
     trace = []
     search(Index.load(index_path), prompts, encoder, verifier=engine, trace=trace)
     save(TRACE, [r for r in trace if "candidates" in r])
@@ -104,7 +104,7 @@ def summarize():
     extra = data("evaluation/fresh-labels.json")
     checks = aligned(supplied+extra, data(TRACE))
     n = len(supplied)
-    ref = data("answers.json")+data(DEV/"answers.json")
+    ref = data(ROOT/"answers.json")+data(DEV/"answers.json")
     rows = []
     for lead in [0, .005, .008, .009, .01, .011, .012, .015, STRICT]:
         answers, calls = replay_lead(checks, lead)
@@ -117,7 +117,7 @@ def summarize():
                          development=metrics(extra, answers[n:])["correct"],
                          calls=calls, changed_predictions=" ".join(changed)))
     write_csv(STUDY/"margins.csv", rows)
-    paired(supplied, STUDY/"objects-paired.json", ROOT/"fast/answers.json", "answers.json")
+    paired(supplied, STUDY/"objects-paired.json", ROOT/"fast/answers.json", ROOT/"answers.json")
     paired(extra, DEV/"paired.json", ROOT/"fresh/answers.json", DEV/"answers.json")
     assert data(DEV/"paired.json")["timings"]["objects"]["answers"] == data(DEV/"objects.json")
 

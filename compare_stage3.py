@@ -196,10 +196,10 @@ def main():
     if args.subset:
         root = root/args.subset
     before = json.loads((root/("always.json" if args.subset else "baseline/answers.json")).read_text())
-    after = json.loads(((root if args.subset else Path("."))/"answers.json").read_text())
+    after = json.loads((root/"answers.json").read_text())
     checks = json.loads((root/"search.json").read_text())["checks"]
     source = "audit" if args.subset == "audit" else "fresh"
-    queries = json.loads(Path(f"evaluation/{source}-queries.json" if args.subset else "queries.json").read_text())
+    queries = json.loads(Path(f"evaluation/{source}-queries.json" if args.subset else root/"queries.json").read_text())
     reviews = list(csv.DictReader((root/"comparison.csv").read_text().splitlines()))
     locations = load_markers(args.locations, queries, after)
     rows = list(zip(queries, before, after, checks, reviews, locations, strict=True))

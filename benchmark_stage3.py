@@ -13,7 +13,8 @@ from competition import LabelBank
 
 def benchmark(index, queries, device, repeats=1, objects=False):
     encoder = Encoder(device)
-    engine = Verifier(encoder.device)
+    engine = Verifier(encoder.device, relations=False)
+    engine.detector.set_cache_size(0)
     policies = {"always": None, "original": ORIGINAL, "optimized": FAST}
     if objects:
         policies = {"fast": FAST, "parsed": PARSED, "objects": OBJECTS, "safe": SAFE}
@@ -56,7 +57,7 @@ def benchmark(index, queries, device, repeats=1, objects=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--index", type=Path, required=True)
-    parser.add_argument("--queries", type=Path, default=Path("queries.json"))
+    parser.add_argument("--queries", type=Path, default=Path("results/stage3/queries.json"))
     parser.add_argument("--out", type=Path, default=Path("results/stage3/study/paired.json"))
     parser.add_argument("--device", default="auto", choices=["auto", "cpu", "mps", "cuda"])
     parser.add_argument("--objects", action="store_true")

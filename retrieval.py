@@ -93,6 +93,13 @@ class Encoder:
                 "the pinned processor and weights before running offline."
             ) from exc
 
+    def synchronize(self):
+        import torch
+        if self.device == "mps":
+            torch.mps.synchronize()
+        elif self.device == "cuda":
+            torch.cuda.synchronize()
+
     def _encode(self, method, inputs):
         import torch
 

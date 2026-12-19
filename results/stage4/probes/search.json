@@ -1,0 +1,313 @@
+{
+  "queries": 4,
+  "mode": "verified",
+  "temporal_checks": [
+    {
+      "id": "motion",
+      "target": "Find a pedestrian walking right across the driveway",
+      "relation": "after",
+      "references": [
+        "bus",
+        "bicycle"
+      ],
+      "video_id": "V2",
+      "events": [
+        {
+          "start_s": 13.5,
+          "peak_s": 17.0,
+          "end_s": 23.0,
+          "peak_score": 0.2816222235560417
+        },
+        {
+          "start_s": 28.5,
+          "peak_s": 31.0,
+          "end_s": 35.5,
+          "peak_score": 0.2273843064904213
+        }
+      ],
+      "fallback": false,
+      "eligible_s": [
+        38.5,
+        59.5
+      ],
+      "chosen_s": 49.0,
+      "target_score": 0.27314892411231995
+    }
+  ],
+  "first_pass_ms": [
+    4888.438,
+    18090.706,
+    6536.107,
+    5109.184
+  ],
+  "rule": {
+    "strong_gap": 0.02,
+    "max_gap": 0.04,
+    "box_floor": 0.15,
+    "strong_box": 0.6,
+    "color_floor": 0.05,
+    "min_prominence": 1.75,
+    "reject_gap": 0.06,
+    "box_budget": 2,
+    "preview_edge": 512,
+    "refine": true,
+    "require_object": true,
+    "min_margin": 0.01
+  },
+  "detector": "IDEA-Research/grounding-dino-tiny",
+  "detector_revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+  "detector_device": "cpu",
+  "exhaustive": false,
+  "checks": [
+    {
+      "id": "direction-a",
+      "operator": "side",
+      "subject": {
+        "noun": "person"
+      },
+      "candidates": [
+        {
+          "video": "V2",
+          "time": 49.0,
+          "score": 0.291184,
+          "reason": "pass",
+          "evidence": [
+            {
+              "time_s": 49.0,
+              "box": [
+                301,
+                174,
+                316,
+                208
+              ],
+              "size": [
+                512,
+                288
+              ],
+              "role": "target"
+            },
+            {
+              "time_s": 49.0,
+              "box": [
+                367,
+                168,
+                460,
+                207
+              ],
+              "size": [
+                512,
+                288
+              ],
+              "role": "reference"
+            }
+          ]
+        }
+      ],
+      "detector_calls": 1
+    },
+    {
+      "id": "direction-b",
+      "operator": "side",
+      "subject": {
+        "noun": "person"
+      },
+      "candidates": [
+        {
+          "video": "V2",
+          "time": 49.0,
+          "score": 0.289011,
+          "reason": "relation unsupported",
+          "evidence": []
+        },
+        {
+          "video": "V2",
+          "time": 57.5,
+          "score": 0.288194,
+          "reason": "relation unsupported",
+          "evidence": []
+        },
+        {
+          "video": "V2",
+          "time": 52.0,
+          "score": 0.286869,
+          "reason": "relation unsupported",
+          "evidence": []
+        },
+        {
+          "video": "V2",
+          "time": 50.5,
+          "score": 0.285773,
+          "reason": "relation unsupported",
+          "evidence": []
+        },
+        {
+          "video": "V2",
+          "time": 29.0,
+          "score": 0.281257,
+          "reason": "pass",
+          "evidence": [
+            {
+              "time_s": 29.0,
+              "box": [
+                486,
+                51,
+                494,
+                73
+              ],
+              "size": [
+                512,
+                288
+              ],
+              "role": "target"
+            },
+            {
+              "time_s": 29.0,
+              "box": [
+                367,
+                168,
+                460,
+                207
+              ],
+              "size": [
+                512,
+                288
+              ],
+              "role": "reference"
+            }
+          ]
+        }
+      ],
+      "detector_calls": 5
+    },
+    {
+      "id": "pose",
+      "operator": "transition",
+      "subject": {
+        "noun": "person"
+      },
+      "candidates": [
+        {
+          "video": "V4",
+          "time": 44.0,
+          "score": 0.34559,
+          "reason": "relation unsupported",
+          "evidence": []
+        },
+        {
+          "video": "V4",
+          "time": 3.5,
+          "score": 0.340351,
+          "reason": "relation unsupported",
+          "evidence": []
+        },
+        {
+          "video": "V4",
+          "time": 9.5,
+          "score": 0.333296,
+          "reason": "pass",
+          "evidence": [
+            {
+              "time_s": 9.5,
+              "box": [
+                230,
+                132,
+                255,
+                199
+              ],
+              "size": [
+                512,
+                286
+              ],
+              "role": "target"
+            },
+            {
+              "time_s": 9.0,
+              "box": [
+                229,
+                143,
+                258,
+                200
+              ],
+              "size": [
+                512,
+                286
+              ],
+              "role": "before"
+            },
+            {
+              "time_s": 10.0,
+              "box": [
+                226,
+                124,
+                256,
+                195
+              ],
+              "size": [
+                512,
+                286
+              ],
+              "role": "after"
+            }
+          ]
+        }
+      ],
+      "detector_calls": 9
+    },
+    {
+      "id": "motion",
+      "operator": "motion",
+      "subject": {
+        "noun": "person"
+      },
+      "candidates": [
+        {
+          "video": "V2",
+          "time": 49.0,
+          "score": 0.268488,
+          "reason": "relation unsupported",
+          "evidence": []
+        },
+        {
+          "video": "V2",
+          "time": 57.5,
+          "score": 0.264009,
+          "reason": "relation unsupported",
+          "evidence": []
+        },
+        {
+          "video": "V2",
+          "time": 52.0,
+          "score": 0.263582,
+          "reason": "relation unsupported",
+          "evidence": []
+        },
+        {
+          "video": "V2",
+          "time": 50.5,
+          "score": 0.263339,
+          "reason": "relation unsupported",
+          "evidence": []
+        },
+        {
+          "video": "V2",
+          "time": 59.5,
+          "score": 0.258527,
+          "reason": "relation unsupported",
+          "evidence": []
+        }
+      ],
+      "detector_calls": 10
+    }
+  ],
+  "detector_cache": {
+    "hits": 1,
+    "misses": 24,
+    "maxsize": 96,
+    "currsize": 24
+  },
+  "views": "motion",
+  "tiles_per_frame": 2,
+  "model": "openai/clip-vit-base-patch32",
+  "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "device": "mps"
+}
