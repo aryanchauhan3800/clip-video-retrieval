@@ -75,3 +75,14 @@ were 536 ms at 512 and 1,016 ms at 768. This is a small, ordered test on a
 busy machine. The complete selected policy needed four calls. The tighter
 budget and lower resolution can both miss objects. The 768-pixel previews
 remain available for display. No threshold updates after this freeze.
+
+## Second review cycle
+
+H01–H10 are now development examples. Keep the first frozen 7/10 result and
+all predictions at `a5af30d`. The new comparison will examine parsing,
+mandatory checks for objects and competition between labels on a detected
+region. Use a fixed general vocabulary, independent of the supplied clips.
+Freeze settings in a local commit before running [six more questions](audit-queries.json)
+against the same videos. [Separate visual labels](audit-labels.json) cover
+three real objects and three negatives. Count all six including any misses.
+Run the final policy once on this group, without changing it in response.

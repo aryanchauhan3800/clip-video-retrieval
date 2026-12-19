@@ -1,0 +1,8 @@
+[
+  {"id":"A01","video":"V1","windows":[[0,60]],"check":"ATM housing and lettering beside the rear counter window. Check the returned frame for obstruction."},
+  {"id":"A02","video":null,"check":"Pale metal locker fronts along the hallway. No bright purple locker."},
+  {"id":"A03","video":"V3","windows":[[0,60]],"check":"Suspended backboard and rim in front of the stage."},
+  {"id":"A04","video":null,"check":"Cars and equipment in the outdoor lot. No sofa between the cars."},
+  {"id":"A05","video":"V2","windows":[[0,60]],"check":"Orange wheeled boom lift near parked cars to the right. Check for obstruction in the returned frame."},
+  {"id":"A06","video":null,"check":"No open umbrella visible among the visitors in the locker hallway."}
+]
