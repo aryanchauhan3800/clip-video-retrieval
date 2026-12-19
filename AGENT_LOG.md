@@ -7,7 +7,9 @@
 | Preserve the previous search before making changes. | Ran the submitted commit on all 24 public queries and rebuilt an identical index. | Keep answers, trace and measurements under [baseline](results/stage4/baseline). |
 | Try neighboring frames for movement. | The blue shirt is seated at 9 s, rising at 9.5 s and upright at 10 s. Both posture excerpts failed in reverse. | Accept the idea for transitions. Use simultaneous positions for a simple left/right relation. |
 | Check for hardcoded answers. | Renamed clips and queries, reversed input order, removed access to the original videos and review labels. All 24 answers matched. | Keep the hand-written language and geometry rules visible. Record the distant pedestrian in the extra right-side probe. |
-| Improve repeated search without losing evidence. | All 24 predictions and traces matched with proposal reuse on and off. Repeated median fell from 1,000.8 to 31.2 ms. | Cache only raw detector proposals. Disclose first-pass cost and memory use. |
+| Improve repeated search before adding interaction checks. | All 24 predictions and traces matched with proposal reuse on and off. Repeated median fell from 1,000.8 to 31.2 ms. | Cache only raw detector proposals. Disclose first-pass cost and memory use. |
+| Combine contrast with interaction checks without hardcoding answers. | Two answers moved into the original windows. A close-up revealed a bystander’s hand in the first overlay. After the geometry fix, the marker covers the reach. | Compare all 24 against the previous local run. Use `--no-interactions` to disable the slower checks. |
+| Check the result with different wording and absent requests. | The wrong bench color exposed a false detection on a seated person. The full crop description scored below the plain noun. | Added a shared attribute comparison. Report [these retests](docs/INTERACTIONS.md) separately. |
 
 ## Stage 3
 

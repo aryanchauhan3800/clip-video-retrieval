@@ -16,17 +16,18 @@ from retrieval import Index
 from speed_study import ROOT, STUDY, data
 
 
-def isolated_search(index, queries, reference):
+def isolated_search(index, queries, reference, *, shift=0.0):
     """Give a separate process runtime code, new IDs, the saved index and queries."""
     with tempfile.TemporaryDirectory() as temp:
         folder = Path(temp)
-        for module in ("main", "retrieval", "regions", "temporal", "verification", "grounding", "competition", "relations"):
+        for module in ("main", "retrieval", "regions", "temporal", "verification", "grounding", "competition", "relations", "interactions"):
             shutil.copyfile(module+".py", folder/(module+".py"))
         shutil.copyfile("coco_labels.txt", folder/"coco_labels.txt")
         renamed = [{"id": f"example-{i}", "text": q["text"]}
                    for i, q in enumerate(reversed(queries))]
         ids = {key: f"clip-{i}" for i, key in enumerate(sorted(set(index.ids), reverse=True))}
         index.ids = np.array([ids[old] for old in index.ids])
+        index.times = index.times + shift
         index.save(folder/"cache")
         (folder/"other.json").write_text(json.dumps(renamed))
         subprocess.run([sys.executable, "main.py", "search", "--index", "cache", "--queries",
@@ -38,8 +39,9 @@ def isolated_search(index, queries, reference):
             expected = dict(answer, id=q["id"])
             if "video_id" in expected:
                 expected["video_id"] = ids[answer["video_id"]]
+                expected["time_s"] = round(answer["time_s"] + shift, 6)
             assert expected == ret, (expected, ret)
-        print(f"Matched {len(actual)} after renaming and reversing, with no source videos or labels.")
+        print(f"Matched {len(actual)} after renaming, reversing and shifting by {shift:g} s, without videos or labels.")
 
 
 def audit():
@@ -79,7 +81,8 @@ def audit():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--index", type=Path, help="Also run search in a temporary folder")
+    parser.add_argument("--shift", type=float, default=0., help="Translate index timestamps for an isolated test")
     args = parser.parse_args()
     audit()
     if args.index:
-        isolated_search(Index.load(args.index), read_queries(Path("queries.json")), data("answers.json"))
+        isolated_search(Index.load(args.index), read_queries(Path("queries.json")), data("answers.json"), shift=args.shift)

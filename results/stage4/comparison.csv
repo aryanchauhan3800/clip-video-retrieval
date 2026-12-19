@@ -4,7 +4,7 @@ Q02,V2 at 20 s,in window,V2 at 20 s,in window,False,Large coach in near lane.
 Q03,V2 at 37.5 s,in window,V2 at 37.5 s,in window,False,"Cyclist crossing the aisle, visible between parked vehicles. Middle of crossing is clearer."
 Q04,V1 at 40.5 s,in window,V1 at 40.5 s,in window,False,Person on pink bench near window.
 Q05,V2 at 49 s,in window,V2 at 49 s,in window,False,"Leftward walk after the foreground crossings, outside the SUV occlusion."
-Q06,V1 at 14.5 s,outside window,V1 at 14.5 s,outside window,False,Camouflage backpack on black bench. Check for partial obstruction by passersby.
+Q06,V1 at 14.5 s,outside window,V1 at 52 s,in window,True,Camouflage backpack on black bench. Check for partial obstruction by passersby.
 Q07,V2 at 42 s,in window,V2 at 42 s,in window,False,Red hydrant on grass just above the left parked cars.
 Q08,V3 at 44.5 s,in window,V3 at 44.5 s,in window,False,Silver drink containers on the table beside the bleachers.
 Q09,V4 at 52 s,in window,V4 at 52 s,in window,False,Orange packets on the near end of the folding table.
@@ -17,7 +17,7 @@ Q15,V1 at 50 s,in window,V1 at 50 s,in window,False,Small sign on a narrow black
 Q16,NOT_FOUND,correct rejection,NOT_FOUND,correct rejection,False,A white coach crosses the lot. No bright yellow school bus.
 Q17,V1 at 59 s,in window,V1 at 59 s,in window,False,Light handbag beside the seated person in a pale top. Check for occlusion.
 Q18,NOT_FOUND,correct rejection,NOT_FOUND,correct rejection,False,No bright yellow motorcycle helmet on the people in the locker hallway.
-Q19,V4 at 11 s,outside window,V4 at 11 s,outside window,False,Customer in dark sunglasses reaches across the snack table to meet the seller's hand.
+Q19,V4 at 11 s,outside window,V4 at 51.5 s,in window,True,Customer in dark sunglasses reaches across the snack table to meet the seller's hand.
 Q20,NOT_FOUND,correct rejection,NOT_FOUND,correct rejection,False,"Pink bench indoors, no red bicycle beside it."
 Q21,NOT_FOUND,lost positive,V2 at 49 s,in window,True,Pedestrian visibly left of the red SUV on the near driveway.
 Q22,V2 at 16.5 s,outside window,V2 at 19 s,in window,True,Bus overlaps the orange lift in the image before the cyclist appears.

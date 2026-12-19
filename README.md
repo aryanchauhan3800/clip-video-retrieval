@@ -6,13 +6,15 @@ Search silent MP4s by text. Build the index once, then search from a separate pr
 
 ## Stage 4 results
 
-The new search scored **22/24** on our manual windows, up from **18/24** on the same public questions. Three new requests and the earlier chair rise improved. Q06 and Q19 remain outside the windows. These are local development results.
+Our search scored **24/24** on the local review windows. The submitted Stage 3 code scored **18/24** on these questions. Position and motion checks brought that to **22/24**. Checking where objects rest and when people reach across a surface changed just two answers. The other 22 stayed identical, including all four rejections. We developed these checks on the same four clips.
+
+[Backpack and exchange, before and after](results/stage4/interaction.jpg) · [Compare all 24 against the previous Stage 4 run](results/stage4/interaction/comparison.csv)
 
 ![Final four requests with markers for the subject and visible context](results/stage4/new-queries.jpg)
 
-[Four changed results](results/stage4/changes.jpg) · [Two posture sequences](results/stage4/transitions.jpg) · [Detector evidence](results/stage4/search.json) · [Speed measurements](results/stage4/measurements.json)
+[First four improvements](results/stage4/changes.jpg) · [Two posture sequences](results/stage4/transitions.jpg) · [Detector evidence](results/stage4/search.json) · [Speed measurements](results/stage4/measurements.json)
 
-Repeated queries in one process took a median **31.2 ms** with cached detector proposals. The same code took **1,000.8 ms** without reuse. A fresh process starts with an empty cache. See [the matched runs](docs/STAGE4.md#measuring-the-detector-bottleneck) for cold time, indexing and p95.
+The first 24 searches after loading took **41.19 s**, up from **30.70 s**. Repeating the queries with cached detector proposals took a median **32.1 ms** per query, up from **31.5 ms**. See [measurements and limitations](docs/STAGE4.md#measuring-the-detector-bottleneck).
 
 ## Stage 3 results
 
@@ -80,12 +82,14 @@ Indexing defaults to 2 fps, batches of 16 images and `--views motion`. Use `--vi
 
 ### Reproduce Stage 4
 
-Search selects a rule from the text and scores up to five separated candidate moments for supported spatial or posture relations. Other queries use the existing verifier. Use the same two commands above for any number of MP4 files with unique stems and any new JSON query list. Use a different output path when trying your own queries.
+Search selects a rule from the text and scores up to five separated candidate moments for supported spatial or posture relations. Explicit object placement and handoffs use up to eight candidates at least a second apart inside the clip chosen by the existing verifier. Use `--no-interactions` to reproduce the earlier Stage 4 search. Other questions keep the existing verifier. Use the same two commands above for any number of MP4 files with unique stems and any new JSON query list. Use a different output path when trying your own queries.
 
 Run the following checks separately on the four public clips. The benchmark launches a new worker, excludes a warm-up pass and records three timed passes. The Stage 3 switch replays the previous rules in this checkout. The archived baseline used the actual [submitted commit](results/stage4/baseline/commit.txt).
 
 ```sh
 python benchmark_stage4.py --index index --stage3 --out index/prior
+python benchmark_stage4.py --index index --no-interactions --out index/previous
+diff results/stage4/interaction/before/answers.json index/previous/answers.json
 python benchmark_stage4.py --index index --no-detector-cache --out index/uncached
 python benchmark_stage4.py --index index --out index/repeated
 diff results/stage4/baseline/answers.json index/prior/answers.json
@@ -94,11 +98,11 @@ diff index/uncached/answers.json index/repeated/answers.json
 diff index/uncached/trace.json index/repeated/trace.json
 python evaluate_stage4.py
 python replay_stage4.py --index index
-python check_stage3.py --index index
+python check_stage3.py --index index --shift 7.25
 python contact_sheet.py --videos "$VIDEOS" --locations results/stage4/locations.json
 ```
 
-The last four commands are offline checks and rendering. The replay uses the saved candidate trace. The isolated search test also checks archived Stage 3 data before renaming video and query IDs for the current answers. The supplied location file uses the target box from each new relation check and reuses display markers for identical older answers. Omit `--locations` for plain frames. Rendered frames and review windows never enter retrieval.
+The last four commands are offline checks and rendering. The replay uses the saved candidate trace. The isolated test audits archived Stage 3 data, changes all clip and query IDs, reverses query order and shifts all indexed times by 7.25 seconds. Search receives no review files. The supplied location file uses the target box from each new relation check and reuses display markers for identical older answers. Omit `--locations` for plain frames. Rendered frames and review windows never enter retrieval.
 
 [Extra wording probes](results/stage4/probes/queries.json) run with the same search command. Asking for the pedestrian on the left gave V2 at 49 s. Switching to the right without a same-driveway condition found [a distant pedestrian at 29 s](results/stage4/probes/right.jpg). Rephrasing the chair rise gave V4 at 9.5 s. A request for a rightward walk after both crossings was rejected. These [diagnostics](results/stage4/probes/answers.json) use familiar scenes and do not enter the accuracy count.
 
@@ -199,12 +203,14 @@ python speed_study.py
 
 ## Input and output
 
-[Queries](queries.json) are a JSON array of objects with `id` and `text`. Results preserve the IDs and input order. An absent match returns only `{"id":"demo","status":"NOT_FOUND"}`. Each `FOUND` result also includes `video_id` (filename stem), `time_s` (seconds from clip start) and `score`. Scores rank frames within a query and have no probability interpretation. Verification keeps the original score for the first passing candidate.
+[Queries](queries.json) are a JSON array of objects with `id` and `text`. Results preserve the IDs and input order. An absent match returns only `{"id":"demo","status":"NOT_FOUND"}`. Each `FOUND` result also includes `video_id` (filename stem), `time_s` (seconds from clip start) and `score`. Scores rank frames within a query and have no probability interpretation. The ordinary verifier returns the similarity of the first passing candidate.
 
 - For ordinary queries, the default score is 25% full-frame cosine similarity plus 75% of the better of two crop similarities at the same time. The grid uses equal weights. Full-frame mode uses one cosine.
 - For supported ordering questions, the earlier search used full-frame vectors. The score combines 75% target similarity with 25% mean reference peak similarity. When no interval qualifies, Stage 3 returns `NOT_FOUND`. With `--no-rejection` the target alone determines the result. See [how event order works](docs/EVALUATION.md#ranking).
 
 - Stage 4 ranks left/right positions with full frames and uses the ordinary regional score for chair transitions. A bend followed by standing averages the full-query and regional scores, checking order locally within the video. Moving crossings average regional and ordered scores when a time condition is present. The ordered score restricts eligible times. Directional walks use the ordered score when available. See [relations.py](relations.py). The optional `--exhaustive` switch is a Stage 3 diagnostic and bypasses these new checks.
+
+- [Interaction checks](interactions.py) return the selected frame’s contrast score. For each view, add the margin over an automatically generated scene description to the full request similarity. If there is no scene description, keep the full request similarity. For placement, a modified noun must beat the noun alone on that crop. We choose among qualifying frames by object appearance, detection strength and stability. That separate quality score is in the diagnostic trace. See [the four extra tests](docs/INTERACTIONS.md#what-the-extra-tests-caught). Exchanges take the first passing frame.
 
 ## How the two prompts work
 

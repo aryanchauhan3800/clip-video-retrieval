@@ -83,31 +83,32 @@
     }
   ],
   "first_pass_ms": [
-    4251.927,
-    973.291,
-    541.536,
-    605.3,
-    1306.42,
-    918.12,
-    634.53,
-    1099.254,
-    621.171,
-    639.404,
-    992.949,
-    673.523,
-    5041.667,
-    392.172,
-    930.741,
-    1169.638,
-    585.415,
-    1082.69,
-    40.7,
-    28.04,
-    631.983,
-    5115.842,
-    3362.866,
-    1921.495
+    6373.476,
+    5382.833,
+    2056.341,
+    1029.866,
+    1761.121,
+    12645.464,
+    1858.995,
+    3966.398,
+    1434.725,
+    964.759,
+    1217.381,
+    4257.442,
+    9729.335,
+    453.927,
+    2370.946,
+    4075.911,
+    2882.363,
+    3985.696,
+    11483.794,
+    468.512,
+    1728.168,
+    8925.77,
+    4967.027,
+    4134.064
   ],
+  "interactions": true,
   "rule": {
     "strong_gap": 0.02,
     "max_gap": 0.04,
@@ -814,7 +815,311 @@
           "reason": "pass"
         }
       ],
-      "detector_calls": 1
+      "detector_calls": 9,
+      "interaction": {
+        "kind": "support",
+        "neutral": "a camouflage-pattern backpack and a black bench",
+        "initial": {
+          "id": "Q06",
+          "status": "FOUND",
+          "video_id": "V1",
+          "time_s": 14.5,
+          "score": 0.291475
+        },
+        "candidates": [
+          {
+            "time": 14.5,
+            "score": 0.2719724774360657,
+            "checked_times_s": [
+              13.5,
+              15.5
+            ],
+            "quality": 0.12307549321557318,
+            "appearance": 0.25553271174430847,
+            "noun_only": 0.25366267561912537,
+            "mean_changes": [
+              0.02315736562013626,
+              0.01099798921495676
+            ],
+            "object_confidence": 0.397318,
+            "support_confidence": 0.611875,
+            "evidence": [
+              {
+                "time_s": 14.5,
+                "box": [
+                  390,
+                  80,
+                  410,
+                  106
+                ],
+                "size": [
+                  512,
+                  288
+                ],
+                "role": "target"
+              },
+              {
+                "time_s": 14.5,
+                "box": [
+                  380,
+                  78,
+                  450,
+                  133
+                ],
+                "size": [
+                  512,
+                  288
+                ],
+                "role": "support"
+              }
+            ]
+          },
+          {
+            "time": 0.0,
+            "score": 0.27103596925735474
+          },
+          {
+            "time": 15.5,
+            "score": 0.2616412937641144,
+            "checked_times_s": [
+              14.5,
+              16.5
+            ],
+            "quality": 0.10750969653095514,
+            "appearance": 0.27437809109687805,
+            "noun_only": 0.26359105110168457,
+            "mean_changes": [
+              0.01099798921495676,
+              0.010030166245996952
+            ],
+            "object_confidence": 0.343929,
+            "support_confidence": 0.456387,
+            "evidence": [
+              {
+                "time_s": 15.5,
+                "box": [
+                  390,
+                  80,
+                  410,
+                  106
+                ],
+                "size": [
+                  512,
+                  288
+                ],
+                "role": "target"
+              },
+              {
+                "time_s": 15.5,
+                "box": [
+                  360,
+                  78,
+                  450,
+                  132
+                ],
+                "size": [
+                  512,
+                  288
+                ],
+                "role": "support"
+              }
+            ]
+          },
+          {
+            "time": 46.0,
+            "score": 0.2592896819114685,
+            "checked_times_s": [
+              45.0,
+              47.0
+            ],
+            "quality": 0.14160659147960084,
+            "appearance": 0.28980451822280884,
+            "noun_only": 0.27548885345458984,
+            "mean_changes": [
+              0.006567071657627821,
+              0.027922622859477997
+            ],
+            "object_confidence": 0.435661,
+            "support_confidence": 0.579971,
+            "evidence": [
+              {
+                "time_s": 46.0,
+                "box": [
+                  389,
+                  80,
+                  410,
+                  106
+                ],
+                "size": [
+                  512,
+                  288
+                ],
+                "role": "target"
+              },
+              {
+                "time_s": 46.0,
+                "box": [
+                  377,
+                  79,
+                  450,
+                  132
+                ],
+                "size": [
+                  512,
+                  288
+                ],
+                "role": "support"
+              }
+            ]
+          },
+          {
+            "time": 45.0,
+            "score": 0.2568097710609436,
+            "checked_times_s": [
+              44.0,
+              46.0
+            ],
+            "quality": 0.1373924214788371,
+            "appearance": 0.2678163945674896,
+            "noun_only": 0.26219555735588074,
+            "mean_changes": [
+              0.007191936485469341,
+              0.006567071657627821
+            ],
+            "object_confidence": 0.447353,
+            "support_confidence": 0.596857,
+            "evidence": [
+              {
+                "time_s": 45.0,
+                "box": [
+                  389,
+                  80,
+                  410,
+                  106
+                ],
+                "size": [
+                  512,
+                  288
+                ],
+                "role": "target"
+              },
+              {
+                "time_s": 45.0,
+                "box": [
+                  376,
+                  79,
+                  450,
+                  132
+                ],
+                "size": [
+                  512,
+                  288
+                ],
+                "role": "support"
+              }
+            ]
+          },
+          {
+            "time": 2.0,
+            "score": 0.25566720962524414
+          },
+          {
+            "time": 36.5,
+            "score": 0.25509342551231384,
+            "checked_times_s": [
+              35.5,
+              37.5
+            ],
+            "quality": 0.13414961622396546,
+            "appearance": 0.2660425901412964,
+            "noun_only": 0.26234662532806396,
+            "mean_changes": [
+              0.007056309841573238,
+              0.006696832366287708
+            ],
+            "object_confidence": 0.441505,
+            "support_confidence": 0.584106,
+            "evidence": [
+              {
+                "time_s": 36.5,
+                "box": [
+                  390,
+                  80,
+                  410,
+                  106
+                ],
+                "size": [
+                  512,
+                  288
+                ],
+                "role": "target"
+              },
+              {
+                "time_s": 36.5,
+                "box": [
+                  374,
+                  79,
+                  450,
+                  132
+                ],
+                "size": [
+                  512,
+                  288
+                ],
+                "role": "support"
+              }
+            ]
+          },
+          {
+            "time": 52.0,
+            "score": 0.25331106781959534,
+            "checked_times_s": [
+              51.0,
+              53.0
+            ],
+            "quality": 0.14738318192364847,
+            "appearance": 0.2951588034629822,
+            "noun_only": 0.2728133201599121,
+            "mean_changes": [
+              0.00526564521715045,
+              0.008066765032708645
+            ],
+            "object_confidence": 0.419014,
+            "support_confidence": 0.604771,
+            "evidence": [
+              {
+                "time_s": 52.0,
+                "box": [
+                  389,
+                  80,
+                  410,
+                  107
+                ],
+                "size": [
+                  512,
+                  288
+                ],
+                "role": "target"
+              },
+              {
+                "time_s": 52.0,
+                "box": [
+                  376,
+                  78,
+                  451,
+                  132
+                ],
+                "size": [
+                  512,
+                  288
+                ],
+                "role": "support"
+              }
+            ]
+          }
+        ],
+        "selected_s": 52.0
+      }
     },
     {
       "id": "Q07",
@@ -2709,7 +3014,113 @@
           "reason": "pass"
         }
       ],
-      "detector_calls": 0
+      "detector_calls": 11,
+      "interaction": {
+        "kind": "exchange",
+        "neutral": "the snack table, the customer, dark sunglasses and the seller",
+        "initial": {
+          "id": "Q19",
+          "status": "FOUND",
+          "video_id": "V4",
+          "time_s": 11.0,
+          "score": 0.310399
+        },
+        "candidates": [
+          {
+            "time": 11.0,
+            "score": 0.32066023349761963
+          },
+          {
+            "time": 13.0,
+            "score": 0.3178306818008423
+          },
+          {
+            "time": 1.5,
+            "score": 0.3174969255924225
+          },
+          {
+            "time": 14.5,
+            "score": 0.316051185131073
+          },
+          {
+            "time": 3.0,
+            "score": 0.315567284822464
+          },
+          {
+            "time": 51.5,
+            "score": 0.31446829438209534,
+            "checked_times_s": [
+              50.5,
+              51.5,
+              52.5
+            ],
+            "relative_gaps": [
+              0.3875,
+              -0.0208,
+              0.3
+            ],
+            "evidence": [
+              {
+                "time_s": 51.5,
+                "box": [
+                  405,
+                  231,
+                  413,
+                  238
+                ],
+                "size": [
+                  768,
+                  429
+                ],
+                "role": "target"
+              },
+              {
+                "time_s": 51.5,
+                "box": [
+                  250,
+                  158,
+                  292,
+                  211
+                ],
+                "size": [
+                  512,
+                  286
+                ],
+                "role": "reference"
+              },
+              {
+                "time_s": 51.5,
+                "box": [
+                  355,
+                  192,
+                  411,
+                  310
+                ],
+                "size": [
+                  768,
+                  429
+                ],
+                "role": "participant"
+              },
+              {
+                "time_s": 51.5,
+                "box": [
+                  409,
+                  189,
+                  467,
+                  310
+                ],
+                "size": [
+                  768,
+                  429
+                ],
+                "role": "participant"
+              }
+            ]
+          }
+        ],
+        "selected_s": 51.5
+      }
     },
     {
       "id": "Q20",
@@ -3051,9 +3462,9 @@
   ],
   "detector_cache": {
     "hits": 0,
-    "misses": 46,
-    "maxsize": 96,
-    "currsize": 46
+    "misses": 65,
+    "maxsize": 0,
+    "currsize": 0
   },
   "views": "motion",
   "tiles_per_frame": 2,

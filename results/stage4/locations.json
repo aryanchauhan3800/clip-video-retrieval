@@ -201,27 +201,26 @@
         "id": "Q06",
         "status": "FOUND",
         "video_id": "V1",
-        "time_s": 14.5,
-        "score": 0.291475
+        "time_s": 52.0,
+        "score": 0.253311
       },
       "kind": "subject",
       "label": "backpack",
       "size": [
-        768,
-        432
+        512,
+        288
       ],
       "boxes": [
         {
           "box": [
-            584,
-            118,
-            618,
-            162
-          ],
-          "score": 0.37256
+            389,
+            80,
+            410,
+            107
+          ]
         }
       ],
-      "caption": "camouflage-pattern backpack resting on a black bench"
+      "source": "interaction evidence"
     },
     {
       "query": {
@@ -546,11 +545,11 @@
         "id": "Q19",
         "status": "FOUND",
         "video_id": "V4",
-        "time_s": 11.0,
-        "score": 0.310399
+        "time_s": 51.5,
+        "score": 0.314468
       },
-      "kind": "context",
-      "label": "snack table",
+      "kind": "subject",
+      "label": "Reach over table",
       "size": [
         768,
         429
@@ -558,15 +557,14 @@
       "boxes": [
         {
           "box": [
-            369,
-            223,
-            443,
-            285
-          ],
-          "score": 0.43896
+            405,
+            231,
+            413,
+            238
+          ]
         }
       ],
-      "caption": "exchange across the snack table as the customer in dark sunglasses reaches toward the seller"
+      "source": "interaction evidence"
     },
     {
       "query": {

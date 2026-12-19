@@ -25,13 +25,14 @@ def run(launch):
     p.add_argument("--device", default="auto", choices=["auto", "cpu", "mps", "cuda"])
     p.add_argument("--no-detector-cache", action="store_true")
     p.add_argument("--stage3", action="store_true")
+    p.add_argument("--no-interactions", action="store_true")
     args = p.parse_args()
     queries = read_queries(args.queries)
     if not queries:
         p.error("Supply a nonempty query list.")
     index = Index.load(args.index)
     encoder = Encoder(args.device)
-    verifier = Verifier(encoder.device, relations=not args.stage3)
+    verifier = Verifier(encoder.device, relations=not args.stage3, interactions=not args.no_interactions)
     if args.no_detector_cache or args.stage3:
         verifier.detector.set_cache_size(0)
     encoder.synchronize()
@@ -80,6 +81,7 @@ def run(launch):
         "device": encoder.device,
         "detector_device": verifier.detector.device,
         "relations": not args.stage3,
+        "interactions": verifier.interactions,
         "queries_per_pass": len(queries),
         "warmup_passes": 1,
         "measured_passes": 3,

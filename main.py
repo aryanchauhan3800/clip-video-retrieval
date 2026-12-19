@@ -80,6 +80,8 @@ def main():
                        help="Require object detection without regional label competition")
     modes.add_argument("--stage3", dest="mode", action="store_const", const="stage3",
                        help="Use the previous verification rules without relation checks")
+    find.add_argument("--no-interactions", action="store_true",
+                      help="Disable contrastive checks for placement and handoffs")
     find.add_argument("--no-detector-cache", action="store_true",
                       help="Run every detector forward pass, including duplicates")
     find.set_defaults(mode="verified")
@@ -119,7 +121,8 @@ def main():
             if index.previews is None:
                 parser.error("Rebuild the index for Stage 3 or use --no-rejection.")
             policies = dict(verified=SAFE, stage3=SAFE, original=ORIGINAL, fast=FAST, objects=OBJECTS)
-            verifier = Verifier(encoder.device, policies[args.mode], relations=args.mode == "verified")
+            verifier = Verifier(encoder.device, policies[args.mode], relations=args.mode == "verified",
+                                interactions=not args.no_interactions)
             if args.no_detector_cache or args.mode == "stage3":
                 verifier.detector.set_cache_size(0)
         answers, times = search(index, queries, encoder, args.mode, trace, verifier, args.exhaustive)
@@ -130,7 +133,8 @@ def main():
                      first_pass_ms=[round(t, 3) for t in times])
         if verifier is not None:
             from grounding import DETECTOR, WEIGHTS
-            stats.update(rule=asdict(verifier.rule), detector=DETECTOR, detector_revision=WEIGHTS,
+            stats.update(interactions=verifier.interactions and not args.exhaustive,
+                         rule=asdict(verifier.rule), detector=DETECTOR, detector_revision=WEIGHTS,
                          detector_device=verifier.detector.device, exhaustive=args.exhaustive,
                          checks=[item for item in trace if "candidates" in item])
         warm = []

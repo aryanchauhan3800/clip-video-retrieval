@@ -8,6 +8,7 @@ from grounding import Grounder, extract_subject, object_required, tagger
 from competition import LabelBank
 from regions import view_prompts
 from relations import Evidence, plan_for
+from interactions import InteractionReview, parse_interaction
 from temporal import ordered_best, parse_order
 
 
@@ -134,9 +135,11 @@ class Verifier:
     rule = SAFE
     bank = None
     relations = False
+    interactions = False
 
-    def __init__(self, device, rule=SAFE, *, relations=True):
+    def __init__(self, device, rule=SAFE, *, relations=True, interactions=True):
         self.relations = relations
+        self.interactions = interactions and relations
         self.rule = rule
         self.tagger = tagger()
         self.detector = Grounder(device)
@@ -194,4 +197,10 @@ class Verifier:
         if winner is None:
             return {"id": q["id"], "status": "NOT_FOUND"}
         row = top[winner]
-        return index.answer(q["id"], row, curve[row])
+        base = index.answer(q["id"], row, curve[row])
+        if self.interactions and self.rule == SAFE and not exhaustive:
+            spec = parse_interaction(q["text"])
+            if spec:
+                review = InteractionReview(index, self.detector, self.rule.preview_edge, q["text"], spec)
+                return review.refine(base, encoder, self.tagger, trace[-1] if trace is not None else None)
+        return base

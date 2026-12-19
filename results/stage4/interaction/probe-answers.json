@@ -1,0 +1,24 @@
+[
+  {
+    "id": "A",
+    "status": "FOUND",
+    "video_id": "V1",
+    "time_s": 46.0,
+    "score": 0.285225
+  },
+  {
+    "id": "B",
+    "status": "FOUND",
+    "video_id": "V4",
+    "time_s": 51.5,
+    "score": 0.300102
+  },
+  {
+    "id": "C",
+    "status": "NOT_FOUND"
+  },
+  {
+    "id": "D",
+    "status": "NOT_FOUND"
+  }
+]

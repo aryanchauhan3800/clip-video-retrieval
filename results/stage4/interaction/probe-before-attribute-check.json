@@ -1,0 +1,222 @@
+[
+  {
+    "query": {
+      "id": "A",
+      "text": "Locate a camouflage backpack lying on a black bench."
+    },
+    "answer": {
+      "id": "A",
+      "status": "FOUND",
+      "video_id": "V1",
+      "time_s": 46.0,
+      "score": 0.285225
+    },
+    "selected": [
+      {
+        "time": 46.0,
+        "score": 0.28522494435310364,
+        "checked_times_s": [
+          45.0,
+          47.0
+        ],
+        "quality": 0.1376694401506863,
+        "appearance": 0.2817469537258148,
+        "mean_changes": [
+          0.006567071657627821,
+          0.027922622859477997
+        ],
+        "object_confidence": 0.435661,
+        "support_confidence": 0.579971,
+        "evidence": [
+          {
+            "time_s": 46.0,
+            "box": [
+              389,
+              80,
+              410,
+              106
+            ],
+            "size": [
+              512,
+              288
+            ],
+            "role": "target"
+          },
+          {
+            "time_s": 46.0,
+            "box": [
+              377,
+              79,
+              450,
+              132
+            ],
+            "size": [
+              512,
+              288
+            ],
+            "role": "support"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "query": {
+      "id": "B",
+      "text": "Find a handoff over the snack table between a customer wearing sunglasses and the seller."
+    },
+    "answer": {
+      "id": "B",
+      "status": "FOUND",
+      "video_id": "V4",
+      "time_s": 51.5,
+      "score": 0.300102
+    },
+    "selected": [
+      {
+        "time": 51.5,
+        "score": 0.3001015782356262,
+        "checked_times_s": [
+          50.5,
+          51.5,
+          52.5
+        ],
+        "relative_gaps": [
+          0.3875,
+          -0.0208,
+          0.3
+        ],
+        "evidence": [
+          {
+            "time_s": 51.5,
+            "box": [
+              405,
+              231,
+              413,
+              238
+            ],
+            "size": [
+              768,
+              429
+            ],
+            "role": "target"
+          },
+          {
+            "time_s": 51.5,
+            "box": [
+              250,
+              158,
+              292,
+              211
+            ],
+            "size": [
+              512,
+              286
+            ],
+            "role": "reference"
+          },
+          {
+            "time_s": 51.5,
+            "box": [
+              355,
+              192,
+              411,
+              310
+            ],
+            "size": [
+              768,
+              429
+            ],
+            "role": "participant"
+          },
+          {
+            "time_s": 51.5,
+            "box": [
+              409,
+              189,
+              467,
+              310
+            ],
+            "size": [
+              768,
+              429
+            ],
+            "role": "participant"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "query": {
+      "id": "C",
+      "text": "Locate a camouflage backpack lying on a pink bench."
+    },
+    "answer": {
+      "id": "C",
+      "status": "FOUND",
+      "video_id": "V1",
+      "time_s": 56.0,
+      "score": 0.254701
+    },
+    "selected": [
+      {
+        "time": 56.0,
+        "score": 0.25470060110092163,
+        "checked_times_s": [
+          55.0,
+          57.0
+        ],
+        "quality": 0.07825761495308331,
+        "appearance": 0.20328064262866974,
+        "mean_changes": [
+          0.011443096213042736,
+          0.007116920780390501
+        ],
+        "object_confidence": 0.348601,
+        "support_confidence": 0.43504,
+        "evidence": [
+          {
+            "time_s": 56.0,
+            "box": [
+              265,
+              57,
+              286,
+              75
+            ],
+            "size": [
+              512,
+              288
+            ],
+            "role": "target"
+          },
+          {
+            "time_s": 56.0,
+            "box": [
+              223,
+              51,
+              289,
+              85
+            ],
+            "size": [
+              512,
+              288
+            ],
+            "role": "support"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "query": {
+      "id": "D",
+      "text": "Find a handoff over a piano between the customer and the seller."
+    },
+    "answer": {
+      "id": "D",
+      "status": "NOT_FOUND"
+    },
+    "selected": []
+  }
+]

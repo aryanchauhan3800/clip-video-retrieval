@@ -1,0 +1,25 @@
+id,before,before_grade,after,after_grade,before_score,after_score,identical_answer
+Q01,V1 at 39.5 s,in window,V1 at 39.5 s,in window,0.319057,0.319057,True
+Q02,V2 at 20 s,in window,V2 at 20 s,in window,0.364318,0.364318,True
+Q03,V2 at 37.5 s,in window,V2 at 37.5 s,in window,0.321503,0.321503,True
+Q04,V1 at 40.5 s,in window,V1 at 40.5 s,in window,0.272126,0.272126,True
+Q05,V2 at 49 s,in window,V2 at 49 s,in window,0.239431,0.239431,True
+Q06,V1 at 14.5 s,outside window,V1 at 52 s,in window,0.291475,0.253311,False
+Q07,V2 at 42 s,in window,V2 at 42 s,in window,0.323978,0.323978,True
+Q08,V3 at 44.5 s,in window,V3 at 44.5 s,in window,0.321246,0.321246,True
+Q09,V4 at 52 s,in window,V4 at 52 s,in window,0.353086,0.353086,True
+Q10,V3 at 9 s,in window,V3 at 9 s,in window,0.36364,0.36364,True
+Q11,V4 at 33.5 s,in window,V4 at 33.5 s,in window,0.306764,0.306764,True
+Q12,V3 at 53.5 s,in window,V3 at 53.5 s,in window,0.359678,0.359678,True
+Q13,V4 at 9.5 s,in window,V4 at 9.5 s,in window,0.332967,0.332967,True
+Q14,NOT_FOUND,correct rejection,NOT_FOUND,correct rejection,,,True
+Q15,V1 at 50 s,in window,V1 at 50 s,in window,0.306053,0.306053,True
+Q16,NOT_FOUND,correct rejection,NOT_FOUND,correct rejection,,,True
+Q17,V1 at 59 s,in window,V1 at 59 s,in window,0.281256,0.281256,True
+Q18,NOT_FOUND,correct rejection,NOT_FOUND,correct rejection,,,True
+Q19,V4 at 11 s,outside window,V4 at 51.5 s,in window,0.310399,0.314468,False
+Q20,NOT_FOUND,correct rejection,NOT_FOUND,correct rejection,,,True
+Q21,V2 at 49 s,in window,V2 at 49 s,in window,0.301575,0.301575,True
+Q22,V2 at 19 s,in window,V2 at 19 s,in window,0.270266,0.270266,True
+Q23,V4 at 38 s,in window,V4 at 38 s,in window,0.261528,0.261528,True
+Q24,V3 at 54.5 s,in window,V3 at 54.5 s,in window,0.283006,0.283006,True

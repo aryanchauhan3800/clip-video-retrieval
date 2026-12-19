@@ -1,0 +1,182 @@
+[
+  {
+    "id": "Q06",
+    "text": "Find a camouflage-pattern backpack resting on a black bench.",
+    "context": "a camouflage-pattern backpack and a black bench",
+    "video": "V1",
+    "plain": [
+      {
+        "time_s": 14.5,
+        "raw_rank": 1,
+        "score": 0.29147541522979736
+      },
+      {
+        "time_s": 0.0,
+        "raw_rank": 2,
+        "score": 0.28846678137779236
+      },
+      {
+        "time_s": 15.5,
+        "raw_rank": 4,
+        "score": 0.28004738688468933
+      },
+      {
+        "time_s": 46.0,
+        "raw_rank": 6,
+        "score": 0.279205858707428
+      },
+      {
+        "time_s": 2.0,
+        "raw_rank": 7,
+        "score": 0.2780379354953766
+      },
+      {
+        "time_s": 45.0,
+        "raw_rank": 8,
+        "score": 0.27748000621795654
+      },
+      {
+        "time_s": 52.0,
+        "raw_rank": 9,
+        "score": 0.27677473425865173
+      },
+      {
+        "time_s": 8.5,
+        "raw_rank": 11,
+        "score": 0.2727418541908264
+      }
+    ],
+    "boosted": [
+      {
+        "time_s": 14.5,
+        "raw_rank": 1,
+        "score": 0.2719724476337433
+      },
+      {
+        "time_s": 0.0,
+        "raw_rank": 2,
+        "score": 0.27103596925735474
+      },
+      {
+        "time_s": 15.5,
+        "raw_rank": 4,
+        "score": 0.2616412937641144
+      },
+      {
+        "time_s": 46.0,
+        "raw_rank": 6,
+        "score": 0.2592896521091461
+      },
+      {
+        "time_s": 45.0,
+        "raw_rank": 7,
+        "score": 0.2568097710609436
+      },
+      {
+        "time_s": 2.0,
+        "raw_rank": 8,
+        "score": 0.25566720962524414
+      },
+      {
+        "time_s": 36.5,
+        "raw_rank": 9,
+        "score": 0.25509342551231384
+      },
+      {
+        "time_s": 52.0,
+        "raw_rank": 11,
+        "score": 0.25331106781959534
+      }
+    ]
+  },
+  {
+    "id": "Q19",
+    "text": "Show an exchange across the snack table as the customer in dark sunglasses reaches toward the seller.",
+    "context": "the snack table, the customer, dark sunglasses and the seller",
+    "video": "V4",
+    "plain": [
+      {
+        "time_s": 11.0,
+        "raw_rank": 1,
+        "score": 0.3103991746902466
+      },
+      {
+        "time_s": 13.0,
+        "raw_rank": 2,
+        "score": 0.30860650539398193
+      },
+      {
+        "time_s": 3.0,
+        "raw_rank": 3,
+        "score": 0.30698293447494507
+      },
+      {
+        "time_s": 38.0,
+        "raw_rank": 4,
+        "score": 0.3069552481174469
+      },
+      {
+        "time_s": 14.5,
+        "raw_rank": 5,
+        "score": 0.30671924352645874
+      },
+      {
+        "time_s": 1.5,
+        "raw_rank": 7,
+        "score": 0.306355357170105
+      },
+      {
+        "time_s": 54.5,
+        "raw_rank": 8,
+        "score": 0.30527177453041077
+      },
+      {
+        "time_s": 9.0,
+        "raw_rank": 9,
+        "score": 0.3044540286064148
+      }
+    ],
+    "boosted": [
+      {
+        "time_s": 11.0,
+        "raw_rank": 1,
+        "score": 0.320660263299942
+      },
+      {
+        "time_s": 13.0,
+        "raw_rank": 2,
+        "score": 0.3178306818008423
+      },
+      {
+        "time_s": 1.5,
+        "raw_rank": 3,
+        "score": 0.3174969553947449
+      },
+      {
+        "time_s": 14.5,
+        "raw_rank": 4,
+        "score": 0.3160511553287506
+      },
+      {
+        "time_s": 3.0,
+        "raw_rank": 5,
+        "score": 0.315567284822464
+      },
+      {
+        "time_s": 51.5,
+        "raw_rank": 6,
+        "score": 0.3144683241844177
+      },
+      {
+        "time_s": 39.5,
+        "raw_rank": 7,
+        "score": 0.31427323818206787
+      },
+      {
+        "time_s": 40.5,
+        "raw_rank": 9,
+        "score": 0.3112959861755371
+      }
+    ]
+  }
+]

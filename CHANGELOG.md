@@ -5,6 +5,7 @@
 - Preserved the submitted Stage 3 run on all 24 questions and archived its original 20-query answers, queries and contact sheet.
 - Added relative position, crossing, posture and walking checks over saved frames. Added direction and reverse-order controls. Local hits rose from 18 to 22 of 24.
 - Reused detector proposals across repeated searches. Measured the same Stage 4 search with and without reuse and saved cold and per-query timings. See the [report](docs/STAGE4.md).
+- Added query-derived contrast and checks for object support and handoffs using stored previews. The [two changes](results/stage4/interaction.jpg) brought the local count to 24/24. Kept the previous answers and timings for comparison and added a timestamp-shift control.
 
 ## Stage 3
 
