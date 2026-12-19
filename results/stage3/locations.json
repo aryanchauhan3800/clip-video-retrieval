@@ -264,8 +264,8 @@
         "id": "Q08",
         "status": "FOUND",
         "video_id": "V3",
-        "time_s": 53.5,
-        "score": 0.326545
+        "time_s": 44.5,
+        "score": 0.321246
       },
       "kind": "subject",
       "label": "drink dispensers",
@@ -277,11 +277,11 @@
         {
           "box": [
             187,
-            222,
+            224,
             211,
             249
           ],
-          "score": 0.30975
+          "score": 0.2862
         }
       ],
       "caption": "silver drink dispensers on a table near the gym bleachers"

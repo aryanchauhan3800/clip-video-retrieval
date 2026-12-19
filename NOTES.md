@@ -1,46 +1,41 @@
 # Stage 3 · When to return no match
 
-Stage 2 returned a frame for every request. On four videos, our review found **16 requests with visible evidence and four without it**. Stage 3 rejected all four false matches and kept all 16 real requests. The number of answers inside our time windows stayed at 13. Including correct rejections, the result went from **13/20 to 17/20**.
+**The verifier raised the score from 13/20 to 17/20 on the supplied questions.** It rejected the four requests we judged absent and kept all 16 genuine requests. Thirteen returned frames matched the right video and time. On ten new questions the score rose from 5/10 to 7/10. Both versions of the verifier made the same three errors on that set.
 
-[Before](results/stage3/baseline/answers.json) · [After](answers.json) · [Every judgment](results/stage3/comparison.csv) · [Paired images](README.md#stage-3-results)
+[Before](results/stage3/baseline/answers.json) · [After](answers.json) · [All 20 judgments](results/stage3/comparison.csv) · [New questions in pictures](results/stage3/fresh/overview.jpg) · [Experiments](docs/STAGE3.md)
 
-**Reading the images.** Teal boxes show estimated subject locations from a separate pass after retrieval. On Q13 the person is visible, but the rise has already ended. The amber Q19 box marks only the snack table. The [location estimates](results/stage3/locations.json) do not affect scores or time windows.
+## The decision
 
-## What changed
+An indoor scene with no cyclist scored 0.339, above an actual outdoor rider at 0.322. A high CLIP score can reflect the setting alone. Search now considers five ranked frames and returns the first that passes. If none pass, the answer contains only the query ID and `NOT_FOUND`.
 
-A gym scene scored 0.339 for a cyclist, higher than the genuine cyclist at 0.322. A single cutoff that keeps the real rider also keeps the false one. We kept the Stage 2 ranker and checked up to five candidates in order. We return the first passing frame or just the ID and `NOT_FOUND`.
+1. Extract the main subject and any color attached to it. Compare each frame’s subject-only CLIP score with the best such score anywhere in the archive. For actions, require support from a nearby eligible frame in the same video if one is available.
+2. Skip a frame more than 0.06 below the subject peak. For uncolored subjects accept a gap up to 0.02, or up to 0.04 if the frame also scores at least 1.75 standard deviations above the eligible query mean.
+3. Otherwise check a 512-pixel preview with Grounding DINO. Require a box score of 0.15, raised to 0.60 above a 0.04 gap. A named subject color must occupy at least 5% of the same qualifying box. Spend at most two detector calls per query. Later frames can still qualify through inexpensive checks.
 
-1. Extract a subject from the text. For a generic actor performing an action with a direct object, prefer that object. Compare each candidate with the strongest subject-only CLIP match anywhere in the index.
-2. For action queries, check that at least one available neighbor within one second reaches that clip’s median eligible score. A short clip with no neighbor gets no penalty.
-3. For a subject without a named color, accept a gap of at most 0.02. Otherwise check a Grounding DINO box. Require a detector score of 0.15, raised to 0.60 when the gap exceeds 0.04. A named color must cover at least 5% of the same qualifying box.
+We chose these shared numbers on [seven calibration questions](evaluation/stage3-protocol.md). Search never reads review labels, answer files or manually selected time windows. The [review boxes](results/stage3/locations.json) are drawn separately after search. They cannot establish motion.
 
-These are shared rules. No question ID, timestamp, expected answer or scene-specific coordinates enter the decision. The [calibration record](evaluation/stage3-protocol.md) explains the numeric choices. [Candidate traces](results/stage3/search.json) show exactly what each check saw.
+## Evidence and errors
 
-## What worked and what failed
-
-We saved the [baseline](results/stage3/baseline/) and [review split](evaluation/stage3.json) in `0d5b248`. We chose settings on Q02, Q03, Q05, Q07, Q11, Q14 and Q16, then froze the verifier in `ffc5f78` before measuring the remaining 13. We had seen the videos and baseline answers. This is a small local comparison on familiar footage. The windows are our judgments.
-
-| Method | Calibration correct / 7 | Evaluation correct / 13 | False matches rejected / 4 | Real requests lost / 16 | Correct / 20 |
+| Group | Present / absent | Stage 2 correct | Stage 3 correct | Correct rejections | Genuine requests lost |
 |---|---:|---:|---:|---:|---:|
-| Always return a frame | 5 | 8 | 0 | 0 | 13 |
-| One score cutoff | 3 | 2 | 4 | 15 | 5 |
-| Standardized peak | 4 | 1 | 3 | 13 | 5 |
-| Verify up to five candidates | 7 | 10 | 4 | 0 | **17** |
+| Calibration, Q02, Q03, Q05, Q07, Q11, Q14, Q16 | 5 / 2 | 5/7 | 7/7 | 2/2 | 0/5 |
+| Remaining supplied questions, including Q18 and Q20 | 11 / 2 | 8/13 | 10/13 | 2/2 | 0/11 |
+| Ten new questions, H01–H10 | 5 / 5 | 5/10 | 7/10 | 3/5 | 1/5 |
 
-For the two cutoff controls we maximized balanced accuracy for presence on the seven calibration queries. The resulting thresholds were 0.36432 on peak score and 2.89497 on the peak’s distance above the mean in standard deviations. Both discarded too many genuine requests. The score column above counts correct video and time, plus correct rejections. [Exact metrics](results/stage3/metrics.json)
+Q14 and Q16 were the two absent calibration requests. The other 13 were held out for initial evaluation and already known during optimization. We froze the extra questions and labels before testing. All examples share four familiar videos. The [new errors](docs/STAGE3.md#ten-new-questions) were a missed red knit hat and false matches for a dog and a shopping cart.
 
-- **Q14 and Q16, calibration.** The subject check rejected the gym cyclist. The white coach still passed the bus check. Every qualifying box lacked bright yellow pixels, so the color check rejected it. Removing the neighbor test changed no calibration decisions.
-- **Q18 and Q20, evaluation.** None of five candidates supported a bright yellow motorcycle helmet in the hallway or a red bicycle at the pink bench. These were the two false matches rejected among 13 evaluation queries. All 11 genuine requests were retained and eight hit their time windows.
-- **Q15** moved from V1 at 14.5 s to the third candidate at 50 s. The sign is visible at the left edge in both frames. We count no gain.
-- **Q06** shows a plausible backpack at 14.5 s, half a second before the next fixed window. **Q12** is inside its window but the reach is ambiguous. We kept both prior judgments.
-- **Q13** still retrieves standing at 44 s instead of [rising at 9.5 s](results/stage2/sampling/q13-frames.jpg). **Q19** retrieves the table at 11 s. The exchange is clearer around 51–51.5 s. The later frames below are for review only.
+- **Q06** shows a plausible backpack at 14.5 s, half a second before the next labeled window. **Q12** is inside its window but the reach is ambiguous. We kept both judgments unchanged.
+- **Q13** returns someone already standing at 44 s. A [separate temporal experiment](docs/STAGE3.md#deferred-work) identified the rise at 9.5 s and rejected the reversed motion. It is excluded from the score.
+- **Q19** returns the table at 11 s. We compared the customer’s and seller’s hands across neighboring frames by eye. They come together at about 51.5 s. We marked the exchange present in [51, 52) and counted the returned time as wrong.
 
 ![Q19 at 11, 51 and 51.5 seconds. The hands meet in the last crop.](results/stage3/q19-review.jpg)
 
-## Limits and cost
+## Speed and limitations
 
-The parser can miss secondary attributes. A noun can score well even when the object is absent throughout the archive. Boxes can cover the wrong item. Neighbor scores check persistence, so they cannot prove a change of pose or a handoff. Only five candidates are considered.
+The [index](results/stage3/index.json) holds 480 frames at 2 fps and occupies 44.99 MB including private JPEG previews. Detector calls fell from 33 to 12. Only Q08 moved, from 53.5 to 44.5 s. Both frames show the dispensers.
 
-The [480-frame index](results/stage3/index.json) at 2 fps stores JPEG previews for local verification. It grew from 2.97 MB to 44.99 MB. Building it took 96.3 s excluding model load. The warm median over one repeat of the same 20 questions rose from [16.7 ms](results/stage3/no-rejection.json) to [1,833.8 ms](results/stage3/search.json), including query processing and verification but excluding model and index loading. CLIP ran on MPS and Grounding DINO on CPU. There were 33 detector calls. Machine load varied and these timings are single runs.
+In the [three-pass benchmark](docs/STAGE3.md#timing-and-reproduction) the warm median fell from **1,132.6 to 258.9 ms**. The mean fell from 1,956.2 to 535.3 ms. The slowest queries still need the detector, with a 95th percentile of 1,706.1 ms. A separate CPU-only search had a 38.2 ms median and reproduced all 20 answers.
 
-[Setup and reproduction](README.md#setup-and-run) · [Earlier notes](docs/STAGE2_NOTES.md) · [Footage credits](CREDIT.txt)
+Changing one threshold at a time by 10% or 20% produced **15–17/20**. Raising the box cutoff by 10% lost the small hydrant and dispensers. We kept CLIP frozen. [Joint fine-tuning](docs/STAGE3.md#deferred-work) would require additional labeled footage, training and independent evaluation beyond the available time.
+
+[Reproduction](README.md#setup-and-run) · [Sensitivity table](results/stage3/study/sensitivity.csv) · [Earlier notes](docs/STAGE2_NOTES.md) · [Credits](CREDIT.txt)

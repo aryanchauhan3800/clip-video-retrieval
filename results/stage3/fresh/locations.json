@@ -1,0 +1,240 @@
+{
+  "model": "IDEA-Research/grounding-dino-tiny",
+  "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+  "locations": [
+    {
+      "query": {
+        "id": "H01",
+        "text": "Show a person wearing a red knit hat sitting in the waiting room."
+      },
+      "answer": {
+        "id": "H01",
+        "status": "NOT_FOUND"
+      },
+      "kind": "absent",
+      "boxes": []
+    },
+    {
+      "query": {
+        "id": "H02",
+        "text": "Find a bright yellow bench next to the glass doors in the waiting room."
+      },
+      "answer": {
+        "id": "H02",
+        "status": "NOT_FOUND"
+      },
+      "kind": "absent",
+      "boxes": []
+    },
+    {
+      "query": {
+        "id": "H03",
+        "text": "Find a row of lockers along the right wall of a hallway with a snack table."
+      },
+      "answer": {
+        "id": "H03",
+        "status": "FOUND",
+        "video_id": "V4",
+        "time_s": 0.0,
+        "score": 0.376079
+      },
+      "kind": "subject",
+      "label": "lockers",
+      "size": [
+        768,
+        429
+      ],
+      "boxes": [
+        {
+          "box": [
+            497,
+            149,
+            760,
+            427
+          ],
+          "score": 0.57358
+        }
+      ],
+      "caption": "row of lockers along the right wall of a hallway with a snack table"
+    },
+    {
+      "query": {
+        "id": "H04",
+        "text": "Show a dog running between the folding chairs on the gym floor."
+      },
+      "answer": {
+        "id": "H04",
+        "status": "FOUND",
+        "video_id": "V3",
+        "time_s": 34.0,
+        "score": 0.342397
+      },
+      "kind": "subject",
+      "label": "dog",
+      "size": [
+        768,
+        432
+      ],
+      "boxes": [
+        {
+          "box": [
+            294,
+            162,
+            326,
+            230
+          ],
+          "score": 0.27641
+        }
+      ],
+      "caption": "dog running between the folding chairs on the gym floor"
+    },
+    {
+      "query": {
+        "id": "H05",
+        "text": "Find a red SUV parked beside the grass in the foreground of the parking lot."
+      },
+      "answer": {
+        "id": "H05",
+        "status": "FOUND",
+        "video_id": "V2",
+        "time_s": 33.0,
+        "score": 0.36283
+      },
+      "kind": "subject",
+      "label": "suv",
+      "size": [
+        768,
+        432
+      ],
+      "boxes": [
+        {
+          "box": [
+            548,
+            249,
+            692,
+            314
+          ],
+          "score": 0.5531
+        }
+      ],
+      "caption": "red suv parked beside the grass in the foreground of the parking lot"
+    },
+    {
+      "query": {
+        "id": "H06",
+        "text": "Show a person pushing a shopping cart down the hallway lined with lockers."
+      },
+      "answer": {
+        "id": "H06",
+        "status": "FOUND",
+        "video_id": "V4",
+        "time_s": 10.0,
+        "score": 0.344908
+      },
+      "kind": "subject",
+      "label": "shopping cart",
+      "size": [
+        768,
+        429
+      ],
+      "boxes": [
+        {
+          "box": [
+            368,
+            223,
+            443,
+            325
+          ],
+          "score": 0.36678
+        }
+      ],
+      "caption": "person pushing a shopping cart down the hallway lined with lockers"
+    },
+    {
+      "query": {
+        "id": "H07",
+        "text": "Show rows of folding chairs arranged on a wooden floor facing a stage."
+      },
+      "answer": {
+        "id": "H07",
+        "status": "FOUND",
+        "video_id": "V3",
+        "time_s": 0.0,
+        "score": 0.321084
+      },
+      "kind": "subject",
+      "label": "folding",
+      "size": [
+        768,
+        432
+      ],
+      "boxes": [
+        {
+          "box": [
+            340,
+            160,
+            554,
+            229
+          ],
+          "score": 0.20125
+        }
+      ],
+      "caption": "rows of folding chairs arranged on a wooden floor facing a stage"
+    },
+    {
+      "query": {
+        "id": "H08",
+        "text": "Find a fire hydrant beside the folding snack table in the hallway."
+      },
+      "answer": {
+        "id": "H08",
+        "status": "NOT_FOUND"
+      },
+      "kind": "absent",
+      "boxes": []
+    },
+    {
+      "query": {
+        "id": "H09",
+        "text": "Find a person dressed in black walking left directly in front of the block of chairs in the gym."
+      },
+      "answer": {
+        "id": "H09",
+        "status": "FOUND",
+        "video_id": "V3",
+        "time_s": 50.5,
+        "score": 0.374277
+      },
+      "kind": "subject",
+      "label": "person",
+      "size": [
+        768,
+        432
+      ],
+      "boxes": [
+        {
+          "box": [
+            447,
+            178,
+            491,
+            263
+          ],
+          "score": 0.72628
+        }
+      ],
+      "caption": "person dressed in black walking left directly in front of the block of chairs in the gym"
+    },
+    {
+      "query": {
+        "id": "H10",
+        "text": "Show a bright green SUV parked near the grass at the front of the parking lot."
+      },
+      "answer": {
+        "id": "H10",
+        "status": "NOT_FOUND"
+      },
+      "kind": "absent",
+      "boxes": []
+    }
+  ]
+}

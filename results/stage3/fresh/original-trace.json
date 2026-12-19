@@ -1,0 +1,2807 @@
+{
+  "queries": 10,
+  "mode": "original",
+  "temporal_checks": [],
+  "first_pass_ms": [
+    6762.17,
+    5290.608,
+    362.072,
+    1158.179,
+    1038.122,
+    1062.95,
+    39.021,
+    4900.027,
+    201.077,
+    4845.525
+  ],
+  "rule": {
+    "strong_gap": 0.02,
+    "max_gap": 0.04,
+    "box_floor": 0.15,
+    "strong_box": 0.6,
+    "color_floor": 0.05,
+    "min_prominence": null,
+    "reject_gap": null,
+    "box_budget": 5,
+    "preview_edge": 768
+  },
+  "detector": "IDEA-Research/grounding-dino-tiny",
+  "detector_revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+  "detector_device": "cpu",
+  "exhaustive": false,
+  "checks": [
+    {
+      "id": "H01",
+      "subject": {
+        "noun": "knit",
+        "colors": [
+          "red"
+        ],
+        "bright": false,
+        "action": true
+      },
+      "peak": 0.3224003314971924,
+      "z": 2.154630661010742,
+      "candidates": [
+        {
+          "video": "V1",
+          "time": 55.0,
+          "score": 0.3224,
+          "gap": 0.045044,
+          "prominence": 2.154630661010742,
+          "neighbor_supported": true,
+          "boxes": [
+            {
+              "confidence": 0.189707,
+              "color_share": 0.001251,
+              "box": [
+                246,
+                248,
+                495,
+                431
+              ]
+            },
+            {
+              "confidence": 0.148744,
+              "color_share": 0.071429,
+              "box": [
+                410,
+                124,
+                436,
+                152
+              ]
+            },
+            {
+              "confidence": 0.147242,
+              "color_share": 0.0,
+              "box": [
+                606,
+                21,
+                651,
+                47
+              ]
+            },
+            {
+              "confidence": 0.134953,
+              "color_share": 0.000107,
+              "box": [
+                564,
+                115,
+                675,
+                199
+              ]
+            },
+            {
+              "confidence": 0.128567,
+              "color_share": 0.0,
+              "box": [
+                12,
+                60,
+                129,
+                151
+              ]
+            },
+            {
+              "confidence": 0.121914,
+              "color_share": 0.000862,
+              "box": [
+                587,
+                119,
+                616,
+                159
+              ]
+            },
+            {
+              "confidence": 0.118191,
+              "color_share": 0.001078,
+              "box": [
+                497,
+                171,
+                613,
+                283
+              ]
+            },
+            {
+              "confidence": 0.118094,
+              "color_share": 0.0,
+              "box": [
+                229,
+                112,
+                346,
+                190
+              ]
+            },
+            {
+              "confidence": 0.117443,
+              "color_share": 0.002016,
+              "box": [
+                518,
+                200,
+                549,
+                232
+              ]
+            },
+            {
+              "confidence": 0.103475,
+              "color_share": 0.0,
+              "box": [
+                604,
+                20,
+                664,
+                56
+              ]
+            }
+          ],
+          "checked": true,
+          "reason": "weak subject match"
+        },
+        {
+          "video": "V1",
+          "time": 29.5,
+          "score": 0.319832,
+          "gap": 0.044066,
+          "prominence": 2.067232847213745,
+          "neighbor_supported": true,
+          "boxes": [
+            {
+              "confidence": 0.180672,
+              "color_share": 0.001567,
+              "box": [
+                246,
+                249,
+                495,
+                431
+              ]
+            },
+            {
+              "confidence": 0.133126,
+              "color_share": 0.0,
+              "box": [
+                606,
+                21,
+                651,
+                47
+              ]
+            },
+            {
+              "confidence": 0.133089,
+              "color_share": 0.0,
+              "box": [
+                12,
+                60,
+                129,
+                151
+              ]
+            },
+            {
+              "confidence": 0.126873,
+              "color_share": 0.033951,
+              "box": [
+                177,
+                147,
+                204,
+                171
+              ]
+            },
+            {
+              "confidence": 0.124372,
+              "color_share": 0.000218,
+              "box": [
+                563,
+                116,
+                675,
+                198
+              ]
+            },
+            {
+              "confidence": 0.111481,
+              "color_share": 0.001667,
+              "box": [
+                586,
+                119,
+                616,
+                159
+              ]
+            },
+            {
+              "confidence": 0.111094,
+              "color_share": 0.0,
+              "box": [
+                605,
+                20,
+                662,
+                55
+              ]
+            },
+            {
+              "confidence": 0.106826,
+              "color_share": 0.002016,
+              "box": [
+                518,
+                200,
+                549,
+                232
+              ]
+            },
+            {
+              "confidence": 0.106298,
+              "color_share": 0.047009,
+              "box": [
+                410,
+                124,
+                436,
+                151
+              ]
+            },
+            {
+              "confidence": 0.105327,
+              "color_share": 0.134185,
+              "box": [
+                694,
+                258,
+                766,
+                320
+              ]
+            }
+          ],
+          "checked": true,
+          "reason": "weak subject match"
+        },
+        {
+          "video": "V1",
+          "time": 21.0,
+          "score": 0.315877,
+          "gap": 0.046071,
+          "prominence": 1.9326449632644653,
+          "neighbor_supported": true,
+          "boxes": [
+            {
+              "confidence": 0.185244,
+              "color_share": 0.001119,
+              "box": [
+                246,
+                248,
+                495,
+                431
+              ]
+            },
+            {
+              "confidence": 0.135687,
+              "color_share": 0.0,
+              "box": [
+                605,
+                21,
+                651,
+                47
+              ]
+            },
+            {
+              "confidence": 0.128908,
+              "color_share": 0.080902,
+              "box": [
+                410,
+                123,
+                436,
+                152
+              ]
+            },
+            {
+              "confidence": 0.127634,
+              "color_share": 0.0,
+              "box": [
+                12,
+                60,
+                130,
+                151
+              ]
+            },
+            {
+              "confidence": 0.125897,
+              "color_share": 0.000106,
+              "box": [
+                563,
+                115,
+                675,
+                199
+              ]
+            },
+            {
+              "confidence": 0.118058,
+              "color_share": 0.002016,
+              "box": [
+                518,
+                200,
+                549,
+                232
+              ]
+            },
+            {
+              "confidence": 0.110158,
+              "color_share": 0.0,
+              "box": [
+                586,
+                119,
+                616,
+                159
+              ]
+            },
+            {
+              "confidence": 0.108276,
+              "color_share": 0.000111,
+              "box": [
+                229,
+                112,
+                346,
+                189
+              ]
+            },
+            {
+              "confidence": 0.107543,
+              "color_share": 0.0,
+              "box": [
+                603,
+                20,
+                663,
+                55
+              ]
+            },
+            {
+              "confidence": 0.105615,
+              "color_share": 0.108719,
+              "box": [
+                694,
+                258,
+                767,
+                321
+              ]
+            }
+          ],
+          "checked": true,
+          "reason": "weak subject match"
+        },
+        {
+          "video": "V1",
+          "time": 46.0,
+          "score": 0.314566,
+          "gap": 0.037316,
+          "prominence": 1.8880317211151123,
+          "neighbor_supported": true,
+          "boxes": [
+            {
+              "confidence": 0.187692,
+              "color_share": 0.000768,
+              "box": [
+                246,
+                248,
+                495,
+                431
+              ]
+            },
+            {
+              "confidence": 0.13464,
+              "color_share": 0.000323,
+              "box": [
+                563,
+                116,
+                675,
+                199
+              ]
+            },
+            {
+              "confidence": 0.133797,
+              "color_share": 0.053333,
+              "box": [
+                411,
+                124,
+                436,
+                151
+              ]
+            },
+            {
+              "confidence": 0.131831,
+              "color_share": 0.0,
+              "box": [
+                606,
+                21,
+                651,
+                47
+              ]
+            },
+            {
+              "confidence": 0.127996,
+              "color_share": 0.0,
+              "box": [
+                12,
+                60,
+                129,
+                151
+              ]
+            },
+            {
+              "confidence": 0.119694,
+              "color_share": 0.0,
+              "box": [
+                586,
+                119,
+                616,
+                159
+              ]
+            },
+            {
+              "confidence": 0.116831,
+              "color_share": 0.000233,
+              "box": [
+                229,
+                112,
+                339,
+                190
+              ]
+            },
+            {
+              "confidence": 0.114244,
+              "color_share": 0.0,
+              "box": [
+                518,
+                200,
+                549,
+                232
+              ]
+            },
+            {
+              "confidence": 0.110182,
+              "color_share": 0.001864,
+              "box": [
+                497,
+                172,
+                613,
+                283
+              ]
+            },
+            {
+              "confidence": 0.109194,
+              "color_share": 0.128148,
+              "box": [
+                694,
+                258,
+                767,
+                320
+              ]
+            }
+          ],
+          "checked": true,
+          "reason": "color mismatch"
+        },
+        {
+          "video": "V1",
+          "time": 27.5,
+          "score": 0.314525,
+          "gap": 0.042227,
+          "prominence": 1.8866424560546875,
+          "neighbor_supported": true,
+          "boxes": [
+            {
+              "confidence": 0.192951,
+              "color_share": 0.001405,
+              "box": [
+                246,
+                248,
+                495,
+                431
+              ]
+            },
+            {
+              "confidence": 0.13974,
+              "color_share": 0.0,
+              "box": [
+                606,
+                21,
+                651,
+                47
+              ]
+            },
+            {
+              "confidence": 0.132324,
+              "color_share": 0.0,
+              "box": [
+                564,
+                116,
+                675,
+                198
+              ]
+            },
+            {
+              "confidence": 0.130073,
+              "color_share": 0.0,
+              "box": [
+                12,
+                60,
+                129,
+                151
+              ]
+            },
+            {
+              "confidence": 0.125944,
+              "color_share": 0.003125,
+              "box": [
+                519,
+                200,
+                549,
+                232
+              ]
+            },
+            {
+              "confidence": 0.114147,
+              "color_share": 0.0,
+              "box": [
+                604,
+                20,
+                662,
+                55
+              ]
+            },
+            {
+              "confidence": 0.111971,
+              "color_share": 0.0,
+              "box": [
+                229,
+                112,
+                348,
+                190
+              ]
+            },
+            {
+              "confidence": 0.111373,
+              "color_share": 0.0,
+              "box": [
+                586,
+                118,
+                616,
+                158
+              ]
+            },
+            {
+              "confidence": 0.108425,
+              "color_share": 0.081481,
+              "box": [
+                410,
+                124,
+                435,
+                151
+              ]
+            },
+            {
+              "confidence": 0.106167,
+              "color_share": 0.001958,
+              "box": [
+                498,
+                172,
+                613,
+                283
+              ]
+            }
+          ],
+          "checked": true,
+          "reason": "weak subject match"
+        }
+      ],
+      "detector_calls": 5
+    },
+    {
+      "id": "H02",
+      "subject": {
+        "noun": "bench",
+        "colors": [
+          "yellow"
+        ],
+        "bright": true,
+        "action": false
+      },
+      "peak": 0.31153079867362976,
+      "z": 2.078613042831421,
+      "candidates": [
+        {
+          "video": "V1",
+          "time": 50.0,
+          "score": 0.311531,
+          "gap": 0.011145,
+          "prominence": 2.078613042831421,
+          "neighbor_supported": true,
+          "boxes": [
+            {
+              "confidence": 0.661537,
+              "color_share": 0.000637,
+              "box": [
+                246,
+                249,
+                496,
+                431
+              ]
+            },
+            {
+              "confidence": 0.599855,
+              "color_share": 0.0,
+              "box": [
+                497,
+                169,
+                614,
+                283
+              ]
+            },
+            {
+              "confidence": 0.598147,
+              "color_share": 0.0,
+              "box": [
+                562,
+                113,
+                675,
+                198
+              ]
+            },
+            {
+              "confidence": 0.532106,
+              "color_share": 0.0,
+              "box": [
+                229,
+                112,
+                340,
+                190
+              ]
+            },
+            {
+              "confidence": 0.382727,
+              "color_share": 0.0,
+              "box": [
+                694,
+                258,
+                766,
+                321
+              ]
+            },
+            {
+              "confidence": 0.328414,
+              "color_share": 0.0,
+              "box": [
+                325,
+                81,
+                401,
+                131
+              ]
+            },
+            {
+              "confidence": 0.322896,
+              "color_share": 0.0,
+              "box": [
+                325,
+                80,
+                435,
+                144
+              ]
+            },
+            {
+              "confidence": 0.303568,
+              "color_share": 0.0,
+              "box": [
+                325,
+                80,
+                435,
+                130
+              ]
+            },
+            {
+              "confidence": 0.301348,
+              "color_share": 0.0,
+              "box": [
+                351,
+                73,
+                386,
+                85
+              ]
+            },
+            {
+              "confidence": 0.277815,
+              "color_share": 0.0,
+              "box": [
+                634,
+                319,
+                767,
+                432
+              ]
+            }
+          ],
+          "checked": true,
+          "reason": "color mismatch"
+        },
+        {
+          "video": "V1",
+          "time": 44.5,
+          "score": 0.310375,
+          "gap": 0.00717,
+          "prominence": 2.037163734436035,
+          "neighbor_supported": true,
+          "boxes": [
+            {
+              "confidence": 0.648307,
+              "color_share": 0.000659,
+              "box": [
+                246,
+                249,
+                496,
+                431
+              ]
+            },
+            {
+              "confidence": 0.60575,
+              "color_share": 0.0,
+              "box": [
+                563,
+                113,
+                675,
+                199
+              ]
+            },
+            {
+              "confidence": 0.586669,
+              "color_share": 0.0,
+              "box": [
+                496,
+                170,
+                614,
+                283
+              ]
+            },
+            {
+              "confidence": 0.516874,
+              "color_share": 0.0,
+              "box": [
+                230,
+                112,
+                337,
+                190
+              ]
+            },
+            {
+              "confidence": 0.347063,
+              "color_share": 0.0,
+              "box": [
+                325,
+                81,
+                402,
+                132
+              ]
+            },
+            {
+              "confidence": 0.347059,
+              "color_share": 0.0,
+              "box": [
+                325,
+                79,
+                436,
+                132
+              ]
+            },
+            {
+              "confidence": 0.342144,
+              "color_share": 0.0,
+              "box": [
+                694,
+                258,
+                766,
+                320
+              ]
+            },
+            {
+              "confidence": 0.318509,
+              "color_share": 0.0,
+              "box": [
+                634,
+                320,
+                767,
+                432
+              ]
+            },
+            {
+              "confidence": 0.275274,
+              "color_share": 0.0,
+              "box": [
+                351,
+                73,
+                386,
+                85
+              ]
+            },
+            {
+              "confidence": 0.232928,
+              "color_share": 0.0,
+              "box": [
+                350,
+                72,
+                439,
+                123
+              ]
+            }
+          ],
+          "checked": true,
+          "reason": "color mismatch"
+        },
+        {
+          "video": "V1",
+          "time": 49.0,
+          "score": 0.309681,
+          "gap": 0.021831,
+          "prominence": 2.0122897624969482,
+          "neighbor_supported": true,
+          "boxes": [
+            {
+              "confidence": 0.661134,
+              "color_share": 0.00068,
+              "box": [
+                246,
+                249,
+                495,
+                432
+              ]
+            },
+            {
+              "confidence": 0.608831,
+              "color_share": 7.6e-05,
+              "box": [
+                498,
+                169,
+                614,
+                283
+              ]
+            },
+            {
+              "confidence": 0.578377,
+              "color_share": 0.0,
+              "box": [
+                563,
+                113,
+                675,
+                198
+              ]
+            },
+            {
+              "confidence": 0.542918,
+              "color_share": 0.0,
+              "box": [
+                229,
+                112,
+                336,
+                190
+              ]
+            },
+            {
+              "confidence": 0.33893,
+              "color_share": 0.0,
+              "box": [
+                694,
+                258,
+                762,
+                318
+              ]
+            },
+            {
+              "confidence": 0.33804,
+              "color_share": 0.0,
+              "box": [
+                324,
+                81,
+                402,
+                131
+              ]
+            },
+            {
+              "confidence": 0.323945,
+              "color_share": 0.0,
+              "box": [
+                634,
+                310,
+                768,
+                432
+              ]
+            },
+            {
+              "confidence": 0.288643,
+              "color_share": 0.0,
+              "box": [
+                324,
+                78,
+                435,
+                136
+              ]
+            },
+            {
+              "confidence": 0.28502,
+              "color_share": 0.0,
+              "box": [
+                351,
+                73,
+                386,
+                85
+              ]
+            },
+            {
+              "confidence": 0.265033,
+              "color_share": 0.0,
+              "box": [
+                349,
+                72,
+                438,
+                126
+              ]
+            }
+          ],
+          "checked": true,
+          "reason": "color mismatch"
+        },
+        {
+          "video": "V1",
+          "time": 46.0,
+          "score": 0.308944,
+          "gap": 0.00532,
+          "prominence": 1.9858360290527344,
+          "neighbor_supported": true,
+          "boxes": [
+            {
+              "confidence": 0.653676,
+              "color_share": 0.000681,
+              "box": [
+                246,
+                249,
+                496,
+                431
+              ]
+            },
+            {
+              "confidence": 0.602668,
+              "color_share": 0.0,
+              "box": [
+                563,
+                113,
+                675,
+                199
+              ]
+            },
+            {
+              "confidence": 0.57892,
+              "color_share": 0.0,
+              "box": [
+                497,
+                170,
+                614,
+                283
+              ]
+            },
+            {
+              "confidence": 0.519475,
+              "color_share": 0.0,
+              "box": [
+                229,
+                112,
+                336,
+                190
+              ]
+            },
+            {
+              "confidence": 0.389388,
+              "color_share": 0.0,
+              "box": [
+                324,
+                80,
+                403,
+                133
+              ]
+            },
+            {
+              "confidence": 0.37923,
+              "color_share": 0.0,
+              "box": [
+                694,
+                258,
+                766,
+                320
+              ]
+            },
+            {
+              "confidence": 0.286136,
+              "color_share": 0.0,
+              "box": [
+                634,
+                319,
+                767,
+                432
+              ]
+            },
+            {
+              "confidence": 0.284022,
+              "color_share": 0.0,
+              "box": [
+                324,
+                79,
+                435,
+                133
+              ]
+            },
+            {
+              "confidence": 0.267379,
+              "color_share": 0.0,
+              "box": [
+                398,
+                91,
+                436,
+                126
+              ]
+            },
+            {
+              "confidence": 0.260836,
+              "color_share": 0.0,
+              "box": [
+                163,
+                118,
+                199,
+                170
+              ]
+            }
+          ],
+          "checked": true,
+          "reason": "color mismatch"
+        },
+        {
+          "video": "V1",
+          "time": 51.5,
+          "score": 0.308678,
+          "gap": 0.007627,
+          "prominence": 1.976300597190857,
+          "neighbor_supported": true,
+          "boxes": [
+            {
+              "confidence": 0.650259,
+              "color_share": 0.000618,
+              "box": [
+                246,
+                249,
+                495,
+                431
+              ]
+            },
+            {
+              "confidence": 0.592674,
+              "color_share": 0.0,
+              "box": [
+                496,
+                170,
+                614,
+                283
+              ]
+            },
+            {
+              "confidence": 0.584057,
+              "color_share": 0.0,
+              "box": [
+                563,
+                113,
+                675,
+                198
+              ]
+            },
+            {
+              "confidence": 0.523372,
+              "color_share": 0.0,
+              "box": [
+                229,
+                112,
+                336,
+                190
+              ]
+            },
+            {
+              "confidence": 0.390729,
+              "color_share": 0.0,
+              "box": [
+                694,
+                258,
+                767,
+                320
+              ]
+            },
+            {
+              "confidence": 0.361839,
+              "color_share": 0.0,
+              "box": [
+                324,
+                80,
+                436,
+                130
+              ]
+            },
+            {
+              "confidence": 0.324601,
+              "color_share": 0.0,
+              "box": [
+                325,
+                81,
+                402,
+                129
+              ]
+            },
+            {
+              "confidence": 0.311435,
+              "color_share": 0.0,
+              "box": [
+                351,
+                73,
+                385,
+                85
+              ]
+            },
+            {
+              "confidence": 0.270294,
+              "color_share": 0.0,
+              "box": [
+                634,
+                321,
+                767,
+                432
+              ]
+            },
+            {
+              "confidence": 0.262514,
+              "color_share": 0.0,
+              "box": [
+                736,
+                162,
+                768,
+                239
+              ]
+            }
+          ],
+          "checked": true,
+          "reason": "color mismatch"
+        }
+      ],
+      "detector_calls": 5
+    },
+    {
+      "id": "H03",
+      "subject": {
+        "noun": "row",
+        "colors": [],
+        "bright": false,
+        "action": false
+      },
+      "peak": 0.37607938051223755,
+      "z": 2.386418581008911,
+      "candidates": [
+        {
+          "video": "V4",
+          "time": 0.0,
+          "score": 0.376079,
+          "gap": 0.002852,
+          "prominence": 2.386418581008911,
+          "neighbor_supported": true,
+          "boxes": [],
+          "checked": false,
+          "reason": "pass"
+        }
+      ],
+      "detector_calls": 0
+    },
+    {
+      "id": "H04",
+      "subject": {
+        "noun": "dog",
+        "colors": [],
+        "bright": false,
+        "action": true
+      },
+      "peak": 0.34440797567367554,
+      "z": 2.3372011184692383,
+      "candidates": [
+        {
+          "video": "V3",
+          "time": 35.0,
+          "score": 0.344408,
+          "gap": 0.044343,
+          "prominence": 2.3372011184692383,
+          "neighbor_supported": true,
+          "boxes": [
+            {
+              "confidence": 0.354347,
+              "color_share": 1.0,
+              "box": [
+                632,
+                175,
+                643,
+                192
+              ]
+            },
+            {
+              "confidence": 0.278035,
+              "color_share": 1.0,
+              "box": [
+                426,
+                163,
+                453,
+                184
+              ]
+            },
+            {
+              "confidence": 0.193983,
+              "color_share": 1.0,
+              "box": [
+                404,
+                171,
+                426,
+                187
+              ]
+            },
+            {
+              "confidence": 0.188625,
+              "color_share": 1.0,
+              "box": [
+                622,
+                171,
+                643,
+                192
+              ]
+            },
+            {
+              "confidence": 0.174046,
+              "color_share": 1.0,
+              "box": [
+                181,
+                215,
+                194,
+                233
+              ]
+            },
+            {
+              "confidence": 0.171518,
+              "color_share": 1.0,
+              "box": [
+                224,
+                132,
+                243,
+                150
+              ]
+            },
+            {
+              "confidence": 0.163551,
+              "color_share": 1.0,
+              "box": [
+                164,
+                210,
+                175,
+                221
+              ]
+            },
+            {
+              "confidence": 0.160823,
+              "color_share": 1.0,
+              "box": [
+                622,
+                170,
+                628,
+                181
+              ]
+            },
+            {
+              "confidence": 0.153104,
+              "color_share": 1.0,
+              "box": [
+                111,
+                197,
+                124,
+                212
+              ]
+            },
+            {
+              "confidence": 0.150472,
+              "color_share": 1.0,
+              "box": [
+                232,
+                132,
+                243,
+                149
+              ]
+            }
+          ],
+          "checked": true,
+          "reason": "weak subject match"
+        },
+        {
+          "video": "V3",
+          "time": 34.0,
+          "score": 0.342397,
+          "gap": 0.010498,
+          "prominence": 2.282745122909546,
+          "neighbor_supported": true,
+          "boxes": [],
+          "checked": false,
+          "reason": "pass"
+        }
+      ],
+      "detector_calls": 1
+    },
+    {
+      "id": "H05",
+      "subject": {
+        "noun": "suv",
+        "colors": [
+          "red"
+        ],
+        "bright": false,
+        "action": true
+      },
+      "peak": 0.3628295660018921,
+      "z": 2.388793706893921,
+      "candidates": [
+        {
+          "video": "V2",
+          "time": 33.0,
+          "score": 0.36283,
+          "gap": 0.014228,
+          "prominence": 2.388793706893921,
+          "neighbor_supported": true,
+          "boxes": [
+            {
+              "confidence": 0.623214,
+              "color_share": 0.001031,
+              "box": [
+                300,
+                329,
+                480,
+                426
+              ]
+            },
+            {
+              "confidence": 0.530524,
+              "color_share": 0.13231,
+              "box": [
+                550,
+                251,
+                691,
+                312
+              ]
+            },
+            {
+              "confidence": 0.509669,
+              "color_share": 0.0,
+              "box": [
+                278,
+                78,
+                323,
+                96
+              ]
+            },
+            {
+              "confidence": 0.440513,
+              "color_share": 0.0,
+              "box": [
+                410,
+                121,
+                456,
+                147
+              ]
+            },
+            {
+              "confidence": 0.434538,
+              "color_share": 0.0,
+              "box": [
+                321,
+                98,
+                350,
+                117
+              ]
+            },
+            {
+              "confidence": 0.426337,
+              "color_share": 0.0,
+              "box": [
+                457,
+                119,
+                503,
+                146
+              ]
+            },
+            {
+              "confidence": 0.402196,
+              "color_share": 0.0,
+              "box": [
+                746,
+                82,
+                768,
+                97
+              ]
+            },
+            {
+              "confidence": 0.371562,
+              "color_share": 0.0,
+              "box": [
+                0,
+                215,
+                92,
+                250
+              ]
+            },
+            {
+              "confidence": 0.342627,
+              "color_share": 0.0,
+              "box": [
+                666,
+                175,
+                745,
+                220
+              ]
+            },
+            {
+              "confidence": 0.328624,
+              "color_share": 0.0,
+              "box": [
+                368,
+                125,
+                401,
+                149
+              ]
+            }
+          ],
+          "checked": true,
+          "reason": "pass"
+        }
+      ],
+      "detector_calls": 1
+    },
+    {
+      "id": "H06",
+      "subject": {
+        "noun": "shopping cart",
+        "colors": [],
+        "bright": false,
+        "action": true
+      },
+      "peak": 0.34490829706192017,
+      "z": 2.3998794555664062,
+      "candidates": [
+        {
+          "video": "V4",
+          "time": 10.0,
+          "score": 0.344908,
+          "gap": 0.025218,
+          "prominence": 2.3998794555664062,
+          "neighbor_supported": true,
+          "boxes": [
+            {
+              "confidence": 0.305942,
+              "color_share": 1.0,
+              "box": [
+                373,
+                231,
+                440,
+                321
+              ]
+            },
+            {
+              "confidence": 0.183131,
+              "color_share": 1.0,
+              "box": [
+                340,
+                165,
+                368,
+                195
+              ]
+            },
+            {
+              "confidence": 0.178184,
+              "color_share": 1.0,
+              "box": [
+                385,
+                283,
+                428,
+                321
+              ]
+            },
+            {
+              "confidence": 0.165194,
+              "color_share": 1.0,
+              "box": [
+                339,
+                121,
+                368,
+                198
+              ]
+            },
+            {
+              "confidence": 0.148744,
+              "color_share": 1.0,
+              "box": [
+                329,
+                295,
+                406,
+                381
+              ]
+            },
+            {
+              "confidence": 0.145044,
+              "color_share": 1.0,
+              "box": [
+                351,
+                164,
+                368,
+                183
+              ]
+            },
+            {
+              "confidence": 0.125177,
+              "color_share": 1.0,
+              "box": [
+                380,
+                271,
+                428,
+                321
+              ]
+            },
+            {
+              "confidence": 0.104305,
+              "color_share": 1.0,
+              "box": [
+                340,
+                152,
+                368,
+                195
+              ]
+            },
+            {
+              "confidence": 0.100456,
+              "color_share": 1.0,
+              "box": [
+                377,
+                262,
+                440,
+                322
+              ]
+            },
+            {
+              "confidence": 0.086128,
+              "color_share": 1.0,
+              "box": [
+                439,
+                211,
+                446,
+                227
+              ]
+            }
+          ],
+          "checked": true,
+          "reason": "pass"
+        }
+      ],
+      "detector_calls": 1
+    },
+    {
+      "id": "H07",
+      "subject": {
+        "noun": "rows",
+        "colors": [],
+        "bright": false,
+        "action": true
+      },
+      "peak": 0.32108360528945923,
+      "z": 2.1489055156707764,
+      "candidates": [
+        {
+          "video": "V3",
+          "time": 0.0,
+          "score": 0.321084,
+          "gap": 0.014242,
+          "prominence": 2.1489055156707764,
+          "neighbor_supported": true,
+          "boxes": [],
+          "checked": false,
+          "reason": "pass"
+        }
+      ],
+      "detector_calls": 0
+    },
+    {
+      "id": "H08",
+      "subject": {
+        "noun": "fire hydrant",
+        "colors": [],
+        "bright": false,
+        "action": false
+      },
+      "peak": 0.3156612515449524,
+      "z": 2.29565691947937,
+      "candidates": [
+        {
+          "video": "V4",
+          "time": 38.0,
+          "score": 0.315661,
+          "gap": 0.050611,
+          "prominence": 2.29565691947937,
+          "neighbor_supported": true,
+          "boxes": [
+            {
+              "confidence": 0.125916,
+              "color_share": 1.0,
+              "box": [
+                328,
+                280,
+                406,
+                381
+              ]
+            },
+            {
+              "confidence": 0.097063,
+              "color_share": 1.0,
+              "box": [
+                377,
+                242,
+                384,
+                257
+              ]
+            },
+            {
+              "confidence": 0.075197,
+              "color_share": 1.0,
+              "box": [
+                387,
+                285,
+                424,
+                320
+              ]
+            },
+            {
+              "confidence": 0.06771,
+              "color_share": 1.0,
+              "box": [
+                417,
+                176,
+                443,
+                230
+              ]
+            },
+            {
+              "confidence": 0.060703,
+              "color_share": 1.0,
+              "box": [
+                343,
+                189,
+                378,
+                302
+              ]
+            },
+            {
+              "confidence": 0.055516,
+              "color_share": 1.0,
+              "box": [
+                398,
+                172,
+                415,
+                216
+              ]
+            },
+            {
+              "confidence": 0.05347,
+              "color_share": 1.0,
+              "box": [
+                340,
+                165,
+                352,
+                195
+              ]
+            },
+            {
+              "confidence": 0.052348,
+              "color_share": 1.0,
+              "box": [
+                429,
+                179,
+                445,
+                230
+              ]
+            },
+            {
+              "confidence": 0.0492,
+              "color_share": 1.0,
+              "box": [
+                372,
+                232,
+                439,
+                321
+              ]
+            },
+            {
+              "confidence": 0.048299,
+              "color_share": 1.0,
+              "box": [
+                685,
+                368,
+                692,
+                384
+              ]
+            }
+          ],
+          "checked": true,
+          "reason": "weak subject match"
+        },
+        {
+          "video": "V4",
+          "time": 9.5,
+          "score": 0.311289,
+          "gap": 0.054848,
+          "prominence": 2.1226553916931152,
+          "neighbor_supported": true,
+          "boxes": [
+            {
+              "confidence": 0.122727,
+              "color_share": 1.0,
+              "box": [
+                329,
+                295,
+                406,
+                381
+              ]
+            },
+            {
+              "confidence": 0.083615,
+              "color_share": 1.0,
+              "box": [
+                361,
+                129,
+                367,
+                149
+              ]
+            },
+            {
+              "confidence": 0.081675,
+              "color_share": 1.0,
+              "box": [
+                387,
+                285,
+                425,
+                321
+              ]
+            },
+            {
+              "confidence": 0.076341,
+              "color_share": 1.0,
+              "box": [
+                330,
+                244,
+                350,
+                312
+              ]
+            },
+            {
+              "confidence": 0.058887,
+              "color_share": 1.0,
+              "box": [
+                350,
+                150,
+                367,
+                196
+              ]
+            },
+            {
+              "confidence": 0.050987,
+              "color_share": 1.0,
+              "box": [
+                331,
+                243,
+                380,
+                311
+              ]
+            },
+            {
+              "confidence": 0.050701,
+              "color_share": 1.0,
+              "box": [
+                329,
+                243,
+                405,
+                380
+              ]
+            },
+            {
+              "confidence": 0.049405,
+              "color_share": 1.0,
+              "box": [
+                373,
+                231,
+                435,
+                306
+              ]
+            },
+            {
+              "confidence": 0.048836,
+              "color_share": 1.0,
+              "box": [
+                341,
+                166,
+                361,
+                196
+              ]
+            },
+            {
+              "confidence": 0.047316,
+              "color_share": 1.0,
+              "box": [
+                685,
+                368,
+                692,
+                384
+              ]
+            }
+          ],
+          "checked": true,
+          "reason": "weak subject match"
+        },
+        {
+          "video": "V4",
+          "time": 17.5,
+          "score": 0.307958,
+          "gap": 0.056738,
+          "prominence": 1.9908579587936401,
+          "neighbor_supported": true,
+          "boxes": [
+            {
+              "confidence": 0.11629,
+              "color_share": 1.0,
+              "box": [
+                328,
+                280,
+                406,
+                381
+              ]
+            },
+            {
+              "confidence": 0.103884,
+              "color_share": 1.0,
+              "box": [
+                377,
+                243,
+                384,
+                257
+              ]
+            },
+            {
+              "confidence": 0.083231,
+              "color_share": 1.0,
+              "box": [
+                387,
+                285,
+                423,
+                319
+              ]
+            },
+            {
+              "confidence": 0.081648,
+              "color_share": 1.0,
+              "box": [
+                356,
+                151,
+                371,
+                195
+              ]
+            },
+            {
+              "confidence": 0.064533,
+              "color_share": 1.0,
+              "box": [
+                361,
+                130,
+                372,
+                153
+              ]
+            },
+            {
+              "confidence": 0.062114,
+              "color_share": 1.0,
+              "box": [
+                356,
+                205,
+                376,
+                253
+              ]
+            },
+            {
+              "confidence": 0.061976,
+              "color_share": 1.0,
+              "box": [
+                355,
+                203,
+                377,
+                274
+              ]
+            },
+            {
+              "confidence": 0.059459,
+              "color_share": 1.0,
+              "box": [
+                337,
+                196,
+                376,
+                274
+              ]
+            },
+            {
+              "confidence": 0.057761,
+              "color_share": 1.0,
+              "box": [
+                685,
+                368,
+                692,
+                384
+              ]
+            },
+            {
+              "confidence": 0.055179,
+              "color_share": 1.0,
+              "box": [
+                374,
+                237,
+                434,
+                320
+              ]
+            }
+          ],
+          "checked": true,
+          "reason": "weak subject match"
+        },
+        {
+          "video": "V4",
+          "time": 15.5,
+          "score": 0.307943,
+          "gap": 0.057765,
+          "prominence": 1.9902613162994385,
+          "neighbor_supported": true,
+          "boxes": [
+            {
+              "confidence": 0.091331,
+              "color_share": 1.0,
+              "box": [
+                328,
+                280,
+                406,
+                381
+              ]
+            },
+            {
+              "confidence": 0.088846,
+              "color_share": 1.0,
+              "box": [
+                354,
+                151,
+                369,
+                195
+              ]
+            },
+            {
+              "confidence": 0.084841,
+              "color_share": 1.0,
+              "box": [
+                387,
+                285,
+                423,
+                320
+              ]
+            },
+            {
+              "confidence": 0.07595,
+              "color_share": 1.0,
+              "box": [
+                360,
+                129,
+                368,
+                153
+              ]
+            },
+            {
+              "confidence": 0.062883,
+              "color_share": 1.0,
+              "box": [
+                377,
+                243,
+                384,
+                257
+              ]
+            },
+            {
+              "confidence": 0.061861,
+              "color_share": 1.0,
+              "box": [
+                354,
+                151,
+                369,
+                179
+              ]
+            },
+            {
+              "confidence": 0.049247,
+              "color_share": 1.0,
+              "box": [
+                354,
+                151,
+                369,
+                169
+              ]
+            },
+            {
+              "confidence": 0.049076,
+              "color_share": 1.0,
+              "box": [
+                375,
+                235,
+                436,
+                321
+              ]
+            },
+            {
+              "confidence": 0.046802,
+              "color_share": 1.0,
+              "box": [
+                379,
+                141,
+                386,
+                158
+              ]
+            },
+            {
+              "confidence": 0.046224,
+              "color_share": 1.0,
+              "box": [
+                685,
+                368,
+                692,
+                383
+              ]
+            }
+          ],
+          "checked": true,
+          "reason": "weak subject match"
+        },
+        {
+          "video": "V4",
+          "time": 15.0,
+          "score": 0.307492,
+          "gap": 0.058888,
+          "prominence": 1.9724444150924683,
+          "neighbor_supported": true,
+          "boxes": [
+            {
+              "confidence": 0.106196,
+              "color_share": 1.0,
+              "box": [
+                328,
+                280,
+                405,
+                380
+              ]
+            },
+            {
+              "confidence": 0.088172,
+              "color_share": 1.0,
+              "box": [
+                346,
+                205,
+                376,
+                274
+              ]
+            },
+            {
+              "confidence": 0.075525,
+              "color_share": 1.0,
+              "box": [
+                352,
+                151,
+                368,
+                179
+              ]
+            },
+            {
+              "confidence": 0.072162,
+              "color_share": 1.0,
+              "box": [
+                387,
+                285,
+                423,
+                320
+              ]
+            },
+            {
+              "confidence": 0.06397,
+              "color_share": 1.0,
+              "box": [
+                377,
+                243,
+                384,
+                257
+              ]
+            },
+            {
+              "confidence": 0.062872,
+              "color_share": 1.0,
+              "box": [
+                352,
+                151,
+                368,
+                194
+              ]
+            },
+            {
+              "confidence": 0.062156,
+              "color_share": 1.0,
+              "box": [
+                352,
+                206,
+                376,
+                256
+              ]
+            },
+            {
+              "confidence": 0.061397,
+              "color_share": 1.0,
+              "box": [
+                361,
+                128,
+                368,
+                153
+              ]
+            },
+            {
+              "confidence": 0.061062,
+              "color_share": 1.0,
+              "box": [
+                450,
+                260,
+                472,
+                325
+              ]
+            },
+            {
+              "confidence": 0.051375,
+              "color_share": 1.0,
+              "box": [
+                352,
+                206,
+                377,
+                277
+              ]
+            }
+          ],
+          "checked": true,
+          "reason": "weak subject match"
+        }
+      ],
+      "detector_calls": 5
+    },
+    {
+      "id": "H09",
+      "subject": {
+        "noun": "person",
+        "colors": [],
+        "bright": false,
+        "action": true
+      },
+      "peak": 0.3742773234844208,
+      "z": 2.0825014114379883,
+      "candidates": [
+        {
+          "video": "V3",
+          "time": 50.5,
+          "score": 0.374277,
+          "gap": 0.01608,
+          "prominence": 2.0825014114379883,
+          "neighbor_supported": true,
+          "boxes": [],
+          "checked": false,
+          "reason": "pass"
+        }
+      ],
+      "detector_calls": 0
+    },
+    {
+      "id": "H10",
+      "subject": {
+        "noun": "suv",
+        "colors": [
+          "green"
+        ],
+        "bright": true,
+        "action": true
+      },
+      "peak": 0.3435908555984497,
+      "z": 2.3152682781219482,
+      "candidates": [
+        {
+          "video": "V2",
+          "time": 33.0,
+          "score": 0.343591,
+          "gap": 0.014228,
+          "prominence": 2.3152682781219482,
+          "neighbor_supported": true,
+          "boxes": [
+            {
+              "confidence": 0.623214,
+              "color_share": 0.0,
+              "box": [
+                300,
+                329,
+                480,
+                426
+              ]
+            },
+            {
+              "confidence": 0.530524,
+              "color_share": 0.0,
+              "box": [
+                550,
+                251,
+                691,
+                312
+              ]
+            },
+            {
+              "confidence": 0.509669,
+              "color_share": 0.0,
+              "box": [
+                278,
+                78,
+                323,
+                96
+              ]
+            },
+            {
+              "confidence": 0.440513,
+              "color_share": 0.0,
+              "box": [
+                410,
+                121,
+                456,
+                147
+              ]
+            },
+            {
+              "confidence": 0.434538,
+              "color_share": 0.0,
+              "box": [
+                321,
+                98,
+                350,
+                117
+              ]
+            },
+            {
+              "confidence": 0.426337,
+              "color_share": 0.0,
+              "box": [
+                457,
+                119,
+                503,
+                146
+              ]
+            },
+            {
+              "confidence": 0.402196,
+              "color_share": 0.0,
+              "box": [
+                746,
+                82,
+                768,
+                97
+              ]
+            },
+            {
+              "confidence": 0.371562,
+              "color_share": 0.0,
+              "box": [
+                0,
+                215,
+                92,
+                250
+              ]
+            },
+            {
+              "confidence": 0.342627,
+              "color_share": 0.0,
+              "box": [
+                666,
+                175,
+                745,
+                220
+              ]
+            },
+            {
+              "confidence": 0.328624,
+              "color_share": 0.0,
+              "box": [
+                368,
+                125,
+                401,
+                149
+              ]
+            }
+          ],
+          "checked": true,
+          "reason": "color mismatch"
+        },
+        {
+          "video": "V2",
+          "time": 41.5,
+          "score": 0.340675,
+          "gap": 0.014006,
+          "prominence": 2.250969409942627,
+          "neighbor_supported": true,
+          "boxes": [
+            {
+              "confidence": 0.629873,
+              "color_share": 0.0,
+              "box": [
+                300,
+                329,
+                480,
+                426
+              ]
+            },
+            {
+              "confidence": 0.551742,
+              "color_share": 0.0,
+              "box": [
+                550,
+                251,
+                692,
+                313
+              ]
+            },
+            {
+              "confidence": 0.49073,
+              "color_share": 0.0,
+              "box": [
+                497,
+                88,
+                544,
+                110
+              ]
+            },
+            {
+              "confidence": 0.426416,
+              "color_share": 0.0,
+              "box": [
+                321,
+                97,
+                351,
+                117
+              ]
+            },
+            {
+              "confidence": 0.418646,
+              "color_share": 0.0,
+              "box": [
+                410,
+                121,
+                457,
+                148
+              ]
+            },
+            {
+              "confidence": 0.417738,
+              "color_share": 0.0,
+              "box": [
+                457,
+                119,
+                503,
+                146
+              ]
+            },
+            {
+              "confidence": 0.402702,
+              "color_share": 0.0,
+              "box": [
+                747,
+                81,
+                768,
+                97
+              ]
+            },
+            {
+              "confidence": 0.327025,
+              "color_share": 0.0,
+              "box": [
+                666,
+                175,
+                745,
+                220
+              ]
+            },
+            {
+              "confidence": 0.314744,
+              "color_share": 0.0,
+              "box": [
+                0,
+                215,
+                93,
+                250
+              ]
+            },
+            {
+              "confidence": 0.31314,
+              "color_share": 0.0,
+              "box": [
+                368,
+                124,
+                401,
+                149
+              ]
+            }
+          ],
+          "checked": true,
+          "reason": "color mismatch"
+        },
+        {
+          "video": "V2",
+          "time": 54.0,
+          "score": 0.340239,
+          "gap": 0.023105,
+          "prominence": 2.241342544555664,
+          "neighbor_supported": true,
+          "boxes": [
+            {
+              "confidence": 0.640216,
+              "color_share": 0.0,
+              "box": [
+                300,
+                329,
+                480,
+                426
+              ]
+            },
+            {
+              "confidence": 0.538172,
+              "color_share": 0.0,
+              "box": [
+                550,
+                251,
+                691,
+                313
+              ]
+            },
+            {
+              "confidence": 0.459889,
+              "color_share": 0.0,
+              "box": [
+                321,
+                98,
+                350,
+                117
+              ]
+            },
+            {
+              "confidence": 0.426116,
+              "color_share": 0.0,
+              "box": [
+                410,
+                121,
+                457,
+                148
+              ]
+            },
+            {
+              "confidence": 0.412038,
+              "color_share": 0.0,
+              "box": [
+                457,
+                118,
+                503,
+                146
+              ]
+            },
+            {
+              "confidence": 0.373153,
+              "color_share": 0.0,
+              "box": [
+                0,
+                215,
+                93,
+                250
+              ]
+            },
+            {
+              "confidence": 0.350435,
+              "color_share": 0.0,
+              "box": [
+                368,
+                125,
+                401,
+                149
+              ]
+            },
+            {
+              "confidence": 0.328947,
+              "color_share": 0.0,
+              "box": [
+                666,
+                175,
+                745,
+                220
+              ]
+            },
+            {
+              "confidence": 0.29749,
+              "color_share": 0.0,
+              "box": [
+                347,
+                203,
+                415,
+                241
+              ]
+            },
+            {
+              "confidence": 0.287386,
+              "color_share": 0.0,
+              "box": [
+                501,
+                81,
+                539,
+                97
+              ]
+            }
+          ],
+          "checked": true,
+          "reason": "color mismatch"
+        },
+        {
+          "video": "V2",
+          "time": 27.5,
+          "score": 0.340068,
+          "gap": 0.02255,
+          "prominence": 2.237577438354492,
+          "neighbor_supported": true,
+          "boxes": [
+            {
+              "confidence": 0.637527,
+              "color_share": 0.0,
+              "box": [
+                300,
+                329,
+                480,
+                426
+              ]
+            },
+            {
+              "confidence": 0.525254,
+              "color_share": 0.0,
+              "box": [
+                550,
+                251,
+                691,
+                312
+              ]
+            },
+            {
+              "confidence": 0.494976,
+              "color_share": 0.0,
+              "box": [
+                185,
+                79,
+                230,
+                97
+              ]
+            },
+            {
+              "confidence": 0.435851,
+              "color_share": 0.0,
+              "box": [
+                321,
+                97,
+                351,
+                117
+              ]
+            },
+            {
+              "confidence": 0.418054,
+              "color_share": 0.0,
+              "box": [
+                746,
+                82,
+                768,
+                97
+              ]
+            },
+            {
+              "confidence": 0.412455,
+              "color_share": 0.0,
+              "box": [
+                457,
+                119,
+                503,
+                146
+              ]
+            },
+            {
+              "confidence": 0.401245,
+              "color_share": 0.0,
+              "box": [
+                410,
+                121,
+                457,
+                147
+              ]
+            },
+            {
+              "confidence": 0.361145,
+              "color_share": 0.0,
+              "box": [
+                0,
+                215,
+                92,
+                250
+              ]
+            },
+            {
+              "confidence": 0.318742,
+              "color_share": 0.0,
+              "box": [
+                580,
+                85,
+                636,
+                103
+              ]
+            },
+            {
+              "confidence": 0.31832,
+              "color_share": 0.0,
+              "box": [
+                666,
+                176,
+                745,
+                220
+              ]
+            }
+          ],
+          "checked": true,
+          "reason": "color mismatch"
+        },
+        {
+          "video": "V2",
+          "time": 42.0,
+          "score": 0.33969,
+          "gap": 0.024731,
+          "prominence": 2.229245901107788,
+          "neighbor_supported": true,
+          "boxes": [
+            {
+              "confidence": 0.630974,
+              "color_share": 0.0,
+              "box": [
+                300,
+                329,
+                480,
+                426
+              ]
+            },
+            {
+              "confidence": 0.545098,
+              "color_share": 0.0,
+              "box": [
+                550,
+                251,
+                691,
+                312
+              ]
+            },
+            {
+              "confidence": 0.462997,
+              "color_share": 0.0,
+              "box": [
+                516,
+                90,
+                562,
+                111
+              ]
+            },
+            {
+              "confidence": 0.428391,
+              "color_share": 0.0,
+              "box": [
+                457,
+                119,
+                503,
+                146
+              ]
+            },
+            {
+              "confidence": 0.428311,
+              "color_share": 0.0,
+              "box": [
+                410,
+                121,
+                457,
+                148
+              ]
+            },
+            {
+              "confidence": 0.414284,
+              "color_share": 0.0,
+              "box": [
+                321,
+                98,
+                351,
+                117
+              ]
+            },
+            {
+              "confidence": 0.4043,
+              "color_share": 0.0,
+              "box": [
+                747,
+                82,
+                768,
+                97
+              ]
+            },
+            {
+              "confidence": 0.383467,
+              "color_share": 0.0,
+              "box": [
+                143,
+                82,
+                172,
+                98
+              ]
+            },
+            {
+              "confidence": 0.34841,
+              "color_share": 0.0,
+              "box": [
+                0,
+                215,
+                93,
+                250
+              ]
+            },
+            {
+              "confidence": 0.333171,
+              "color_share": 0.0,
+              "box": [
+                666,
+                175,
+                745,
+                220
+              ]
+            }
+          ],
+          "checked": true,
+          "reason": "color mismatch"
+        }
+      ],
+      "detector_calls": 5
+    }
+  ],
+  "views": "motion",
+  "tiles_per_frame": 2,
+  "model": "openai/clip-vit-base-patch32",
+  "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "device": "mps"
+}

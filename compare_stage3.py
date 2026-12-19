@@ -88,7 +88,7 @@ def sheet(rows, frames):
     return im
 
 
-def gallery(rows, frames, dest):
+def gallery(rows, frames, dest, fresh=False):
     images = {f"f{i}": base64.b64encode(value).decode() for i, value in enumerate(frames.values())}
     refs = {key: f"f{i}" for i, key in enumerate(frames)}
     cards = []
@@ -98,6 +98,9 @@ def gallery(rows, frames, dest):
         category = "rejected" if rejected else "changed" if a != b else "same"
         label = dict(rejected="No frame returned", changed="Different frame", same="Same frame")[category]
         title = escape(str(q["id"]))+"  ·  "+escape(q["text"])
+        verdict = review["stage3_review"]
+        if verdict in {"false match", "lost positive", "outside window"}:
+            label = verdict.capitalize()
         body = []
         for stage, result in (("Stage 2", a), ("Stage 3", b)):
             if result["status"] == "FOUND":
@@ -125,41 +128,92 @@ def gallery(rows, frames, dest):
             else:
                 body.append(f'<section><h3>{stage}</h3><div class="no"><strong>NOT_FOUND</strong>'
                             f'<span>{escape(name)}</span><span>{escape(counts)}</span></div></section>')
+        group = {"cal": "Calibration", "eval": "Original evaluation", "new": "New query"}[review["split"]]
+        detail = " &nbsp;·&nbsp; "+escape(review["check"]) if "check" in review else ""
         cards.append(f'<article data-state="{category}" data-review="{review["stage3_review"]}">'
                      f'<header><h2>{title}</h2><span>{label}</span></header>'
                      f'<div class="pair">{"".join(body)}</div><p>Local review &nbsp;·&nbsp; '
                      f'{review["stage3_review"].capitalize()} &nbsp;·&nbsp; '
-                     f'{("Calibration" if review["split"] == "cal" else "Evaluation")}</p></article>')
+                     f'{group}{detail}</p></article>')
     layout = Path("docs/comparison_template.html").read_text()
+    if fresh:
+        layout = layout.replace("Stage 2 and Stage 3 video results", "Ten new questions · Stage 2 and Stage 3")
+        layout = layout.replace("Boxes are added", '<span class="key wrong">False match</span>Boxes are added')
     dest.write_text(layout.replace("<!--CARDS-->", "".join(cards))
                     .replace("<!--CREDIT-->", escape(Path("CREDIT.txt").read_text()))
                     .replace("/*IMAGES*/{}", json.dumps(images)), encoding="utf-8")
+
+
+def overview(rows, frames):
+    """Display rejected candidates as context, with the decision clearly labeled."""
+    width, height = 660, 478
+    ink, teal, dark = "#132e3c", "#00685d", "#465b63"
+    canvas = Image.new("RGB", (width*2+48, 153+height*((len(rows)+1)//2)), "#f3f7f5")
+    d = ImageDraw.Draw(canvas)
+    d.rectangle((0, 0, canvas.width, 98), fill=ink)
+    d.text((36, 18), "Stage 3    /    New questions", font=font(34, True), fill="white")
+    d.text((36, 63), "For a rejection, the picture shows Stage 2’s candidate for review.",
+           font=font(20), fill="#a6ead9")
+    correct = sum(r[4]["stage3_review"] in {"correct rejection", "in window"} for r in rows)
+    d.text((canvas.width-36, 46), f"{correct} / {len(rows)} correct", anchor="rm",
+           font=font(29, True), fill="white")
+    for i, (q, a, b, _, grade, location) in enumerate(rows):
+        x, y = 36 + width*(i%2), 120 + height*(i//2)
+        verdict = grade["stage3_review"]
+        rejection = b["status"] == "NOT_FOUND"
+        color = teal if verdict in {"correct rejection", "in window"} else "#ab411b"
+        selected = a if rejection else b
+        title = wrap(q["text"], font(21), 556)
+        d.text((x, y), q["id"], fill=color, font=font(22, True))
+        d.multiline_text((x+65, y), title, font=font(21), fill=ink, spacing=3)
+        with Image.open(io.BytesIO(frames[selected["video_id"], selected["time_s"]])) as source:
+            view = ImageOps.pad(source, (636, 358))
+            canvas.paste(marked(view, location), (x, y+58))
+        status = {"lost positive": "Missed real match", "in window": "Correct frame"}.get(
+            verdict, verdict.capitalize())
+        d.text((x, y+426), status, fill=color, font=font(20, True))
+        prefix = "Rejected   ·   Stage 2 " if rejection else "Returned   ·   "
+        d.text((x+636, y+438), prefix+stamp(selected), fill=dark, font=font(19), anchor="rm")
+        d.line((x, y+461, x+636, y+461), fill="#c0d0cd")
+    d.text((36, canvas.height-31), "MEVA   /   Kitware and IARPA   /   CC BY 4.0   /   "
+           "Excerpts by AI2SEE   /   See CREDIT.txt", font=font(17), fill=dark)
+    return canvas
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--videos", type=Path, required=True)
     parser.add_argument("--gallery", type=Path)
+    parser.add_argument("--fresh", action="store_true", help="Review the new ten queries separately")
     parser.add_argument("--locations", type=Path, help="Optional output from localize.py")
     args = parser.parse_args()
     root = Path("results/stage3")
-    before = json.loads((root/"baseline/answers.json").read_text())
-    after = json.loads(Path("answers.json").read_text())
+    if args.fresh:
+        root = root/"fresh"
+    before = json.loads((root/("always.json" if args.fresh else "baseline/answers.json")).read_text())
+    after = json.loads(((root if args.fresh else Path("."))/"answers.json").read_text())
     checks = json.loads((root/"search.json").read_text())["checks"]
-    queries = json.loads(Path("queries.json").read_text())
+    queries = json.loads(Path("evaluation/fresh-queries.json" if args.fresh else "queries.json").read_text())
     reviews = list(csv.DictReader((root/"comparison.csv").read_text().splitlines()))
     locations = load_markers(args.locations, queries, after)
     rows = list(zip(queries, before, after, checks, reviews, locations, strict=True))
     if any(len({d["id"] for d in group[:5]}) != 1 for group in rows):
         raise ValueError("Inconsistent query order")
+    # Flag wrong detections in the review only. Preserve the raw prediction.
+    rows = [(q, a, b, check, grade,
+             dict(loc, kind="false", label="False match · "+loc["label"])
+             if loc and loc["boxes"] and grade["stage3_review"] == "false match" else loc)
+            for q, a, b, check, grade, loc in rows]
     frames = frames_for(args.videos, before + after)
     for i in range(0, len(rows), 4):
         group = rows[i:i+4]
         name = f"{group[0][0]['id']}-{group[-1][0]['id']}.jpg"
         sheet(group, frames).save(root/name, quality=94, subsampling=0)
+    if args.fresh:
+        overview(rows, frames).save(root/"overview.jpg", quality=94, subsampling=0)
     if args.gallery:
         args.gallery.parent.mkdir(exist_ok=True, parents=True)
-        gallery(rows, frames, args.gallery)
+        gallery(rows, frames, args.gallery, args.fresh)
 
 
 if __name__ == "__main__":

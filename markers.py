@@ -41,7 +41,7 @@ def marker(record, size, *, padded=False):
     draw = ImageDraw.Draw(layer)
     context = record["kind"] == "context"
     ink = "#082334"
-    tint = "#ffbe57" if context else "#42ffda"
+    tint = {"context": "#ffbe57", "false": "#ff9987"}.get(record["kind"], "#42ffda")
     edge = max(2, round(2.6*u))
     outer = max(1, round(1.45*u))
     rects = []

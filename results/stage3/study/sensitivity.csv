@@ -1,0 +1,29 @@
+change_pct,value,test,split,positive,absent,rejected_false,rejected_real,timed_hits,correct,calls,changed_from_default
+-20,0.016,strong_gap,all,16,4,4,0,13,17,12,
+-10,0.018,strong_gap,all,16,4,4,0,13,17,12,
+10,0.022,strong_gap,all,16,4,4,0,13,17,11,
+20,0.024,strong_gap,all,16,4,4,0,13,17,11,
+-20,0.032,max_gap,all,16,4,4,1,13,17,15,Q06 Q08
+-10,0.036,max_gap,all,16,4,4,1,12,16,13,Q08
+10,0.044,max_gap,all,16,4,4,0,13,17,11,Q15
+20,0.048,max_gap,all,16,4,4,0,13,17,11,Q15
+-20,0.12,box_floor,all,16,4,4,0,13,17,11,Q08
+-10,0.135,box_floor,all,16,4,4,0,13,17,11,Q08
+10,0.165,box_floor,all,16,4,4,2,11,15,13,Q07 Q08
+20,0.18,box_floor,all,16,4,4,2,11,15,13,Q07 Q08
+-20,0.48,strong_box,all,16,4,4,0,13,17,12,
+-10,0.54,strong_box,all,16,4,4,0,13,17,12,
+10,0.66,strong_box,all,16,4,4,0,13,17,12,
+20,0.72,strong_box,all,16,4,4,0,13,17,12,
+-20,0.04,color_floor,all,16,4,4,0,13,17,12,
+-10,0.045,color_floor,all,16,4,4,0,13,17,12,
+10,0.055,color_floor,all,16,4,4,0,13,17,12,
+20,0.06,color_floor,all,16,4,4,0,13,17,12,
+-20,1.4,min_prominence,all,16,4,4,0,13,17,12,
+-10,1.575,min_prominence,all,16,4,4,0,13,17,12,
+10,1.925,min_prominence,all,16,4,4,1,12,16,12,Q15
+20,2.1,min_prominence,all,16,4,4,1,12,16,14,Q15
+-20,0.048,reject_gap,all,16,4,4,0,13,17,11,
+-10,0.054,reject_gap,all,16,4,4,0,13,17,12,
+10,0.066,reject_gap,all,16,4,4,0,13,17,13,
+20,0.072,reject_gap,all,16,4,4,0,13,17,13,

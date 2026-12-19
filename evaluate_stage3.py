@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from evaluate import hit
-from verification import decide
+from verification import Rule, shortlist
 
 
 def load(path):
@@ -85,21 +85,25 @@ def main():
     for name, group in subsets.items():
         summary[name] = {m: metrics([labels[i] for i in group], [answers[i] for i in group])
                          for m, answers in methods.items()}
-    # Use all five box checks on the calibration split for the removal tests.
-    full = json.loads(load(root / "calibration.json"))
+    # Use the full detector trace to replay the live budget on calibration only.
+    evidence = json.loads(load(root / "study/full.json"))["checks"]
+    full = [r for r in evidence if r["id"] in cal]
     assert [r["id"] for r in full] == [keys[i] for i in subsets["calibration"]]
+    (root/"calibration.json").write_text(json.dumps(full, indent=2)+"\n")
     tests = {}
     for method in ("gap_only", "ignore_color", "ignore_neighbor", "verified"):
         rejected = []
         for r in full:
-            def passes(c):
-                if method == "gap_only":
-                    return c["gap"] <= .04
+            candidates = r["candidates"]
+            if method == "gap_only":
+                passed = any(c["gap"] <= Rule().max_gap for c in candidates)
+            else:
                 colors = r["subject"]["colors"] if method != "ignore_color" else ()
                 if method == "ignore_neighbor":
-                    c = dict(c, neighbor_supported=True)
-                return decide(c, colors) == "pass"
-            if not any(map(passes, r["candidates"])):
+                    candidates = [dict(c, neighbor_supported=True) for c in candidates]
+                winner, _ = shortlist(candidates, colors, Rule(), lambda i: candidates[i]["boxes"])
+                passed = winner is not None
+            if not passed:
                 rejected.append(r["id"])
         tests[method] = rejected
     summary["calibration_rejections"] = tests

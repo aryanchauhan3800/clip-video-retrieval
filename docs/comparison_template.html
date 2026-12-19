@@ -11,7 +11,7 @@ output{margin-left:auto}button{background:white;cursor:pointer;font:inherit;colo
 button[aria-pressed=true]{background:#065e58;color:white;border-color:#065e58}
 article{padding:18px 22px 14px;border:1px solid #d8e2e1;background:white;border-radius:12px;margin-bottom:20px}
 article p{font-size:14px}header span{white-space:nowrap;font-weight:600;color:#076962;font-size:14px}
-article[data-state=rejected] header span,.no strong{color:#a23c16}
+article[data-review="false match"] header span,article[data-review="lost positive"] header span,article[data-review="outside window"] header span,.no strong{color:#a23c16}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .open,.no{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;background:#0d222c;padding:0;border:none;overflow:hidden;width:100%;border-radius:5px}
 .no{background:#f9eee6;flex-direction:column;gap:10px;text-align:center;padding:10px}.no strong{font-size:clamp(20px,2vw,32px)}
@@ -21,7 +21,7 @@ article[data-state=rejected] header span,.no strong{color:#a23c16}
 #photo{height:100%;width:100%}#photo.zoom{cursor:zoom-out}#photo.zoom #large{cursor:zoom-out}
 .legend{font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
 .key{display:inline-flex;align-items:center;gap:6px}.key:before{content:"";border:1px solid #092935;background:#42ffda;width:14px;height:10px;border-radius:2px}
-.key.context:before{background:#ffbe57}
+.key.context:before{background:#ffbe57}.key.wrong:before{background:#ff9987}
 dialog{border:0;padding:0;background:#102732;color:#fff;border-radius:10px;width:96vw;max-width:none;max-height:96vh}
 dialog::backdrop{background:#071218db}dialog header{padding:10px 14px}dialog button{color:#102732;flex:none}
 #viewport{overflow:auto;height:calc(92vh - 84px)}#large{width:100%;height:100%;object-fit:contain;cursor:zoom-in;display:block}
@@ -31,7 +31,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}
 <h1>Stage 2 and Stage 3 video results</h1>
 <p>Select a frame to enlarge it. Click again to zoom in on the marked object. Use the arrow keys to step through frames.</p>
 <p class="legend"><span class="key">Estimated object</span><span class="key context">Context only</span>Boxes are added after search. They do not verify the action.</p>
-<nav aria-label="Results"><button data-filter="all" aria-pressed="true">All</button><button data-filter="rejected">Rejected</button><button data-filter="changed">Different frame</button><button data-filter="same">Same frame</button><button data-filter="miss">Outside window</button><button class="box-toggle" aria-pressed="true">Hide boxes</button><output></output></nav>
+<nav aria-label="Results"><button data-filter="all" aria-pressed="true">All</button><button data-filter="rejected">Rejected</button><button data-filter="changed">Different frame</button><button data-filter="same">Same frame</button><button data-filter="miss">Errors</button><button class="box-toggle" aria-pressed="true">Hide boxes</button><output></output></nav>
 <main><!--CARDS--></main>
 <footer><p>Review windows are local judgments. A frame outside a window may still be visually plausible. A score ranks frames within one query.</p>
 <details><summary>Frame credits</summary><pre><!--CREDIT--></pre></details></footer>
@@ -76,7 +76,7 @@ document.addEventListener("keydown",e=>{if(!dialog.open)return;if(e.key==="Arrow
 all("nav [data-filter]").forEach(btn=>btn.onclick=()=>{
  const f=btn.dataset.filter;
  all("nav [data-filter]").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
- all("article").forEach(a=>a.hidden=!(f==="all"||a.dataset.state===f||(f==="miss"&&a.dataset.review==="outside window")));
+ all("article").forEach(a=>a.hidden=!(f==="all"||a.dataset.state===f||(f==="miss"&&["outside window","false match","lost positive"].includes(a.dataset.review))));
  pick("output").textContent=all("article:not([hidden])").length+" of "+all("article").length+" queries";window.scrollTo(0,0);
 });
 pick("nav button").click();

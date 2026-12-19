@@ -1,14 +1,18 @@
 # Find the moment
 
-Search silent MP4s by text. Build the index once and query it in a separate process. Stage 3 checks whether a candidate has enough evidence to return a timestamp. The local comparison covers four videos and 20 questions.
+Search silent MP4s by text. Build the index once and query it in a separate process. Stage 3 checks whether a candidate has enough evidence to return a timestamp. The local comparison covers four videos, 20 supplied questions and ten additional checks.
 
 [Stage 3 notes](NOTES.md) · [Answers](answers.json) · [Contact sheet](contact_sheet.png) · [Experiment results](results/stage3/metrics.json) · [Agent log](AGENT_LOG.md) · [Changelog](CHANGELOG.md)
 
 ## Stage 3 results
 
-The verifier rejected the four requests we marked absent and retained all 16 present requests. Thirteen returned frames matched our time windows. Including correct rejections, the total rose from **13/20 to 17/20**. Seven questions informed calibration. The remaining 13 improved from 8 to 10 correct. These are local review labels on familiar footage.
+Rejecting four absent requests raised the score from **13/20 to 17/20** on the supplied questions. Search kept all 16 real requests, with 13 frames inside the labeled windows. Two absent requests were used for calibration and two were held out. On **ten new questions**, the result rose from **5/10 to 7/10**. Both verifiers missed the red knit hat and accepted a dog and a shopping cart that were absent. All questions use the same four videos.
 
-The [contact sheet](contact_sheet.png) and the right side of each comparison show estimated locations. Teal outlines mark the subject. Amber marks context only. For Q19 the table is visible while the handoff is missing. The left side keeps the raw frame. [Locations and detection scores](results/stage3/locations.json)
+The new policy reduced detector calls from **33 to 12** on the original 20. It changed one timestamp and kept the same accuracy. The [paired warm median](docs/STAGE3.md#timing-and-reproduction) fell from 1,132.6 to 258.9 ms. [Speed study and trade-offs](docs/STAGE3.md#where-we-saved-time) · [All experiments](docs/STAGE3.md) · [Proposed CLIP fine-tuning](docs/STAGE3.md#deferred-work)
+
+[New questions in one image](results/stage3/fresh/overview.jpg) · [H01–04](results/stage3/fresh/H01-H04.jpg) · [H05–08](results/stage3/fresh/H05-H08.jpg) · [H09–10](results/stage3/fresh/H09-H10.jpg) · [All new judgments](results/stage3/fresh/comparison.csv)
+
+The [contact sheet](contact_sheet.png) and the right side of each comparison show estimated locations. Teal outlines mark the subject. Amber marks context only. Salmon outlines on the new review identify false matches after manual inspection. For Q19 the table is visible while the handoff is missing. The left side keeps the raw frame. [Locations and detection scores](results/stage3/locations.json)
 
 | Before and after | What to inspect |
 |---|---|
@@ -55,7 +59,7 @@ python contact_sheet.py --videos "$VIDEOS" --locations results/stage3/locations.
 python -m unittest -v
 ```
 
-Indexing defaults to 2 fps, batches of 16 images and `--views motion`. Use `--views full` for the Stage 1 index or `--views grid` for six fixed crops. Pair either with `search --no-rejection` to run the earlier ranker. CLIP prefers CUDA, then Apple MPS, then CPU. The box detector uses CUDA when selected and CPU otherwise to limit memory on Apple Silicon. Use `--device cpu` to override. Only indexing and rendering need the original videos.
+Indexing defaults to 2 fps, batches of 16 images and `--views motion`. Use `--views full` for the Stage 1 index or `--views grid` for six fixed crops. Pair either with `search --no-rejection` to run the earlier ranker. CLIP prefers CUDA, then Apple MPS, then CPU. The box detector uses CUDA when selected and CPU otherwise to limit memory on Apple Silicon. Use `--device cpu` to override. Only indexing and rendering need the original videos. Search reads vectors, video IDs, times and JPEG previews from `frames.npz`. It accepts no source-video path. Weights are pinned in code and listed as model assets in [requirements.txt](requirements.txt). If an asset is unavailable, search stops with a loading error. It never silently disables verification. To prefetch the tagger, run `python -m nltk.downloader averaged_perceptron_tagger_eng`.
 
 ### Reproduce Stage 3
 
@@ -79,7 +83,38 @@ The optional HTML gallery embeds frames for offline zoom. **Hide boxes** reveals
 After search, [localize.py](localize.py) runs Grounding DINO again on the exact saved preview using the target clause. It scores detections on the subject words within the full caption. This can distinguish a camouflage backpack from other bags or favor a person whose box contains the requested shirt. A grouped request can show several separate boxes. When a subject has no proposal above the display threshold, a visible nearby object may be marked as context only. Rejected requests receive no box. Locations are estimates and can be wrong. They do not establish motion or identify the pixels that caused the ranking.
 
 This optional step uses the cached index and keeps the search JSON schema, scores, latency measurement and timestamps unchanged. Omit the localization command and both `--locations` flags to render plain frames.
- For the seven calibration queries, `--exhaustive` records evidence for all five candidates even after one passes. The [saved calibration trace](results/stage3/calibration.json) supplies the removal tests in the evaluation report. Search has no dependency on this file.
+
+### How verification reads a query
+
+The [English parser](grounding.py) removes a leading request such as “find” and uses part-of-speech tags to read the first noun group. For a generic actor followed by an action and a determiner, it prefers the direct object. For example, “a person carrying a red suitcase” gives `suitcase` and `red`. A color on a later garment or background object can be missed. Complex phrases can also be truncated. “Red knit hat” became “knit” in one failed example.
+
+Named colors come from Pillow’s color vocabulary. For a named subject color we count matching HSV pixels inside a qualifying detector box. The hue tolerance is 22 degrees. “Bright” raises the minimum saturation and brightness. Grays use low saturation and a brightness tolerance. Alternatives such as “pink or red” can share the same test. Lighting, tiny objects, several nouns and colors that belong to a different item can all cause errors.
+
+### Replay the evaluation
+
+The review scripts read labels after prediction. With the provided traces, `python evaluate_stage3.py`, `python speed_study.py` and `python check_stage3.py` run without model downloads. To repeat the optional controls after rebuilding the index, run the following from the repository root. Exact timings depend on the machine. Save the previous results first if you need to preserve the original measurements.
+
+```sh
+export HF_HUB_OFFLINE=1
+S=results/stage3/study
+F=results/stage3/fresh
+python main.py search --original-verifier --exhaustive --index index --queries queries.json --out index/old.json 2> "$S/evidence.json"
+python main.py search --exhaustive --index index --queries queries.json --out index/full.json 2> "$S/full.json"
+diff answers.json index/full.json
+python calibration_probe.py --index index
+python main.py search --index index --device cpu --queries queries.json --out "$S/cpu-answers.json" --benchmark-runs 1 2> "$S/cpu.json"
+python benchmark_stage3.py --index index --repeats 3
+python main.py search --index index --no-rejection --queries evaluation/fresh-queries.json --out "$F/always.json" 2> "$F/always-trace.json"
+python main.py search --index index --original-verifier --queries evaluation/fresh-queries.json --out "$F/original.json" 2> "$F/original-trace.json"
+python main.py search --index index --queries evaluation/fresh-queries.json --out "$F/answers.json" 2> "$F/search.json"
+python evaluate_stage3.py
+python speed_study.py
+python localize.py --index index --queries evaluation/fresh-queries.json --answers "$F/answers.json" --out "$F/locations.json"
+python compare_stage3.py --fresh --videos "$VIDEOS" --locations "$F/locations.json" --gallery index/new-review.html
+python check_stage3.py --index index
+```
+
+The exhaustive mode records boxes on all five candidates for offline replay. It preserves the ordinary voting budget. The original comparison used the previous code for 768-pixel boxes and reconstructed per-candidate prominence from the same embeddings, checking every score. The current command writes both in one pass. The isolated test creates new query and video IDs, reverses query order and runs a separate process with just the runtime modules, new index and queries. The saved prediction audit expects the four supplied clips, the pinned weights and the recorded device’s numerical results.
 
 ## Input and output
 

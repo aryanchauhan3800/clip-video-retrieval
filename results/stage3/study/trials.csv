@@ -1,0 +1,37 @@
+test,split,positive,absent,rejected_false,rejected_real,timed_hits,correct,calls,changed_from_default
+original,calibration,5,2,2,0,5,7,13,
+top one,calibration,5,2,2,0,5,7,5,
+top two,calibration,5,2,2,0,5,7,7,
+budget two,calibration,5,2,2,0,5,7,7,
+gate only,calibration,5,2,2,0,5,7,7,
+resize only,calibration,5,2,2,0,5,7,13,
+gate and budget,calibration,5,2,2,0,5,7,4,
+one call,calibration,5,2,2,0,5,7,3,
+no color,calibration,5,2,1,0,5,6,0,Q16
+no neighbor,calibration,5,2,2,0,5,7,4,
+selected,calibration,5,2,2,0,5,7,4,
+original,regression,11,2,2,0,8,10,20,Q08
+top one,regression,11,2,2,1,7,9,10,Q08 Q15
+top two,regression,11,2,2,1,7,9,13,Q08 Q15
+budget two,regression,11,2,2,1,7,9,13,Q08 Q15
+gate only,regression,11,2,2,0,8,10,10,Q08
+resize only,regression,11,2,2,0,8,10,21,
+gate and budget,regression,11,2,2,0,8,10,7,Q08
+one call,regression,11,2,2,1,7,9,5,Q08
+no color,regression,11,2,1,0,8,9,3,Q08 Q18
+no neighbor,regression,11,2,2,0,8,10,8,
+selected,regression,11,2,2,0,8,10,8,
+original,all,16,4,4,0,13,17,33,Q08
+top one,all,16,4,4,1,12,16,15,Q08 Q15
+top two,all,16,4,4,1,12,16,20,Q08 Q15
+budget two,all,16,4,4,1,12,16,20,Q08 Q15
+gate only,all,16,4,4,0,13,17,17,Q08
+resize only,all,16,4,4,0,13,17,34,
+gate and budget,all,16,4,4,0,13,17,11,Q08
+one call,all,16,4,4,1,12,16,8,Q08
+no color,all,16,4,2,0,13,15,3,Q08 Q16 Q18
+no neighbor,all,16,4,4,0,13,17,12,
+selected,all,16,4,4,0,13,17,12,
+a photo of a {}.,calibration,5,2,2,0,5,7,4,
+a video of a {}.,calibration,5,2,1,0,5,6,5,Q14
+{},calibration,5,2,2,0,5,7,6,

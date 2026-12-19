@@ -9,6 +9,11 @@
 | Verify small objects and their colors. | The detector scored the white coach at 0.883 for school bus, with zero bright yellow pixels in its top box. The small red hydrant was the second box. | Check the color within each qualifying box and keep multiple box proposals. |
 | Review all 20 predictions without using IDs. | A separate process received only runtime code, cached models, the renamed index and reversed queries with new IDs. All 20 results matched after mapping back. | Keep the general rule. Record the slower search and the unresolved Q13 and Q19 timing errors. |
 | Point out the target in the returned frames. | Ranking the Q13 boxes by the word “person” alone selected the chair. The blue shirt cue moved the box to the standing person. Reviewed all 16 overlays and verified that all four rejections are unmarked. | Keep localization separate from search and mark the Q19 table as context only. |
+| Freeze ten unseen prompts and inspect every result. | Both verifiers scored 7/10. The hat was missed and two absent objects were returned. | Retain all three failures and keep the settings frozen. |
+| Reduce the cost of verifying candidates. | Tested candidate limits, early decisions, two image sizes and three prompt templates. Stopping at rank two lost the sign. | Keep inexpensive checks on five, allow two detector calls at 512 pixels and report warm and CPU-only timings. |
+| Stress-test numerical choices. | Across 28 one-variable changes, the score ranged from 15 to 17. A 10% higher box cutoff lost the hydrant and dispensers. | Document the sensitivity and avoid retuning on the evaluation set. |
+| Check reproducibility and output format. | A clean local clone rebuilt the index and reproduced all 20 answers. Renamed inputs and CPU-only search also matched. | Pin both weight revisions and fail clearly for missing weights. |
+| Explore motion and joint CLIP training. | The isolated chair-rise control rejected reversed motion. No CLIP training took place. | Keep the prototype on its own local branch and describe fine-tuning as future work. |
 
 ## Stage 2
 
