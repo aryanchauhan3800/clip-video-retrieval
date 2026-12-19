@@ -1,0 +1,89 @@
+{
+  "queries": 20,
+  "mode": "temporal",
+  "temporal_checks": [
+    {
+      "id": "Q05",
+      "target": "Show a pedestrian walking left across the foreground",
+      "relation": "after",
+      "references": [
+        "bus",
+        "bicycle"
+      ],
+      "video_id": "V2",
+      "events": [
+        {
+          "start_s": 13.5,
+          "peak_s": 17.0,
+          "end_s": 23.0,
+          "peak_score": 0.2816222235560417
+        },
+        {
+          "start_s": 28.5,
+          "peak_s": 31.0,
+          "end_s": 35.5,
+          "peak_score": 0.2273843064904213
+        }
+      ],
+      "fallback": false,
+      "eligible_s": [
+        38.5,
+        59.5
+      ],
+      "chosen_s": 49.0,
+      "target_score": 0.23440656065940857
+    }
+  ],
+  "first_pass_ms": [
+    499.078,
+    26.909,
+    33.409,
+    26.98,
+    45.256,
+    22.668,
+    20.098,
+    19.019,
+    17.404,
+    17.196,
+    16.817,
+    16.796,
+    16.582,
+    16.36,
+    16.883,
+    16.648,
+    16.785,
+    16.754,
+    17.012,
+    16.607
+  ],
+  "warm_queries": 20,
+  "median_ms": 16.735,
+  "mean_ms": 17.753,
+  "median_ms_in_query_order": [
+    16.724,
+    16.173,
+    16.943,
+    16.247,
+    21.484,
+    16.351,
+    16.442,
+    16.36,
+    16.253,
+    16.756,
+    16.746,
+    16.398,
+    16.487,
+    16.685,
+    17.533,
+    17.237,
+    17.56,
+    18.367,
+    21.552,
+    26.759
+  ],
+  "views": "motion",
+  "tiles_per_frame": 2,
+  "model": "openai/clip-vit-base-patch32",
+  "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "device": "mps"
+}

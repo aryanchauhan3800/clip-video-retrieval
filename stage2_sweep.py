@@ -106,7 +106,7 @@ def main():
     for flag in ("grid", "motion", "out"):
         parser.add_argument("--" + flag, type=Path, required=True)
     args = parser.parse_args()
-    queries = read_queries(Path("queries.json"))
+    queries = read_queries(Path("results/stage2/queries.json"))
     methods = run(Index.load(args.grid), Index.load(args.motion), queries, Encoder("auto"))
     # Apply development labels only after all predictions have been made.
     labels = {q["id"]: q for q in json.loads(Path("evaluation/stage2.json").read_text())}

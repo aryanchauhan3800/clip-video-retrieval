@@ -25,7 +25,7 @@ from statistics import median
 from main import read_queries, search
 from retrieval import Encoder, Index
 
-queries = read_queries(Path("queries.json"))
+queries = read_queries(Path("results/stage2/queries.json"))
 names = ["full-2fps", "motion-1fps", "motion-2fps"]
 indexes = {name: Index.load(Path(path)) for name, path in zip(names, sys.argv[1:], strict=True)}
 encoder = Encoder("mps")

@@ -47,7 +47,7 @@ def main():
     parser.add_argument("--index", type=Path, required=True)
     parser.add_argument("--out", type=Path, default=Path("results/stage2/controls.csv"))
     args = parser.parse_args()
-    queries = read_queries(Path("queries.json"))
+    queries = read_queries(Path("results/stage2/queries.json"))
     rows = list(controls(Index.load(args.index), queries, Encoder("auto")))
     labels = {q["id"]: q for q in json.loads(Path("evaluation/stage2.json").read_text())}
     for row in rows:

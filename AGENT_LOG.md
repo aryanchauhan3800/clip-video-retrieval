@@ -1,5 +1,14 @@
 # Agent log
 
+## Stage 3
+
+| Instruction to Codex | Check | Decision |
+|---|---|---|
+| Preserve the starting point and verify the new requests. | Reproduced all 20 original answers. The Q19 handoff is visible around 51 s even though search returned 11 s. | Separate presence from timing and freeze seven calibration examples. |
+| Test a cutoff and a standardized peak. | The two controls rejected 11 and 10 of the 11 evaluation positives. A gym scene scored above an actual outdoor cyclist. | Compare subject evidence independently of the scene. |
+| Verify small objects and their colors. | The detector scored the white coach at 0.883 for school bus, with zero bright yellow pixels in its top box. The small red hydrant was the second box. | Check the color within each qualifying box and keep multiple box proposals. |
+| Review all 20 predictions without using IDs. | A separate process received only runtime code, cached models, the renamed index and reversed queries with new IDs. All 20 results matched after mapping back. | Keep the general rule. Record the slower search and the unresolved Q13 and Q19 timing errors. |
+
 ## Stage 2
 
 | Instruction to Codex | Check | Decision |

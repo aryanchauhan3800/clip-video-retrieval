@@ -65,9 +65,9 @@ def sheet(frames, triples):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--videos", type=Path, required=True)
-    parser.add_argument("--queries", type=Path, default=Path("queries.json"))
+    parser.add_argument("--queries", type=Path, default=Path("results/stage2/queries.json"))
     parser.add_argument("--baseline", type=Path, default=Path("results/stage2/baseline/answers.json"))
-    parser.add_argument("--answers", type=Path, default=Path("answers.json"))
+    parser.add_argument("--answers", type=Path, default=Path("results/stage2/answers.json"))
     parser.add_argument("--labels", type=Path, default=Path("evaluation/stage2.json"))
     parser.add_argument("--out", type=Path, default=Path("results/stage2"))
     args = parser.parse_args()

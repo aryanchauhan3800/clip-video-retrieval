@@ -1,10 +1,26 @@
 # Find the moment
 
-Search silent MP4s by text. Build the index once and query it in a separate process. The current checkpoint searches four videos for 13 moments.
+Search silent MP4s by text. Build the index once and query it in a separate process. Stage 3 checks whether a candidate has enough evidence to return a timestamp. The local comparison covers four videos and 20 questions.
 
-[Stage 2 notes](NOTES.md) · [Answers](answers.json) · [Contact sheet](contact_sheet.png) · [What we tried and learned](docs/STAGE2.md#experiment-results-and-lessons) · [Agent log](AGENT_LOG.md) · [Changelog](CHANGELOG.md)
+[Stage 3 notes](NOTES.md) · [Answers](answers.json) · [Contact sheet](contact_sheet.png) · [Experiment results](results/stage3/metrics.json) · [Agent log](AGENT_LOG.md) · [Changelog](CHANGELOG.md)
+
+## Stage 3 results
+
+The verifier rejected the four requests we marked absent and retained all 16 present requests. Thirteen returned frames matched our time windows. Including correct rejections, the total rose from **13/20 to 17/20**. Seven questions informed calibration. The remaining 13 improved from 8 to 10 correct. These are local review labels on familiar footage.
+
+| Before and after | What to inspect |
+|---|---|
+| [Q01–04](results/stage3/Q01-Q04.jpg) | Waiting room, coach, cyclist and pink bench |
+| [Q05–08](results/stage3/Q05-Q08.jpg) | Ordered walk, backpack, hydrant and drink dispensers |
+| [Q09–12](results/stage3/Q09-Q12.jpg) | Small items and actions near tables and chairs |
+| [Q13–16](results/stage3/Q13-Q16.jpg) | Chair rise, gym cyclist, sign and bus color |
+| [Q17–20](results/stage3/Q17-Q20.jpg) | Handbag, helmet, exchange and bicycle |
+
+[Stage 2 on all 20](results/stage3/baseline/answers.json) · [Updated results](answers.json) · [Per-query comparison](results/stage3/comparison.csv) · [Calibration choices](evaluation/stage3-protocol.md) · [Q19 inspection](results/stage3/q19-review.jpg)
 
 ## Stage 2 results
+
+[Stage 2 notes](docs/STAGE2_NOTES.md) · [Original contact sheet](results/stage2/contact_sheet.png) · [What we tried](docs/STAGE2.md#experiment-results-and-lessons)
 
 On the same four videos and 13 questions, Stage 1 matched **8/13** of our fixed development windows. Six fixed crops also matched **8/13**. Two crops around movement with revised prompts and weights matched **11/13**. Counting both disputed cases (Q06 and Q12) or neither gives a [visual range of 10–12/13](docs/STAGE2.md#regressions-and-ambiguous-matches).
 
@@ -18,11 +34,11 @@ We kept [2 fps](docs/STAGE2.md#why-we-kept-2-fps) for half-second coverage of br
 |---|---|
 | ![Waiting room with bags and dark coats](results/stage2/review/q11-baseline.png) | ![A person bending over a floor bag next to the snack table](results/stage2/review/q11-motion.png) |
 
-[Baseline answers](results/stage2/baseline/answers.json) · [Stage 2 answers](answers.json) · [Paired frames Q01–05](results/stage2/original.jpg) · [Q06–09](results/stage2/objects.jpg) · [Q10–13](results/stage2/interactions.jpg) · [All 13 judgments](docs/STAGE2.md#regressions-and-ambiguous-matches)
+[Baseline answers](results/stage2/baseline/answers.json) · [Stage 2 answers](results/stage2/answers.json) · [Paired frames Q01–05](results/stage2/original.jpg) · [Q06–09](results/stage2/objects.jpg) · [Q10–13](results/stage2/interactions.jpg) · [All 13 judgments](docs/STAGE2.md#regressions-and-ambiguous-matches)
 
 ## Setup and run
 
-Use Python 3.12 from the repository root. Place all four MP4s together in a directory outside the repository. Set `VIDEOS` to its path. The first run downloads [CLIP ViT-B/32](https://huggingface.co/openai/clip-vit-base-patch32/tree/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268). Set `HF_HUB_OFFLINE=1` after caching the weights for offline runs.
+Use Python 3.12 from the repository root. Place all four MP4s together in a directory outside the repository. Set `VIDEOS` to its path. The first run downloads [CLIP ViT-B/32](https://huggingface.co/openai/clip-vit-base-patch32/tree/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268). The first verified search also downloads [Grounding DINO Tiny](https://huggingface.co/IDEA-Research/grounding-dino-tiny/tree/a2bb814dd30d776dcf7e30523b00659f4f141c71) and the NLTK English perceptron tagger. Cache both models and the tagger before setting `HF_HUB_OFFLINE=1` for offline runs. Rebuild any older index once for the JPEG previews. Keep the index private with the original footage.
 
 ```sh
 python3.12 -m venv .venv
@@ -36,14 +52,30 @@ python contact_sheet.py --videos "$VIDEOS"
 python -m unittest -v
 ```
 
-Indexing defaults to 2 fps, batches of 16 images and `--views motion`. Use `--views full` for the Stage 1 baseline or `--views grid` for six fixed crops. Both commands prefer CUDA, then Apple MPS, then CPU. Use `--device cpu` to override. Only indexing and rendering need the original videos.
+Indexing defaults to 2 fps, batches of 16 images and `--views motion`. Use `--views full` for the Stage 1 index or `--views grid` for six fixed crops. Pair either with `search --no-rejection` to run the earlier ranker. CLIP prefers CUDA, then Apple MPS, then CPU. The box detector uses CUDA when selected and CPU otherwise to limit memory on Apple Silicon. Use `--device cpu` to override. Only indexing and rendering need the original videos.
+
+### Reproduce Stage 3
+
+The [submitted Stage 2 code](https://github.com/aryanchauhan3800/clip-video-retrieval/tree/74a2f1eb7625030838c5a1368b51ba75d593574a) generated the frozen predictions. The following commands compare them with a fresh run after the models are cached. They write the updated answers and review artifacts in this checkout. Only the offline evaluation and presentation scripts read review files.
+
+```sh
+export HF_HUB_OFFLINE=1
+python main.py search --no-rejection --index index --queries queries.json --out index/before.json
+diff results/stage3/baseline/answers.json index/before.json
+python main.py search --index index --queries queries.json --out answers.json --benchmark-runs 1 2> results/stage3/search.json
+python evaluate_stage3.py
+python contact_sheet.py --videos "$VIDEOS"
+python compare_stage3.py --videos "$VIDEOS" --gallery index/review.html
+```
+
+The optional HTML gallery embeds frames for offline zoom. Keep it local. For the seven calibration queries, `--exhaustive` records evidence for all five candidates even after one passes. The [saved calibration trace](results/stage3/calibration.json) supplies the removal tests in the evaluation report. Search has no dependency on this file.
 
 ## Input and output
 
-[Queries](queries.json) are a JSON array of objects with `id` and `text`. Each result preserves its ID and input order and includes `status` (always `FOUND` in Stages 1 and 2), `video_id` (filename stem), `time_s` (seconds from clip start) and `score`. Scores rank frames and have no probability interpretation.
+[Queries](queries.json) are a JSON array of objects with `id` and `text`. Results preserve the IDs and input order. An absent match returns only `{"id":"demo","status":"NOT_FOUND"}`. Each `FOUND` result also includes `video_id` (filename stem), `time_s` (seconds from clip start) and `score`. Scores rank frames within a query and have no probability interpretation. Verification keeps the original score for the first passing candidate.
 
 - For ordinary queries, the default score is 25% full-frame cosine similarity plus 75% of the better of two crop similarities at the same time. The grid uses equal weights. Full-frame mode uses one cosine.
-- For supported ordering questions, all modes use full-frame vectors. The score combines 75% target similarity with 25% mean reference peak similarity. If no window qualifies, the target alone determines the result. See [how event order works](docs/EVALUATION.md#ranking).
+- For supported ordering questions, all modes use full-frame vectors. The score combines 75% target similarity with 25% mean reference peak similarity. When no interval qualifies, Stage 3 returns `NOT_FOUND`. With `--no-rejection` the target alone determines the result. See [how event order works](docs/EVALUATION.md#ranking).
 
 ## How the two prompts work
 

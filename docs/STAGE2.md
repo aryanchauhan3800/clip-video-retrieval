@@ -1,6 +1,6 @@
 # Stage 2 experiment
 
-[Brief notes](../NOTES.md) · [Paired frames Q01–05](../results/stage2/original.jpg) · [Q06–09](../results/stage2/objects.jpg) · [Q10–13](../results/stage2/interactions.jpg) · [Per-query results](../results/stage2/comparison.csv)
+[Brief notes](STAGE2_NOTES.md) · [Paired frames Q01–05](../results/stage2/original.jpg) · [Q06–09](../results/stage2/objects.jpg) · [Q10–13](../results/stage2/interactions.jpg) · [Per-query results](../results/stage2/comparison.csv)
 
 ## Frozen baseline and prediction
 
@@ -148,7 +148,7 @@ Could a cheaper index still capture the best frame? We rebuilt the **Stage 2 mot
 | Sampling | Frames | Index size | Build | Warm median | Q01–05 | Q06–13 | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | [1 fps](../results/stage2/sampling/1fps-answers.json) | 240 | 1.49 MB | [18.2 s](../results/stage2/sampling/1fps-index.json) | 17.1 ms | 5/5 | 5/8 | 10/13 |
-| [2 fps](../answers.json) | 480 | 2.97 MB | [33.7 s](../results/stage2/sampling/2fps-index.json) | 17.3 ms | 5/5 | 6/8 | **11/13** |
+| [2 fps](../results/stage2/answers.json) | 480 | 2.97 MB | [33.7 s](../results/stage2/sampling/2fps-index.json) | 17.3 ms | 5/5 | 6/8 | **11/13** |
 
 **Why the search times are close.** At 1 fps the index is half the size, but both rates still encode two text prompts for each ordinary query. Only the number of frame comparisons falls. The 0.2 ms difference is small relative to the [variation across rounds](../results/stage2/latency/README.md). The 2 fps answers and scores exactly reproduced the saved Stage 2 file.
 
@@ -166,6 +166,8 @@ At 1 fps the samples went from 9 s to 10 s, skipping the clearest moment of the 
 
 ## Reproduction
 
+The [Stage 2 snapshot](https://github.com/aryanchauhan3800/clip-video-retrieval/tree/74a2f1eb7625030838c5a1368b51ba75d593574a) preserves the original storage and timing behavior. The newer index also stores previews. Use the commands below for the same ranking on the original 13 questions.
+
 After [setup](../README.md#setup-and-run), set `VIDEOS` to the combined external video directory. The commands below keep new reports under the ignored `index/` directory. The `full` option reproduced the frozen predictions. For the original executable use the [submitted source](https://github.com/aryanchauhan3800/clip-video-retrieval/tree/7749374af4f599ede640e8ca34fb94776ec1c3a9) with the combined queries and omit `--views`.
 
 ```sh
@@ -173,7 +175,7 @@ mkdir -p index/recheck
 for view in full grid motion
 do
   python main.py index --videos "$VIDEOS" --views "$view" --out "index/recheck/$view" 2> "index/recheck/$view-index.json"
-  python main.py search --index "index/recheck/$view" --queries queries.json --out "index/recheck/$view-answers.json" --benchmark-runs 10 2> "index/recheck/$view-search.json"
+  python main.py search --index "index/recheck/$view" --no-rejection --queries results/stage2/queries.json --out "index/recheck/$view-answers.json" --benchmark-runs 10 2> "index/recheck/$view-search.json"
 done
 python compare_stage2.py --videos "$VIDEOS" --baseline index/recheck/full-answers.json --answers index/recheck/motion-answers.json --out index/recheck
 python stage2_controls.py --index index/recheck/motion --out index/recheck/controls.csv
@@ -195,7 +197,7 @@ do
   out="index/rate-${fps}"
   mkdir -p "$out"
   python main.py index --videos "$VIDEOS" --fps "$fps" --views motion --out "$out" 2> "$out/index.json"
-  python main.py search --index "$out" --queries queries.json --out "$out/answers.json" --benchmark-runs 10 2> "$out/search.json"
+  python main.py search --index "$out" --no-rejection --queries results/stage2/queries.json --out "$out/answers.json" --benchmark-runs 10 2> "$out/search.json"
 done
 python - <<'PY'
 from pathlib import Path
@@ -205,7 +207,7 @@ from evaluate import hit
 from regions import view_prompts
 from retrieval import Encoder, Index
 
-queries = json.loads(Path("queries.json").read_text())
+queries = json.loads(Path("results/stage2/queries.json").read_text())
 labels = json.loads(Path("evaluation/stage2.json").read_text())
 query = next(q["text"] for q in queries if q["id"] == "Q13")
 encoder = Encoder("auto")

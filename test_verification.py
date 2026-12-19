@@ -80,3 +80,19 @@ class Checks(unittest.TestCase):
         order = {"text": "kite after a boat", "id": "renamed"}
         self.assertEqual(engine.search(index, order, ColorEncoder()),
                          dict(id="renamed", status="NOT_FOUND"))
+
+
+class ReviewTests(unittest.TestCase):
+    def test_control_uses_presence_and_retention_for_ties(self):
+        from evaluate_stage3 import fit_cutoff
+        self.assertEqual(fit_cutoff([.1, .5, .6, .9], [False, False, True, True]), .6)
+        self.assertEqual(fit_cutoff([.2, .2], [False, True]), .2)
+
+    def test_timing_and_rejection_are_distinct(self):
+        from evaluate_stage3 import metrics
+        present = {"video": "alpha", "windows": [[3, 4]]}
+        missing = {"status": "NOT_FOUND"}
+        wrong_time = {"status": "FOUND", "video_id": "alpha", "time_s": 4}
+        score = metrics([present, present, {"video": None}], [wrong_time, missing, missing])
+        self.assertEqual(score, dict(positive=2, absent=1, rejected_false=1,
+                                     rejected_real=1, timed_hits=0, correct=1))

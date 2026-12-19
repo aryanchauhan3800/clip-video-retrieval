@@ -1,5 +1,11 @@
 # Changelog
 
+## Stage 3
+
+- Froze the submitted Stage 2 ranker on 20 queries and recorded seven calibration queries before implementing rejection. Preserved the 13-query answers, contact sheet and experiments under Stage 2.
+- Stored 768-pixel previews in the local index. Added subject-only comparisons, open-vocabulary detection, color checks and nearby frame checks. The default search can return `NOT_FOUND`. Use `--no-rejection` to reproduce Stage 2.
+- Compared always returning a frame, a score cutoff, a standardized peak and verification. Added all paired frames, the Q19 handoff review, decision traces, tests and a local zoomable gallery generator.
+
 ## Stage 2
 
 - Saved the submitted baseline on four videos and 13 questions before changing search.
