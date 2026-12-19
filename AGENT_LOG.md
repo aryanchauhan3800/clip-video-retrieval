@@ -12,6 +12,7 @@
 | Compare the Q11 failure and review the later Q04 seat. | Checked both top frames against the saved answers. The second sitter at 59 s is closer to the window. | Show the later view as context and keep 40.5 s as the Stage 2 answer. |
 | Test whether 1 fps saves work and fixes Q13. | Rebuilt both indexes. At 1 fps we skipped the rise at 9.5 s. At 2 fps it ranked fifth. Both selected 44 s. | Keep 2 fps for Q10 and Q11, record Q13 as a miss and propose checking nearby poses. |
 | Recheck inconsistent timing and disputed labels. | Rotated three indexes through one process. Each reproduced its saved answers over 390 timed queries. | Use one warm median per configuration. Keep 11/13 and explain how two judgments affect it. |
+| Check all experiments before locking the snapshot. | Replayed the prompt, weighting and crop comparisons. All 208 predictions across 16 crop settings matched the earlier run. At 75% with two prompts, eight crops gained Q06 and lost Q01. | Keep two motion crops, publish the failed trials and leave the original answers unchanged. |
 
 ## Stage 1
 

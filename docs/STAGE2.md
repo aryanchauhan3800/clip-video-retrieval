@@ -12,6 +12,53 @@ Q11 was one of the eight questions added in Stage 2. The comparison uses the sam
 
 **How we counted.** A hit requires the expected video and a time in an interval including its start and excluding its end. We used one fixed set of windows for every method. Some static objects have a whole-minute window, so even a hit can rely on a scene cue. We also reviewed the top frame from each method. We explored query phrasing, crop placement and weights on these same examples. These are development results.
 
+## Experiment results and lessons
+
+We used these four clips to choose the method. Repeated comparisons on 13 questions can favor a setting that happens to fit them. The tables measure development performance. They cannot tell us how often the method will work on new footage.
+
+| What we tried | What happened | What we learned |
+|---|---|---|
+| Frozen Stage 1 search on all four clips | 8/13. Q01 chose lockers and Q11 chose coats and bags in the waiting room. | Adding videos introduced plausible distractions. We needed to keep checking the first five questions. |
+| Change only the full-frame wording | The surveillance prompt scored 5/13. Q11 still chose V1 at 1.5 s. | Rewording alone left the bend unresolved. |
+| Six fixed crops with the original wording | 8/13 at equal weight. Q10 improved, Q04 regressed and Q11 still missed. | A closer view can help one query and remove context needed for another. |
+| Vary text and emphasize unusual frames | The [prompt and score trials](#other-prompt-and-score-trials) on the fixed grid never found Q11. | A frame can look unusual for reasons unrelated to the requested action. |
+| Two motion crops with the original query | 9/13 at 75% crop weight. Q11 moved to V4 at 33.5 s. | The bend became retrievable without rewriting the question. |
+| Give the scene and crops separate prompts | At 25%, 50%, 75% and 100% crop weight we got 8, 8, 11 and 10 hits. Ignoring the scene lost Q01. | Keep some scene context for place queries and give local details more weight. |
+| Add six fixed crops to the two motion crops | Taking the best of eight tied at 11/13. Averaging the two groups’ best scores fell to 8/13. | Keep two crops. The extra six traded a waiting-room hit for a backpack hit and left Q13 unresolved. |
+| Sample at [1 and 2 fps](#why-we-kept-2-fps) | 10/13 and 11/13. At 1 fps we gained Q06 and lost Q10 and Q11. | We kept half-second sampling to capture short actions. A one-question gap is weak evidence for an accuracy gain. |
+| Inspect [Q13’s top five](#q13-sampling-and-ranking) | At 2 fps the rise ranked fifth. At both rates the first result showed a person already standing. | The 2 fps search captured the transition but ranked it too low. Checking poses across frames is still a proposal. |
+| Repeat the [timing measurement](#cost) | Separate 2 fps runs gave 28.0 and 17.3 ms. A shared procedure measured 17.3 ms for Stage 2 and 8.4 ms for the baseline. | Compare like-for-like runs and report the extra search cost. We did not isolate the cause of the earlier variation. |
+
+## Does adding six more crops help?
+
+We reused the same 480 frames, full-frame vectors and timestamps across both indexes. For each ordinary query we picked the strongest crop score per frame and combined it with the scene score. The column percentages are the crop weight. The remainder goes to the scene. Q05 used the same full-frame temporal search throughout.
+
+| Local score | Original text, 50% | Original text, 75% | Two prompts, 50% | Two prompts, 75% |
+|---|---:|---:|---:|---:|
+| Best of six fixed crops | 8/13 | 7/13 | 7/13 | 8/13 |
+| Best of two motion crops | 8/13 | 9/13 | 8/13 | **11/13** |
+| Best of all eight | 9/13 | 10/13 | 8/13 | **11/13** |
+| Average of the best fixed and best motion scores | 8/13 | 7/13 | 8/13 | 8/13 |
+
+With two prompts and 75% crop weight, the best of eight moved **Q06** from V1 at 14.5 s to V1 at 10 s, inside the label. The bag was already visible at 14.5 s. **Q01** moved from the correct waiting room to V3 at 1 s. Q11 stayed at 33.5 s and Q13 stayed at 44 s. Averaging the two groups moved Q11 back to V1 at 6.5 s. With the original wording, adding the grid did help, so the tie depends on how the views are scored.
+
+The two-crop method uses 1,440 image vectors including full frames. Keeping all eight crops plus each scene would require 4,320 vectors. We compared the existing indexes offline. We did not time a combined build. See the 208 predictions under `crops` in the [results file](../results/stage2/sweep.csv).
+
+### Other prompt and score trials
+
+We replayed the explorations on the final saved indexes. [The offline script](../stage2_sweep.py) records each [prediction and window check](../results/stage2/sweep.csv). Some settings repeat across comparisons to provide a common reference. No evaluation windows enter search.
+
+| Trial | Result on the 13 questions | Decision |
+|---|---|---|
+| Twelve phrasings on the fixed grid, equal weights | 6–9 hits. These included the query, a short caption, photo, video, CCTV, surveillance and building prompts, plus action and subject phrases. None recovered Q11. | Keep the full description. Action wording alone sometimes dropped useful details. |
+| Five-prompt average and original text on the grid | Averaging caption, photo, surveillance, video and CCTV scores gave 8 hits at every crop weight from 0 to 100% in 25-point steps. Original wording gave 8, 8, 8, 7 and 6. | Repeated text encoding brought no gain over the baseline here. |
+| Emphasize frames scoring above their clip average | 6–7 hits when we added 0.25, 0.5 or 1 times the deviation to each view’s score. | Drop the adjustment. It lost Q08 and still missed Q11. |
+| Boost the action score or subtract the subject score from that boost | 7–8 hits for the action boost and 5–8 for the difference at multipliers of 0.25, 0.5, 1 and 2. Neither recovered Q11. | Keep subject details. A strong penalty could lose the bus in Q02. |
+| Reuse one prompt on motion crops or combine both crop groups | Across seven phrasings, using only motion crops gave 8–10 hits. Equal weighting with the scene gave 8–9 for motion crops and 8–10 for all eight crops. | A local view alone could find the bend and still miss the waiting room. |
+| Six scene and detail prompt pairs on motion crops | 8–11 hits over four weights. The surveillance scene and video detail pair at 75% was the only pair to reach 11 in this comparison. | Use the same two templates across ordinary queries. [How they are generated](../README.md#how-the-two-prompts-work) |
+
+The [CSV](../results/stage2/sweep.csv) groups these comparisons as `prompt` (one wording), `weight` (grid weights), `boost` (score adjustments), `pair` (motion prompt pairs) and `crops` (the 16 settings above). We also [reviewed all 13 frames](#regressions-and-ambiguous-matches) for visual errors that the time windows can miss.
+
 ## What changed
 
 1. **Fixed grid.** Six overlapping views cover the image, with three along the longer dimension. Each spans 40% of that dimension and 64% of the shorter one. We averaged the best crop and full-frame similarity at each timestamp. [This trial](../results/stage2/equal-weight.json) tied the baseline at 8/13. It helped Q10, lost Q04 and left Q11 in V1. Within V4, 33.5 s ranked first. The competing scene still scored higher.
@@ -30,7 +77,7 @@ We kept the same full-frame vectors while varying prompts and region weights. Th
 | Two prompts, 50% motion crop | 4/5 | 4/8 | 8/13 | V1 · 3 s |
 | Two prompts, 75% motion crop | 5/5 | 6/8 | **11/13** | V4 · 33.5 s |
 
-**More crops alone did not help.** Six fixed crops tied the baseline at 8/13. With two motion crops and the same two [automatically generated prompts](../README.md#how-the-two-prompts-work), increasing the crop weight from 50% to 75% moved Q11 into the hallway. The original wording also found the bend at 75%. The comparison supports using local evidence for Q11. Crop placement, prompt wording and weight all changed between the grid and the final method, so we cannot attribute the entire gain to placement.
+**Why we kept motion crops.** The six-crop grid with the original query and equal weights tied the baseline at 8/13. With two motion crops and the same two [automatically generated prompts](../README.md#how-the-two-prompts-work), increasing the crop weight from 50% to 75% moved Q11 into the hallway. The original wording also found the bend at 75%. The comparison supports using local evidence for Q11. Crop placement, prompt wording and weight all changed between the grid and the final method, so we cannot attribute the entire gain to placement.
 
 **Where motion crops can fail.** Camera movement can dominate both regions. A small object that stays still gives no motion cue once it blends into the background. Q07 illustrates the risk of trusting a correct timestamp as proof of localization.
 
@@ -107,7 +154,7 @@ Could a cheaper index still capture the best frame? We rebuilt the **Stage 2 mot
 
 **The net difference was one question.** At 1 fps we gained Q06 (the bag is visible at both rates) and lost Q10 and Q11. Q10 moved from 9 s to 52 s, and Q11 switched from the bend at 33.5 s in V4 to the waiting room at 5 s in V1. One question on this development set is too little evidence to claim a general accuracy advantage. We kept **2 fps** for the half-second sampling interval, which can preserve brief transitions. [All 13 results](../results/stage2/sampling/comparison.csv) · [Action frames at both rates](../results/stage2/sampling/actions.jpg)
 
-### Q13 · Sampling and ranking
+### Q13 sampling and ranking
 
 > Find a person in a blue shirt getting up from the chair behind the snack table.
 
@@ -130,6 +177,7 @@ do
 done
 python compare_stage2.py --videos "$VIDEOS" --baseline index/recheck/full-answers.json --answers index/recheck/motion-answers.json --out index/recheck
 python stage2_controls.py --index index/recheck/motion --out index/recheck/controls.csv
+python stage2_sweep.py --grid index/recheck/grid --motion index/recheck/motion --out index/recheck/sweep.csv
 python -m unittest -v test_regions
 ```
 

@@ -2,11 +2,13 @@
 
 Search silent MP4s by text. Build the index once and query it in a separate process. The current checkpoint searches four videos for 13 moments.
 
-[Stage 2 notes](NOTES.md) · [Answers](answers.json) · [Contact sheet](contact_sheet.png) · [Detailed experiment](docs/STAGE2.md) · [Agent log](AGENT_LOG.md) · [Changelog](CHANGELOG.md)
+[Stage 2 notes](NOTES.md) · [Answers](answers.json) · [Contact sheet](contact_sheet.png) · [What we tried and learned](docs/STAGE2.md#experiment-results-and-lessons) · [Agent log](AGENT_LOG.md) · [Changelog](CHANGELOG.md)
 
 ## Stage 2 results
 
 On the same four videos and 13 questions, Stage 1 matched **8/13** of our fixed development windows. Six fixed crops also matched **8/13**. Two crops around movement with revised prompts and weights matched **11/13**. Counting both disputed cases (Q06 and Q12) or neither gives a [visual range of 10–12/13](docs/STAGE2.md#regressions-and-ambiguous-matches).
+
+Adding six fixed crops to the two motion crops also scored **11/13**. It recovered the backpack (Q06) but lost the waiting room (Q01). We kept the smaller index. [Compare the 16 crop settings](docs/STAGE2.md#does-adding-six-more-crops-help)
 
 We kept [2 fps](docs/STAGE2.md#why-we-kept-2-fps) for half-second coverage of brief actions. The difference from 1 fps was one question. For Q13, 2 fps captured the rise from the chair, but that frame ranked fifth.
 

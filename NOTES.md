@@ -19,6 +19,8 @@ We suspected that shrinking the whole frame to 224 pixels across hid the hands a
 | [Six fixed crops](results/stage2/equal-weight.json) | 3/5 | 5/8 | 8/13 |
 | [Two motion crops and scene context](answers.json) | 5/5 | 6/8 | **11/13** |
 
+**What we ruled out.** Changing only the scene prompt reduced the count to 5/13. With two motion crops, an even split between scene and detail scored 8/13. Giving detail 75% found the bend and raised the total to 11/13. Adding six fixed crops still scored 11/13, trading Q01 for Q06. Averaging the two groups’ best scores dropped to 8/13. We kept two crops and the full scene. [All experiments, failures and lessons](docs/STAGE2.md#experiment-results-and-lessons)
+
 **We report 11/13 with [unchanged labels](evaluation/stage2.json).** Q06 falls outside its window and Q12 falls inside. Varying only those two judgments gives **10–12/13**. Rejecting both gives 10, accepting either one gives 11, and accepting both gives 12. We chose prompts and weights on the same four clips, so these are development results.
 
 **Cost and limits.** At 2 fps, the index grew from 0.99 to 2.97 MB and build time from 15.7 to 33.7 s. [Median warm search](docs/STAGE2.md#cost) rose from 8.4 to 17.3 ms across 390 queries per method. Motion crops assume a mostly stationary camera and can overlook small objects that stay still.
