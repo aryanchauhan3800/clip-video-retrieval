@@ -4,9 +4,10 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageOps
 
 from main import read_queries
+from markers import font, load_markers, marked
 from retrieval import decoded_frames, videos_in
 
 
@@ -30,16 +31,6 @@ def fetch_frames(folder, answers):
     return frames
 
 
-def font(size, bold=False):
-    for family in (("DejaVuSans-Bold.ttf", "Arial Bold.ttf") if bold
-                   else ("DejaVuSans.ttf", "Arial.ttf")):
-        try:
-            return ImageFont.truetype(family, size)
-        except OSError:
-            continue
-    return ImageFont.load_default(size=size)
-
-
 def wrap(text, face, width):
     lines = [""]
     for word in text.split():
@@ -51,9 +42,10 @@ def wrap(text, face, width):
     return "\n".join(lines)
 
 
-def render(folder, queries, answers):
+def render(folder, queries, answers, locations=None):
     if [q["id"] for q in queries] != [a["id"] for a in answers]:
         raise ValueError("Query IDs must match answer IDs in order")
+    records = load_markers(locations, queries, answers)
     frames = fetch_frames(folder, answers)
     ink, accent, muted = "#132c38", "#026d66", "#495f6d"
     height = 120 + 428 * len(answers)
@@ -61,7 +53,8 @@ def render(folder, queries, answers):
     draw = ImageDraw.Draw(canvas)
     draw.rectangle((0, 0, 1120, 88), fill=ink)
     draw.text((26, 20), "Video search", font=font(36, True), fill="white")
-    draw.text((1090, 44), "TOP FRAME PER QUERY", font=font(18, True),
+    draw.text((1090, 44), "ESTIMATED LOCATIONS" if locations else "TOP FRAME PER QUERY",
+              font=font(18, True),
               anchor="rm", fill="#bdeee4")
     body = font(24)
     for i, (q, answer) in enumerate(zip(queries, answers)):
@@ -69,7 +62,7 @@ def render(folder, queries, answers):
         found = answer["status"] == "FOUND"
         if found:
             video, t = answer["video_id"], answer["time_s"]
-            canvas.paste(frames[video, t], (392, y))
+            canvas.paste(marked(frames[video, t], records[i]), (392, y))
             label = f"{video}   /   {t:g} s"
         else:
             label = "NOT_FOUND"
@@ -94,8 +87,9 @@ if __name__ == "__main__":
     parser.add_argument("--queries", type=Path, default=Path("queries.json"))
     parser.add_argument("--answers", type=Path, default=Path("answers.json"))
     parser.add_argument("--out", type=Path, default=Path("contact_sheet.png"))
+    parser.add_argument("--locations", type=Path, help="Add visual markers from localize.py")
     args = parser.parse_args()
     answers = json.loads(args.answers.read_text(encoding="utf-8"))
-    sheet = render(args.videos, read_queries(args.queries), answers)
+    sheet = render(args.videos, read_queries(args.queries), answers, args.locations)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     sheet.save(args.out, quality=94)

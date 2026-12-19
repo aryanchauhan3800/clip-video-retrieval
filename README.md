@@ -8,6 +8,8 @@ Search silent MP4s by text. Build the index once and query it in a separate proc
 
 The verifier rejected the four requests we marked absent and retained all 16 present requests. Thirteen returned frames matched our time windows. Including correct rejections, the total rose from **13/20 to 17/20**. Seven questions informed calibration. The remaining 13 improved from 8 to 10 correct. These are local review labels on familiar footage.
 
+The [contact sheet](contact_sheet.png) and the right side of each comparison show estimated locations. Teal outlines mark the subject. Amber marks context only. For Q19 the table is visible while the handoff is missing. The left side keeps the raw frame. [Locations and detection scores](results/stage3/locations.json)
+
 | Before and after | What to inspect |
 |---|---|
 | [Q01–04](results/stage3/Q01-Q04.jpg) | Waiting room, coach, cyclist and pink bench |
@@ -48,7 +50,8 @@ VIDEOS=../videos
 
 python main.py index --videos "$VIDEOS" --out index
 python main.py search --index index --queries queries.json --out answers.json
-python contact_sheet.py --videos "$VIDEOS"
+python localize.py --index index
+python contact_sheet.py --videos "$VIDEOS" --locations results/stage3/locations.json
 python -m unittest -v
 ```
 
@@ -64,11 +67,19 @@ python main.py search --no-rejection --index index --queries queries.json --out 
 diff results/stage3/baseline/answers.json index/before.json
 python main.py search --index index --queries queries.json --out answers.json --benchmark-runs 1 2> results/stage3/search.json
 python evaluate_stage3.py
-python contact_sheet.py --videos "$VIDEOS"
-python compare_stage3.py --videos "$VIDEOS" --gallery index/review.html
+python localize.py --index index
+python contact_sheet.py --videos "$VIDEOS" --locations results/stage3/locations.json
+python compare_stage3.py --videos "$VIDEOS" --locations results/stage3/locations.json --gallery index/review.html
 ```
 
-The optional HTML gallery embeds frames for offline zoom. Keep it local. For the seven calibration queries, `--exhaustive` records evidence for all five candidates even after one passes. The [saved calibration trace](results/stage3/calibration.json) supplies the removal tests in the evaluation report. Search has no dependency on this file.
+The optional HTML gallery embeds frames for offline zoom. **Hide boxes** reveals the original image, and a second click on the enlarged image zooms toward its marker. Keep the gallery local.
+
+### How the boxes are generated
+
+After search, [localize.py](localize.py) runs Grounding DINO again on the exact saved preview using the target clause. It scores detections on the subject words within the full caption. This can distinguish a camouflage backpack from other bags or favor a person whose box contains the requested shirt. A grouped request can show several separate boxes. When a subject has no proposal above the display threshold, a visible nearby object may be marked as context only. Rejected requests receive no box. Locations are estimates and can be wrong. They do not establish motion or identify the pixels that caused the ranking.
+
+This optional step uses the cached index and keeps the search JSON schema, scores, latency measurement and timestamps unchanged. Omit the localization command and both `--locations` flags to render plain frames.
+ For the seven calibration queries, `--exhaustive` records evidence for all five candidates even after one passes. The [saved calibration trace](results/stage3/calibration.json) supplies the removal tests in the evaluation report. Search has no dependency on this file.
 
 ## Input and output
 

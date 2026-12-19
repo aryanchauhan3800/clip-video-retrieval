@@ -16,39 +16,66 @@ article[data-state=rejected] header span,.no strong{color:#a23c16}
 .open,.no{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;background:#0d222c;padding:0;border:none;overflow:hidden;width:100%;border-radius:5px}
 .no{background:#f9eee6;flex-direction:column;gap:10px;text-align:center;padding:10px}.no strong{font-size:clamp(20px,2vw,32px)}
 .open img{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.open,#photo{position:relative}.location{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;object-fit:contain}
+.without-boxes .location,.location[hidden]{display:none}.box-toggle{border-color:#00695f;white-space:nowrap}
+#photo{height:100%;width:100%}#photo.zoom{cursor:zoom-out}#photo.zoom #large{cursor:zoom-out}
+.legend{font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.key{display:inline-flex;align-items:center;gap:6px}.key:before{content:"";border:1px solid #092935;background:#42ffda;width:14px;height:10px;border-radius:2px}
+.key.context:before{background:#ffbe57}
 dialog{border:0;padding:0;background:#102732;color:#fff;border-radius:10px;width:96vw;max-width:none;max-height:96vh}
 dialog::backdrop{background:#071218db}dialog header{padding:10px 14px}dialog button{color:#102732;flex:none}
 #viewport{overflow:auto;height:calc(92vh - 84px)}#large{width:100%;height:100%;object-fit:contain;cursor:zoom-in;display:block}
-#large.zoom{width:auto;height:auto;min-width:100%;cursor:zoom-out}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:760px){body{padding:16px 9px}.pair{grid-template-columns:1fr;gap:6px}header{flex-wrap:wrap}article{padding:13px}nav{gap:5px}button,output{font-size:13px;padding:6px 8px}}
 </style></head><body>
 <h1>Stage 2 and Stage 3 video results</h1>
-<p>Compare the original match with the verified answer. Select a frame to enlarge it, then click again to zoom. Use the arrow keys to step through frames.</p>
-<nav aria-label="Results"><button data-filter="all" aria-pressed="true">All</button><button data-filter="rejected">Rejected</button><button data-filter="changed">Different frame</button><button data-filter="same">Same frame</button><button data-filter="miss">Outside window</button><output></output></nav>
+<p>Select a frame to enlarge it. Click again to zoom in on the marked object. Use the arrow keys to step through frames.</p>
+<p class="legend"><span class="key">Estimated object</span><span class="key context">Context only</span>Boxes are added after search. They do not verify the action.</p>
+<nav aria-label="Results"><button data-filter="all" aria-pressed="true">All</button><button data-filter="rejected">Rejected</button><button data-filter="changed">Different frame</button><button data-filter="same">Same frame</button><button data-filter="miss">Outside window</button><button class="box-toggle" aria-pressed="true">Hide boxes</button><output></output></nav>
 <main><!--CARDS--></main>
 <footer><p>Review windows are local judgments. A frame outside a window may still be visually plausible. A score ranks frames within one query.</p>
 <details><summary>Frame credits</summary><pre><!--CREDIT--></pre></details></footer>
-<dialog><header><b id="info"></b><button id="prev" aria-label="Previous frame">←</button><button id="next" aria-label="Next frame">→</button><button id="close">Close</button></header>
-<div id="viewport"><img id="large" alt=""></div></dialog>
+<dialog><header><b id="info"></b><button class="box-toggle" aria-pressed="true">Hide boxes</button><button id="prev" aria-label="Previous frame">←</button><button id="next" aria-label="Next frame">→</button><button id="close">Close</button></header>
+<div id="viewport"><div id="photo"><img id="large" alt=""><img class="location" id="marker" alt="" hidden></div></div></dialog>
 <script>
 const imgs=/*IMAGES*/{};
 const all=s=>[...document.querySelectorAll(s)],pick=s=>document.querySelector(s),dialog=pick("dialog"),large=pick("#large");
 let current=0;
 all("img[data-ref]").forEach(img=>img.src="data:image/jpeg;base64,"+imgs[img.dataset.ref]);
-const visible=()=>all("article:not([hidden]) .open img");
+const visible=()=>all("article:not([hidden]) img[data-ref]");
+const layer=pick("#marker"),photo=pick("#photo"),viewport=pick("#viewport");
+function boxMode(enabled){
+ document.body.classList.toggle("without-boxes",!enabled);
+ all(".box-toggle").forEach(b=>{b.textContent=enabled?"Hide boxes":"Show boxes";b.setAttribute("aria-pressed",String(enabled))});
+}
+all(".box-toggle").forEach(btn=>btn.onclick=()=>boxMode(document.body.classList.contains("without-boxes")));
+if(!pick("article .location"))all(".box-toggle,.legend").forEach(b=>b.style.display="none");
+function resetZoom(){photo.classList.remove("zoom");photo.removeAttribute("style");viewport.scrollTo(0,0)}
 function show(i){
  const items=visible();current=(i+items.length)%items.length;
- const img=items[current];large.src=img.src;large.alt=img.alt;large.classList.remove("zoom");
+ const img=items[current];large.src=img.src;large.alt=img.alt;resetZoom();
+ const mark=img.parentElement.querySelector(".location");
+ layer.hidden=!mark;pick("dialog .box-toggle").hidden=!mark;
+ if(mark){layer.src=mark.src;layer.alt=mark.alt;layer.dataset.x=mark.dataset.x;layer.dataset.y=mark.dataset.y}
+ else{layer.removeAttribute("src");layer.alt=""}
  pick("#viewport").scrollTo(0,0);pick("#info").textContent=img.alt+"   ·   "+img.closest("article").querySelector("h2").textContent;
  if(!dialog.open)dialog.showModal();
 }
 all(".open").forEach(btn=>btn.onclick=()=>show(visible().indexOf(btn.querySelector("img"))));
-large.onclick=()=>large.classList.toggle("zoom");
+large.onclick=()=>{
+ if(photo.classList.contains("zoom")){resetZoom();return}
+ if(!large.naturalWidth)return;
+ const scale=Math.max(1,2*viewport.clientWidth/large.naturalWidth);
+ photo.classList.add("zoom");photo.style.width=large.naturalWidth*scale+"px";photo.style.height=large.naturalHeight*scale+"px";
+ const focus=!layer.hidden&&!document.body.classList.contains("without-boxes");
+ const x=focus?Number(layer.dataset.x):.5,y=focus?Number(layer.dataset.y):.5;
+ viewport.scrollTo(photo.offsetWidth*x-viewport.clientWidth/2,photo.offsetHeight*y-viewport.clientHeight/2);
+};
 pick("#close").onclick=()=>dialog.close();pick("#next").onclick=()=>show(current+1);pick("#prev").onclick=()=>show(current-1);
 document.addEventListener("keydown",e=>{if(!dialog.open)return;if(e.key==="ArrowLeft")show(current-1);if(e.key==="ArrowRight")show(current+1)});
-all("nav button").forEach(btn=>btn.onclick=()=>{
+all("nav [data-filter]").forEach(btn=>btn.onclick=()=>{
  const f=btn.dataset.filter;
- all("nav button").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
+ all("nav [data-filter]").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
  all("article").forEach(a=>a.hidden=!(f==="all"||a.dataset.state===f||(f==="miss"&&a.dataset.review==="outside window")));
  pick("output").textContent=all("article:not([hidden])").length+" of "+all("article").length+" queries";window.scrollTo(0,0);
 });

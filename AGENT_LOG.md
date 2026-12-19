@@ -8,6 +8,7 @@
 | Test a cutoff and a standardized peak. | The two controls rejected 11 and 10 of the 11 evaluation positives. A gym scene scored above an actual outdoor cyclist. | Compare subject evidence independently of the scene. |
 | Verify small objects and their colors. | The detector scored the white coach at 0.883 for school bus, with zero bright yellow pixels in its top box. The small red hydrant was the second box. | Check the color within each qualifying box and keep multiple box proposals. |
 | Review all 20 predictions without using IDs. | A separate process received only runtime code, cached models, the renamed index and reversed queries with new IDs. All 20 results matched after mapping back. | Keep the general rule. Record the slower search and the unresolved Q13 and Q19 timing errors. |
+| Point out the target in the returned frames. | Ranking the Q13 boxes by the word “person” alone selected the chair. The blue shirt cue moved the box to the standing person. Reviewed all 16 overlays and verified that all four rejections are unmarked. | Keep localization separate from search and mark the Q19 table as context only. |
 
 ## Stage 2
 

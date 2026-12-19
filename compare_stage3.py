@@ -11,6 +11,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageOps
 
 from contact_sheet import font, wrap
+from markers import load_markers, marked, marker
 from retrieval import decoded_frames, videos_in
 
 
@@ -59,7 +60,7 @@ def sheet(rows, frames):
     for x, title, color in [(30, "Stage 2   /   Best match", "white"),
                             (730, "Stage 3   /   After verification", "#9fe4d1")]:
         draw.text((x, 37), title, font=font(30, True), fill=color, anchor="lm")
-    for i, (q, a, b, check, _) in enumerate(rows):
+    for i, (q, a, b, check, _, location) in enumerate(rows):
         y = 90 + i*h
         draw.text((30, y), str(q["id"]), font=font(25, True), fill=teal)
         draw.multiline_text((113, y), wrap(q["text"], font(23), w-145),
@@ -68,7 +69,8 @@ def sheet(rows, frames):
             if answer["status"] == "FOUND":
                 key = (answer["video_id"], answer["time_s"])
                 with Image.open(io.BytesIO(frames[key])) as frame:
-                    im.paste(ImageOps.pad(frame, (680, 383)), (x, y+58))
+                    view = ImageOps.pad(frame, (680, 383))
+                    im.paste(marked(view, location if answer is b else None), (x, y+58))
                 draw.text((x, y+452), stamp(answer), font=font(24, True), fill=ink)
                 draw.text((x+678, y+466), f"Score  {answer['score']:.4f}", font=font(21),
                           fill=muted, anchor="rm")
@@ -90,7 +92,7 @@ def gallery(rows, frames, dest):
     images = {f"f{i}": base64.b64encode(value).decode() for i, value in enumerate(frames.values())}
     refs = {key: f"f{i}" for i, key in enumerate(frames)}
     cards = []
-    for q, a, b, check, review in rows:
+    for q, a, b, check, review, location in rows:
         name, counts = evidence(check)
         rejected = b["status"] == "NOT_FOUND"
         category = "rejected" if rejected else "changed" if a != b else "same"
@@ -101,9 +103,25 @@ def gallery(rows, frames, dest):
             if result["status"] == "FOUND":
                 ref = refs[result["video_id"], result["time_s"]]
                 meta = escape(f"{stage}    /    {stamp(result)}")
+                overlay = ""
+                if result is b and location and location["boxes"]:
+                    with Image.open(io.BytesIO(frames[result["video_id"], result["time_s"]])) as source:
+                        layer = marker(location, source.size)
+                    buffer = io.BytesIO()
+                    layer.save(buffer, format="PNG", optimize=True)
+                    data = base64.b64encode(buffer.getvalue()).decode()
+                    left, top, right, bottom = location["boxes"][0]["box"]
+                    width, height = location["size"]
+                    fx = (left+right)/(2*width)
+                    fy = (top+bottom)/(2*height)
+                    desc = escape(location["label"])
+                    if location["kind"] == "context":
+                        desc += " (context only)"
+                    overlay = (f'<img class="location" src="data:image/png;base64,{data}" '
+                               f'data-x="{fx}" data-y="{fy}" alt="Estimated location of {desc}">')
                 body.append(f'<section><h3>{meta}<small>{result["score"]:.4f}</small></h3>'
                             f'<button class="open" aria-label="Enlarge {meta}"><img data-ref="{ref}" '
-                            f'loading="lazy" alt="{meta}"></button></section>')
+                            f'loading="lazy" alt="{meta}">{overlay}</button></section>')
             else:
                 body.append(f'<section><h3>{stage}</h3><div class="no"><strong>NOT_FOUND</strong>'
                             f'<span>{escape(name)}</span><span>{escape(counts)}</span></div></section>')
@@ -122,6 +140,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--videos", type=Path, required=True)
     parser.add_argument("--gallery", type=Path)
+    parser.add_argument("--locations", type=Path, help="Optional output from localize.py")
     args = parser.parse_args()
     root = Path("results/stage3")
     before = json.loads((root/"baseline/answers.json").read_text())
@@ -129,8 +148,9 @@ def main():
     checks = json.loads((root/"search.json").read_text())["checks"]
     queries = json.loads(Path("queries.json").read_text())
     reviews = list(csv.DictReader((root/"comparison.csv").read_text().splitlines()))
-    rows = list(zip(queries, before, after, checks, reviews, strict=True))
-    if any(len({d["id"] for d in group}) != 1 for group in rows):
+    locations = load_markers(args.locations, queries, after)
+    rows = list(zip(queries, before, after, checks, reviews, locations, strict=True))
+    if any(len({d["id"] for d in group[:5]}) != 1 for group in rows):
         raise ValueError("Inconsistent query order")
     frames = frames_for(args.videos, before + after)
     for i in range(0, len(rows), 4):

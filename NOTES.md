@@ -4,6 +4,8 @@ Stage 2 returned a frame for every request. On four videos, our review found **1
 
 [Before](results/stage3/baseline/answers.json) · [After](answers.json) · [Every judgment](results/stage3/comparison.csv) · [Paired images](README.md#stage-3-results)
 
+**Reading the images.** Teal boxes show estimated subject locations from a separate pass after retrieval. On Q13 the person is visible, but the rise has already ended. The amber Q19 box marks only the snack table. The [location estimates](results/stage3/locations.json) do not affect scores or time windows.
+
 ## What changed
 
 A gym scene scored 0.339 for a cyclist, higher than the genuine cyclist at 0.322. A single cutoff that keeps the real rider also keeps the false one. We kept the Stage 2 ranker and checked up to five candidates in order. We return the first passing frame or just the ID and `NOT_FOUND`.
