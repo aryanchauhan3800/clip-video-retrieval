@@ -32,9 +32,27 @@ The winning Q11 crop covers the bent torso, hands and floor bag. The bun and sho
 
 ## Regressions and ambiguous matches
 
-- **Earlier questions.** Adding the hallway displaced Q01 from V1 to V4 even before the code changed. Fixed crops also sent Q04 to gym seating. The final method recovered both and retained the other three hits. Q03 still places the rider near the edge at 37.5 s. The middle of the crossing is easier to see at 34.5 s. We kept the model's timestamp.
-- **Small objects.** Q06 moved from 3.5 to 14.5 s, half a second before the next window. The backpack is visible. We left the miss in the count. For Q07 the hydrant is on the left, while the winning crop covers cars on the right. Correct frame retrieval alone cannot demonstrate object localization.
-- **Interactions.** Q10 now shows the red top left of the chairs at 9 s. Q12 at 53.5 s is a borderline hit. The arm is extended, but the gesture is ambiguous. Q13 at 44 s shows someone already standing. The actual rise is around 9–10 s. A follow-up test could compare seated and standing evidence on either side of the candidate frame.
+The final method recovered Q01 and Q04 and retained the other three earlier hits. Q06 was the only baseline hit that became a miss under our [fixed time windows](../evaluation/stage2.json). The table separates that automatic check from what we saw in the footage. Each time in the second column is the actual top result. The linked frames are for inspection only. [Image credits](../CREDIT.txt)
+
+| Query | Returned frame | Window | Visual review |
+|---|---|---|---|
+| Q01 | V1 · 39.5 s | Hit | **Clear.** Several rows of benches are visible. Adding V4 had drawn the baseline to a hallway with lockers. |
+| Q02 | V2 · 20 s | Hit | **Clear.** A large white coach crosses the near lane of the parking lot. |
+| [Q03](../results/stage2/review/q03-cycle.jpg) | V2 · 37.5 s | Hit | **Late but plausible.** The rider has just emerged from behind the red SUV near the right edge and is out of view by 38.5 s. The bicycle is still visible at 37.5 s, but the position between parked cars is much clearer at 34.5 s. |
+| [Q04](../results/stage2/review/q04-bench.jpg) | V1 · 40.5 s | Hit | **Valid.** One person is seated on the pink bench beside the window. At 59 s a second person sits closer to the window. Either frame satisfies the request. Fixed crops had selected gym seating. |
+| Q05 | V2 · 49 s | Hit | **Depends on the meaning of “gone.”** The pedestrian walks left after the foreground crossings. A bus remains visible on the distant road. A strict requirement that no bus be visible anywhere would exclude this frame. |
+| [Q06](../results/stage2/review/q06-backpack.jpg) | V1 · 14.5 s | Miss | **Visually correct.** A passerby briefly obscures the backpack. At 14.5 s its camouflage pattern and the black bench are clear again. We resumed counting at 15 s, half a second too late. The baseline at 3.5 s also shows the bag. |
+| Q07 | V2 · 42 s | Hit | **Right frame, weak evidence of localization.** The hydrant is visible on the left. The highest-scoring crop covers cars on the right. |
+| Q08 | V3 · 53.5 s | Hit | **Clear.** Silver dispensers sit on the table beside the bleachers. The query only asks for the objects. |
+| [Q09](../results/stage2/review/q09-table.png) | V4 · 52 s | Hit | **Valid across many frames.** Orange packets sit at the near end of the table by the lockers. Both 48 s and 52 s work. A whole-minute window cannot tell us whether the packets drove the match. |
+| Q10 | V3 · 9 s | Hit | **Clear.** The person in red stands on the wooden floor to the left of the leftmost chair. |
+| [Q11](../results/stage2/q11-sequence.jpg) | V4 · 33.5 s | Hit | **Bend confirmed.** The person bends over the floor bag. Nearby frames make the bun and green shoes easier to verify. |
+| [Q12](../results/stage2/review/q12-reach.jpg) | V3 · 53.5 s | Hit | **Borderline.** The person in light blue extends an arm beside the drinks. It could be a gesture past the table. A clearer reach toward the items occurs at 43 s. |
+| [Q13](../results/stage2/review/q13-rise.jpg) | V4 · 44 s | Miss | **Wrong action.** The person in blue is already standing. The sequence shows them seated at 8.5 s, rising at 9.5 s and upright at 10.5 s. |
+
+**How the judgment affects the count.** We report **11/13** using the same windows for every method. Accepting Q06 on visual review alone would give 12/13 if Q03 and Q12 both count. Requiring a clearer reach for Q12 would bring that count back to 11/13. These are examples of how a reviewer might score the same frames. We kept all predictions and labels unchanged.
+
+For a follow-up test on Q13, compare evidence for sitting just before each candidate with evidence for standing just after it. A frame in the middle of prolonged standing should score lower than the transition.
 
 ## Cost
 
