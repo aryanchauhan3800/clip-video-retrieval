@@ -2,5 +2,8 @@ av==19.0.2
 numpy==2.5.5
 Pillow==13.0.0
 torch==2.15.0
+# Model assets loaded by transformers from Hugging Face Hub, separate from pip
+# openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268
+# IDEA-Research/grounding-dino-tiny@a2bb814dd30d776dcf7e30523b00659f4f141c71
 transformers==4.57.6
 nltk==3.9.2

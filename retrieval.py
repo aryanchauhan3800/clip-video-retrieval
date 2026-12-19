@@ -84,8 +84,14 @@ class Encoder:
                 "mps" if torch.backends.mps.is_available() else "cpu"
             )
         self.device = device
-        self.processor = CLIPProcessor.from_pretrained(MODEL, revision=REVISION, use_fast=False)
-        self.model = CLIPModel.from_pretrained(MODEL, revision=REVISION).eval().to(device)
+        try:
+            self.processor = CLIPProcessor.from_pretrained(MODEL, revision=REVISION, use_fast=False)
+            self.model = CLIPModel.from_pretrained(MODEL, revision=REVISION).eval().to(device)
+        except (OSError, ValueError) as exc:
+            raise RuntimeError(
+                f"Unable to load {MODEL}@{REVISION}. Check network access or cache "
+                "the pinned processor and weights before running offline."
+            ) from exc
 
     def _encode(self, method, inputs):
         import torch

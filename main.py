@@ -3,6 +3,7 @@ import argparse
 import json
 import sys
 from collections import Counter
+from dataclasses import asdict
 from pathlib import Path
 from statistics import median
 from time import perf_counter
@@ -64,6 +65,8 @@ def main():
                        help="Drop the time condition for supported before/after queries")
     modes.add_argument("--no-rejection", dest="mode", action="store_const", const="temporal",
                        help="Reproduce Stage 2, always returning a frame")
+    modes.add_argument("--original-verifier", dest="mode", action="store_const", const="original",
+                       help="Run the earlier five-box Stage 3 policy for comparison")
     find.set_defaults(mode="verified")
     find.add_argument("--exhaustive", action="store_true",
                       help="Record box evidence on all five candidates for offline experiments")
@@ -94,11 +97,11 @@ def main():
         encoder = Encoder(args.device)
         trace = []
         verifier = None
-        if args.mode == "verified":
-            from verification import Verifier
+        if args.mode in {"verified", "original"}:
+            from verification import ORIGINAL, Rule, Verifier
             if index.previews is None:
                 parser.error("Rebuild the index for Stage 3 or use --no-rejection.")
-            verifier = Verifier(encoder.device)
+            verifier = Verifier(encoder.device, ORIGINAL if args.mode == "original" else Rule())
         answers, times = search(index, queries, encoder, args.mode, trace, verifier, args.exhaustive)
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(answers, indent=2, allow_nan=False) + "\n", encoding="utf-8")
@@ -107,7 +110,7 @@ def main():
                      first_pass_ms=[round(t, 3) for t in times])
         if verifier is not None:
             from grounding import DETECTOR, WEIGHTS
-            stats.update(detector=DETECTOR, detector_revision=WEIGHTS,
+            stats.update(rule=asdict(verifier.rule), detector=DETECTOR, detector_revision=WEIGHTS,
                          detector_device=verifier.detector.device, exhaustive=args.exhaustive,
                          checks=[item for item in trace if "candidates" in item])
         warm = []
@@ -119,6 +122,7 @@ def main():
             per_query = [round(median(warm[i::len(queries)]), 3) for i in range(len(queries))]
             stats.update(warm_queries=len(warm), median_ms=round(median(warm), 3),
                          mean_ms=round(sum(warm) / len(warm), 3),
+                         p95_ms=round(sorted(warm)[len(warm)-1-len(warm)//20], 3),
                          median_ms_in_query_order=per_query)
     stats["views"] = ("motion" if index.boxes is not None else
                       "grid" if index.tiles is not None else "full")

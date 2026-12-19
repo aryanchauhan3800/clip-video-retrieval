@@ -96,3 +96,57 @@ class ReviewTests(unittest.TestCase):
         score = metrics([present, present, {"video": None}], [wrong_time, missing, missing])
         self.assertEqual(score, dict(positive=2, absent=1, rejected_false=1,
                                      rejected_real=1, timed_hits=0, correct=1))
+
+
+class BudgetTests(unittest.TestCase):
+    @staticmethod
+    def frame(gap=.03, prominence=0.):
+        return dict(gap=gap, prominence=prominence, neighbor_supported=True)
+
+    def test_routes_use_evidence(self):
+        from verification import Rule, route
+        self.assertEqual(route(self.frame(.01), (), Rule()), "pass")
+        self.assertEqual(route(self.frame(.03, 2.), (), Rule()), "pass")
+        self.assertEqual(route(self.frame(.03, 2.), ("yellow",), Rule()), "verify")
+        self.assertEqual(route(self.frame(.03, 1.), (), Rule()), "verify")
+        self.assertEqual(route(self.frame(.08, 3.), (), Rule()), "subject too far from peak")
+        self.assertEqual(route(dict(self.frame(.01), neighbor_supported=False),
+                               (), Rule()), "isolated action")
+
+    def test_remaining_cheap_checks_still_run(self):
+        from verification import Rule, shortlist
+        detect = Mock(return_value=[])
+        rows = [self.frame()]*3 + [self.frame(.01)]
+        winner, trace = shortlist(rows, (), Rule(), detect)
+        self.assertEqual(winner, 3)
+        self.assertEqual(detect.call_count, 2)
+        self.assertEqual(trace[2]["reason"], "verification budget reached")
+
+    def test_diagnostic_does_not_change_decision(self):
+        from verification import Rule, ORIGINAL, shortlist
+        detect = lambda i: [] if i < 2 else [dict(confidence=.9, color_share=.3)]
+        rows = [self.frame()]*5
+        for collect in (False, True):
+            winner, trace = shortlist(rows, ("red",), Rule(), detect, collect)
+            self.assertIsNone(winner)
+            self.assertEqual(sum(c["checked"] for c in trace), 2)
+            self.assertEqual(bool(trace[2]["boxes"]), collect)
+        self.assertEqual(shortlist(rows, ("red",), ORIGINAL, detect)[0], 2)
+
+    def test_absent_weights_are_an_error(self):
+        import sys
+        from grounding import DETECTOR, WEIGHTS, Grounder
+        stub = Mock()
+        stub.AutoProcessor.from_pretrained.side_effect = OSError("offline")
+        with patch.dict(sys.modules, {"transformers": stub, "torch": Mock()}):
+            with self.assertRaisesRegex(RuntimeError, DETECTOR + "@" + WEIGHTS):
+                Grounder("cuda")
+
+    def test_constant_curve_needs_no_division(self):
+        engine = Verifier.__new__(Verifier)
+        engine.tagger = Mock()
+        engine.tagger.tag.return_value = [("flag", "NN")]
+        index = Index(np.array(["other"]*3), np.arange(3), np.ones((3, 2)), 1)
+        trace = []
+        engine.search(index, {"id": 777, "text": "flag"}, ColorEncoder(), trace)
+        self.assertEqual(trace[0]["z"], 0.)

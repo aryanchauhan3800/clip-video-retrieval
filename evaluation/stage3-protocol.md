@@ -55,3 +55,23 @@ both directions. Freeze the selected implementation before searching the new
 ten. Run the original and the selected verifier on them once each, with the
 same saved index. Keep every prediction, including failures. Use the same
 scoring definition for the new set and report it separately from the official 20.
+
+### Frozen speed choices
+
+On the seven calibration questions the original verifier used 13 detector calls.
+A limit of one or two preserved the decisions. We chose two to give a second
+candidate a chance if the first has a bad box. Keep five inexpensive CLIP
+candidates available. Reject a candidate beyond a 0.06 subject gap, just
+inside the weakest indoor cyclist gap. For uncolored targets within 0.04,
+also accept a supported candidate at least 1.75 standard deviations above
+the eligible mean. This rounds down the lowest genuine calibration peak
+(1.76). Keep the original 0.02 shortcut. Named subject colors still require
+a box. A change of the noun template from photo to video admitted the
+indoor cyclist, so keep photo. The bare noun also separated these seven.
+
+Use 512-pixel detector inputs for search. The seven answers survived the
+change, including the hydrant. Over 35 paired previews the per-call medians
+were 536 ms at 512 and 1,016 ms at 768. This is a small, ordered test on a
+busy machine. The complete selected policy needed four calls. The tighter
+budget and lower resolution can both miss objects. The 768-pixel previews
+remain available for display. No threshold updates after this freeze.

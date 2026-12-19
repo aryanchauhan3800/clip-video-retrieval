@@ -109,9 +109,15 @@ class Grounder:
         self.device = "cuda" if device == "cuda" else "cpu"
         if self.device == "cpu":
             torch.set_num_threads(min(torch.get_num_threads(), 4))
-        self.processor = AutoProcessor.from_pretrained(DETECTOR, revision=WEIGHTS, use_fast=False)
-        self.model = AutoModelForZeroShotObjectDetection.from_pretrained(
-            DETECTOR, revision=WEIGHTS).eval().to(self.device)
+        try:
+            self.processor = AutoProcessor.from_pretrained(DETECTOR, revision=WEIGHTS, use_fast=False)
+            self.model = AutoModelForZeroShotObjectDetection.from_pretrained(
+                DETECTOR, revision=WEIGHTS).eval().to(self.device)
+        except (OSError, ValueError) as exc:
+            raise RuntimeError(
+                f"Unable to load {DETECTOR}@{WEIGHTS}. Check network access or cache "
+                "the pinned processor and weights before running offline."
+            ) from exc
 
     def boxes(self, image, subject):
         import torch
