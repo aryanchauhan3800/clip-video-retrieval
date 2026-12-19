@@ -1,0 +1,18 @@
+{
+  "first_candidate": {
+    "positive": 5,
+    "absent": 5,
+    "rejected_false": 0,
+    "rejected_real": 0,
+    "timed_hits": 5,
+    "correct": 5
+  },
+  "verified": {
+    "positive": 5,
+    "absent": 5,
+    "rejected_false": 5,
+    "rejected_real": 0,
+    "timed_hits": 5,
+    "correct": 10
+  }
+}

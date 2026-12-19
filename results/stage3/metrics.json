@@ -105,20 +105,8 @@
       "correct": 17
     }
   },
-  "calibration_rejections": {
-    "gap_only": [
-      "Q14"
-    ],
-    "ignore_color": [
-      "Q14"
-    ],
-    "ignore_neighbor": [
-      "Q14",
-      "Q16"
-    ],
-    "verified": [
-      "Q14",
-      "Q16"
-    ]
-  }
+  "calibration_rejections": [
+    "Q14",
+    "Q16"
+  ]
 }

@@ -20,8 +20,9 @@ def isolated_search(index, queries, reference):
     """Give a separate process runtime code, new IDs, the saved index and queries."""
     with tempfile.TemporaryDirectory() as temp:
         folder = Path(temp)
-        for module in ("main", "retrieval", "regions", "temporal", "verification", "grounding"):
+        for module in ("main", "retrieval", "regions", "temporal", "verification", "grounding", "competition"):
             shutil.copyfile(module+".py", folder/(module+".py"))
+        shutil.copyfile("coco_labels.txt", folder/"coco_labels.txt")
         renamed = [{"id": f"example-{i}", "text": q["text"]}
                    for i, q in enumerate(reversed(queries))]
         ids = {key: f"clip-{i}" for i, key in enumerate(sorted(set(index.ids), reverse=True))}
@@ -46,10 +47,16 @@ def audit():
     reference = data("answers.json")
     stats = data(STUDY/"paired.json")["timings"]
     for name, file in (("always", ROOT/"baseline/answers.json"),
-                       ("original", ROOT/"original/answers.json"), ("optimized", "answers.json")):
+                       ("original", ROOT/"original/answers.json"), ("optimized", ROOT/"fast/answers.json")):
         assert stats[name]["answers"] == data(file)
-    assert data(STUDY/"cpu-answers.json") == reference
+    assert data(STUDY/"cpu-answers.json") == data(ROOT/"fast/answers.json")
+    assert data(STUDY/"object-cpu-answers.json") == reference
+    assert data(STUDY/"objects-paired.json")["timings"]["safe"]["answers"] == reference
     for root, queries, answers in ((ROOT, given, reference),
+            (ROOT/"audit", read_queries(Path("evaluation/audit-queries.json")),
+             data(ROOT/"audit/answers.json")),
+            (ROOT/"dev", read_queries(Path("evaluation/fresh-queries.json")),
+             data(ROOT/"dev/answers.json")),
             (ROOT/"fresh", read_queries(Path("evaluation/fresh-queries.json")),
              data(ROOT/"fresh/answers.json"))):
         load_markers(root/"locations.json", queries, answers)
@@ -57,6 +64,11 @@ def audit():
         trace = stats["checks"]
         for q, a, r in zip(queries, answers, trace, strict=True):
             assert a["id"] == q["id"] == r["id"]
+            if stats["rule"].get("require_object"):
+                winners = [c for c in r["candidates"] if c["reason"] == "pass"]
+                assert bool(winners) == (a["status"] == "FOUND")
+                if winners and winners[0]["object_required"]:
+                    assert winners[0]["checked"] and winners[0]["boxes"]
             assert r["detector_calls"] <= stats["rule"]["box_budget"]
             assert a["status"] in {"FOUND", "NOT_FOUND"}
             assert set(a) == ({"id", "status"} if a["status"]=="NOT_FOUND"

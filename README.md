@@ -1,18 +1,24 @@
 # Find the moment
 
-Search silent MP4s by text. Build the index once and query it in a separate process. Stage 3 checks whether a candidate has enough evidence to return a timestamp. The local comparison covers four videos, 20 supplied questions and ten additional checks.
+Search silent MP4s by text. Build the index once and query it in a separate process. Stage 3 checks whether a candidate has enough evidence to return a timestamp. The local comparison covers four videos, 20 supplied questions and two groups of additional checks with ten and six questions.
 
 [Stage 3 notes](NOTES.md) · [Answers](answers.json) · [Contact sheet](contact_sheet.png) · [Experiment results](results/stage3/metrics.json) · [Agent log](AGENT_LOG.md) · [Changelog](CHANGELOG.md)
 
 ## Stage 3 results
 
-Rejecting four absent requests raised the score from **13/20 to 17/20** on the supplied questions. Search kept all 16 real requests, with 13 frames inside the labeled windows. Two absent requests were used for calibration and two were held out. On **ten new questions**, the result rose from **5/10 to 7/10**. Both verifiers missed the red knit hat and accepted a dog and a shopping cart that were absent. All questions use the same four videos.
+On the supplied questions the verifier rejected all four absent requests and kept all 16 genuine requests. Thirteen matches fell in the right time window, giving **17/20** against **13/20** for always returning a frame. Two absent requests were in the original calibration set and two were outside it.
 
-The new policy reduced detector calls from **33 to 12** on the original 20. It changed one timestamp and kept the same accuracy. The [paired warm median](docs/STAGE3.md#timing-and-reproduction) fell from 1,132.6 to 258.9 ms. [Speed study and trade-offs](docs/STAGE3.md#where-we-saved-time) · [All experiments](docs/STAGE3.md) · [Proposed CLIP fine-tuning](docs/STAGE3.md#deferred-work)
+| Check | Result | How to read it |
+|---|---:|---|
+| [First ten extra questions](results/stage3/fresh/overview.jpg) | 7/10 | First test of the earlier rule, up from 5/10 for always returning a frame |
+| [Development retest](results/stage3/dev/overview.jpg) | 10/10 | We used the three mistakes to improve parsing and catch lookalikes |
+| [Six questions after freezing the changes](results/stage3/audit/overview.jpg) | 4/6 | All three absent requests rejected. The ATM and basketball hoop were lost |
 
-[New questions in one image](results/stage3/fresh/overview.jpg) · [H01–04](results/stage3/fresh/H01-H04.jpg) · [H05–08](results/stage3/fresh/H05-H08.jpg) · [H09–10](results/stage3/fresh/H09-H10.jpg) · [All new judgments](results/stage3/fresh/comparison.csv)
+The new checks increased the supplied warm median from **44.2 to 590.4 ms** in the same two-pass test. The earlier shortcut is available with `--fast-verifier`. The [initial speed study](docs/STAGE3.md#timing-and-reproduction) used a different run. All the experiments use the same four videos and local visual judgments.
 
-The [contact sheet](contact_sheet.png) and the right side of each comparison show estimated locations. Teal outlines mark the subject. Amber marks context only. Salmon outlines on the new review identify false matches after manual inspection. For Q19 the table is visible while the handoff is missing. The left side keeps the raw frame. [Locations and detection scores](results/stage3/locations.json)
+[What the verifier actually saw](results/stage3/object-review.jpg) · [Changes and timings](docs/OBJECT_CHECKS.md) · [First experiments](docs/STAGE3.md) · [Proposed CLIP fine-tuning](docs/STAGE3.md#deferred-work)
+
+The [contact sheet](contact_sheet.png) and the right side of each comparison show estimated locations. Teal outlines mark the subject. Amber marks context only. Salmon outlines on the first ten-question review identify false matches after manual inspection. For Q19 the table is visible while the handoff is missing. The left side keeps the raw frame. [Locations and detection scores](results/stage3/locations.json)
 
 | Before and after | What to inspect |
 |---|---|
@@ -44,12 +50,13 @@ We kept [2 fps](docs/STAGE2.md#why-we-kept-2-fps) for half-second coverage of br
 
 ## Setup and run
 
-Use Python 3.12 from the repository root. Place all four MP4s together in a directory outside the repository. Set `VIDEOS` to its path. The first run downloads [CLIP ViT-B/32](https://huggingface.co/openai/clip-vit-base-patch32/tree/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268). The first verified search also downloads [Grounding DINO Tiny](https://huggingface.co/IDEA-Research/grounding-dino-tiny/tree/a2bb814dd30d776dcf7e30523b00659f4f141c71) and the NLTK English perceptron tagger. Cache both models and the tagger before setting `HF_HUB_OFFLINE=1` for offline runs. Rebuild any older index once for the JPEG previews. Keep the index private with the original footage.
+Use Python 3.12 from the repository root. Place all four MP4s together in a directory outside the repository. Set `VIDEOS` to its path. The first run downloads [CLIP ViT-B/32](https://huggingface.co/openai/clip-vit-base-patch32/tree/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268). The first verified search also downloads [Grounding DINO Tiny](https://huggingface.co/IDEA-Research/grounding-dino-tiny/tree/a2bb814dd30d776dcf7e30523b00659f4f141c71) and the NLTK English perceptron tagger and WordNet. Cache both models and both language resources before setting `HF_HUB_OFFLINE=1` for offline runs. Rebuild any older index once for the JPEG previews. Keep the index private with the original footage.
 
 ```sh
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+python -m nltk.downloader averaged_perceptron_tagger_eng wordnet
 VIDEOS=../videos
 
 python main.py index --videos "$VIDEOS" --out index
@@ -59,7 +66,7 @@ python contact_sheet.py --videos "$VIDEOS" --locations results/stage3/locations.
 python -m unittest -v
 ```
 
-Indexing defaults to 2 fps, batches of 16 images and `--views motion`. Use `--views full` for the Stage 1 index or `--views grid` for six fixed crops. Pair either with `search --no-rejection` to run the earlier ranker. CLIP prefers CUDA, then Apple MPS, then CPU. The box detector uses CUDA when selected and CPU otherwise to limit memory on Apple Silicon. Use `--device cpu` to override. Only indexing and rendering need the original videos. Search reads vectors, video IDs, times and JPEG previews from `frames.npz`. It accepts no source-video path. Weights are pinned in code and listed as model assets in [requirements.txt](requirements.txt). If an asset is unavailable, search stops with a loading error. It never silently disables verification. To prefetch the tagger, run `python -m nltk.downloader averaged_perceptron_tagger_eng`.
+Indexing defaults to 2 fps, batches of 16 images and `--views motion`. Use `--views full` for the Stage 1 index or `--views grid` for six fixed crops. Pair either with `search --no-rejection` to run the earlier ranker. CLIP prefers CUDA, then Apple MPS, then CPU. The box detector uses CUDA when selected and CPU otherwise to limit memory on Apple Silicon. Use `--device cpu` to override. Only indexing and rendering need the original videos. Search reads vectors, video IDs, times and JPEG previews from `frames.npz`. It accepts no source-video path. Weights are pinned in code and listed as model assets in [requirements.txt](requirements.txt). If an asset is unavailable, search stops with a loading error. It never silently disables verification. To prefetch language data, run `python -m nltk.downloader averaged_perceptron_tagger_eng wordnet`.
 
 ### Reproduce Stage 3
 
@@ -86,35 +93,68 @@ This optional step uses the cached index and keeps the search JSON schema, score
 
 ### How verification reads a query
 
-The [English parser](grounding.py) removes a leading request such as “find” and uses part-of-speech tags to read the first noun group. For a generic actor followed by an action and a determiner, it prefers the direct object. For example, “a person carrying a red suitcase” gives `suitcase` and `red`. A color on a later garment or background object can be missed. Complex phrases can also be truncated. “Red knit hat” became “knit” in one failed example.
+The [English parser](grounding.py) removes a leading request such as “find” and uses part-of-speech tags to read the first noun group. For a generic actor followed by an action and a determiner, it prefers the direct object. For example, “a person carrying a red suitcase” gives `suitcase` and `red`. A color on a later garment or background object can be missed. WordNet helps distinguish a material from its following noun and a collection from its members. The parser now reads “red knit hat” as `hat` with color `red` and keeps “shopping cart” together. The first dictionary sense can be wrong. Multiple clauses, unusual verbs and implied objects remain difficult.
+
+The default [verifier](verification.py) requires a detection for a concrete or unknown subject. It uses shared thresholds and a fixed [COCO vocabulary](coco_labels.txt) to [compare weak uncolored detections](competition.py). The 0.01 minimum lead was chosen by hand after reviewing development errors. No per-question prompts, IDs, labels or target times enter the decision. See [the decision rules and limitations](docs/OBJECT_CHECKS.md).
 
 Named colors come from Pillow’s color vocabulary. For a named subject color we count matching HSV pixels inside a qualifying detector box. The hue tolerance is 22 degrees. “Bright” raises the minimum saturation and brightness. Grays use low saturation and a brightness tolerance. Alternatives such as “pink or red” can share the same test. Lighting, tiny objects, several nouns and colors that belong to a different item can all cause errors.
 
 ### Replay the evaluation
 
-The review scripts read labels after prediction. With the provided traces, `python evaluate_stage3.py`, `python speed_study.py` and `python check_stage3.py` run without model downloads. To repeat the optional controls after rebuilding the index, run the following from the repository root. Exact timings depend on the machine. Save the previous results first if you need to preserve the original measurements.
+With the saved outputs, these commands use no model downloads. The second review scores the two extra sets separately and recomputes paired results and margin sensitivity. The first review stays in `results/stage3/fast` and `results/stage3/fresh`.
+
+```sh
+python evaluate_stage3.py
+python speed_study.py
+python object_study.py
+python check_stage3.py
+```
+
+To inspect the second review from the saved decisions, run the following. Only the rendering commands need the source videos. The crop review uses the private index.
+
+```sh
+R=results/stage3
+python review_objects.py --index index
+python compare_stage3.py --dev --videos "$VIDEOS" --locations "$R/dev/locations.json" --gallery index/retest.html
+python compare_stage3.py --audit --videos "$VIDEOS" --locations "$R/audit/locations.json" --gallery index/six.html
+python compare_stage3.py --fresh --videos "$VIDEOS" --locations "$R/fresh/locations.json" --gallery index/first-ten.html
+```
+
+To repeat the development experiments and measure timings, use a disposable checkout with a rebuilt index. These commands replace experiment files. The historical 7/10 and the six-question audit remain separate. The audit was run once using the default search with `--queries evaluation/audit-queries.json`, saving its output and stderr in `results/stage3/audit`.
 
 ```sh
 export HF_HUB_OFFLINE=1
-S=results/stage3/study
-F=results/stage3/fresh
-python main.py search --original-verifier --exhaustive --index index --queries queries.json --out index/old.json 2> "$S/evidence.json"
-python main.py search --exhaustive --index index --queries queries.json --out index/full.json 2> "$S/full.json"
-diff answers.json index/full.json
-python calibration_probe.py --index index
-python main.py search --index index --device cpu --queries queries.json --out "$S/cpu-answers.json" --benchmark-runs 1 2> "$S/cpu.json"
-python benchmark_stage3.py --index index --repeats 3
-python main.py search --index index --no-rejection --queries evaluation/fresh-queries.json --out "$F/always.json" 2> "$F/always-trace.json"
-python main.py search --index index --original-verifier --queries evaluation/fresh-queries.json --out "$F/original.json" 2> "$F/original-trace.json"
-python main.py search --index index --queries evaluation/fresh-queries.json --out "$F/answers.json" 2> "$F/search.json"
-python evaluate_stage3.py
-python speed_study.py
-python localize.py --index index --queries evaluation/fresh-queries.json --answers "$F/answers.json" --out "$F/locations.json"
-python compare_stage3.py --fresh --videos "$VIDEOS" --locations "$F/locations.json" --gallery index/new-review.html
+R=results/stage3
+S="$R/study"
+python main.py search --index index --queries evaluation/fresh-queries.json --out "$R/dev/answers.json" 2> "$R/dev/search.json"
+python main.py search --object-verifier --index index --queries evaluation/fresh-queries.json --out "$R/dev/objects.json" 2> "$R/dev/object-trace.json"
+python main.py search --index index --device cpu --queries queries.json --out "$S/object-cpu-answers.json" --benchmark-runs 1 2> "$S/object-cpu.json"
+python benchmark_stage3.py --index index --objects --repeats 2 --out "$S/objects-paired.json"
+python benchmark_stage3.py --index index --objects --repeats 2 --queries evaluation/fresh-queries.json --out "$R/dev/paired.json"
+python object_study.py --collect index
 python check_stage3.py --index index
 ```
 
-The exhaustive mode records boxes on all five candidates for offline replay. It preserves the ordinary voting budget. The original comparison used the previous code for 768-pixel boxes and reconstructed per-candidate prominence from the same embeddings, checking every score. The current command writes both in one pass. The isolated test creates new query and video IDs, reverses query order and runs a separate process with just the runtime modules, new index and queries. The saved prediction audit expects the four supplied clips, the pinned weights and the recorded device’s numerical results.
+The isolated test creates new query and video IDs, reverses the question order and runs a separate process with only runtime modules, the fixed vocabulary, cached models, language data, renamed index and questions. Exact numerical comparisons use the same device and weights.
+
+<details>
+<summary>Reproduce the first speed study and the earlier verifier</summary>
+
+The original verifier used five 768-pixel previews. For the faster policy use `--fast-verifier`. The exhaustive flag saves extra boxes for offline replay and preserves the ordinary decision budget. The first study reconstructed prominence from saved vectors and checked the scores. Use commit `a5af30d` for the exact historical files.
+
+```sh
+S=results/stage3/study
+python main.py search --original-verifier --exhaustive --index index --queries queries.json --out index/old.json 2> "$S/evidence.json"
+python main.py search --fast-verifier --exhaustive --index index --queries queries.json --out index/full.json 2> "$S/full.json"
+diff results/stage3/fast/answers.json index/full.json
+python calibration_probe.py --index index
+python benchmark_stage3.py --index index --repeats 3
+python main.py search --fast-verifier --index index --queries evaluation/fresh-queries.json --out index/ten.json
+diff results/stage3/fresh/answers.json index/ten.json
+python speed_study.py
+```
+
+</details>
 
 ## Input and output
 

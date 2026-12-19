@@ -1,6 +1,8 @@
-# Stage 3 experiments
+# Stage 3 experiments · First review
 
-[Brief notes](../NOTES.md) · [20 supplied queries](../results/stage3/comparison.csv) · [10 new queries](../results/stage3/fresh/comparison.csv) · [Replay tables](../results/stage3/study/)
+This records the initial rejection and speed experiments through `a5af30d`. The [second review](OBJECT_CHECKS.md) covers the current default, its additional cost and a separate six-question test.
+
+[Brief notes](../NOTES.md) · [20 supplied queries](../results/stage3/fast/comparison.csv) · [10 new queries](../results/stage3/fresh/comparison.csv) · [Replay tables](../results/stage3/study/)
 
 ## What counted as correct
 
@@ -16,7 +18,7 @@ The initial verifier was frozen in `ffc5f78`. By the speed study we had seen the
 
 ## Why a high score can be wrong
 
-The gym cyclist request scored 0.3393 and the real outdoor rider scored 0.3215. A cutoff low enough to retain that rider also keeps the false match. We maximized balanced presence accuracy on seven questions, breaking ties toward retaining more genuine requests. [Cutoffs and scores](../results/stage3/metrics.json)
+The gym cyclist request scored 0.3393 and the real outdoor rider scored 0.3215. A cutoff low enough to retain that rider also keeps the false match. We maximized balanced presence accuracy on seven questions, breaking ties toward retaining more genuine requests. [Cutoffs and scores](../results/stage3/fast/metrics.json)
 
 | Method on the supplied 20 | Rejected absent / 4 | Lost present / 16 | Correct / 20 | What we learned |
 |---|---:|---:|---:|---|
@@ -65,7 +67,7 @@ We rotated the execution order of all three methods for each question and repeti
 
 The median improved by a factor of **4.4**. The per-pass medians for the original verifier were 1,111.0, 1,185.7, 1,089.8 ms. The faster version recorded 254.1, 182.5, 272.8 ms. Eight queries still use one or two box calls, which makes the mean and upper tail important. The table uses the nearest-rank 95th percentile.
 
-**Why earlier numbers differ.** The [first interleaved pass](../results/stage3/study/paired-single.json) measured 1,025.0 and 180.0 ms. The separate CLI runs each used one full warm-up pass and one timed pass. Those medians were [16.7 ms for Stage 2](../results/stage3/no-rejection.json), [1,833.8 ms for the original verifier](../results/stage3/original/search.json) and [40.6 ms for the new verifier](../results/stage3/search.json). The runs differed in scheduling and warm-up. Machine load varied. Use the three-pass comparison above for the speed claim.
+**Why earlier numbers differ.** The [first interleaved pass](../results/stage3/study/paired-single.json) measured 1,025.0 and 180.0 ms. The separate CLI runs each used one full warm-up pass and one timed pass. Those medians were [16.7 ms for Stage 2](../results/stage3/no-rejection.json), [1,833.8 ms for the original verifier](../results/stage3/original/search.json) and [40.6 ms for the new verifier](../results/stage3/fast/search.json). The runs differed in scheduling and warm-up. Machine load varied. Use the three-pass comparison above for the speed claim.
 
 **CPU-only search** on the same Mac and the same saved index produced identical JSON. Its [separate 20-query repeat](../results/stage3/study/cpu.json) measured a 38.2 ms median, 355.4 ms mean and 1,112.8 ms 95th percentile. This measures search with both models on CPU. The evaluator’s CPU may differ.
 
@@ -93,7 +95,7 @@ Both verifiers produced identical answers. Detector calls fell from 23 to 10. St
 | H04, false dog | V3 at 34 s shows people and chairs. | The separate overlay marked a person. The second candidate was only 0.0105 below the best dog score anywhere, so it passed without a box. Even an absent subject has a best-scoring frame. |
 | H06, false shopping cart | V4 at 10 s shows a snack table and people. | The overlay marked the table. The score stood 2.40 standard deviations above the mean with a 0.0252 subject gap. The shortcut passed it. The original verifier also accepted a weak 0.306 box. |
 
-A better test would isolate the head noun in compound clothing descriptions and require independent support for unfamiliar objects. That experiment needs another untouched set. Using these three mistakes to choose new thresholds would turn them into training examples.
+We used these mistakes to develop the [object checks](OBJECT_CHECKS.md). The 7/10 above remains the first result. Later runs on H01–H10 are development comparisons.
 
 ## Deferred work
 

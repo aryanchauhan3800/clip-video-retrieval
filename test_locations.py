@@ -3,7 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from PIL import Image
 
@@ -17,6 +17,12 @@ class Locations(unittest.TestCase):
         pos.tag.return_value = [("a", "DT"), ("puppy", "NN")]
         caption, noun, *_ = describe("Show a puppy after a truck passes.", pos)
         self.assertEqual((caption, noun), ("puppy", "puppy"))
+
+    def test_compound_group_label(self):
+        with patch("localize.extract_subject", return_value=Mock(noun="folding chairs", colors=())):
+            _, noun, group, *_ = describe("Show rows of folding chairs.", Mock())
+        self.assertEqual(noun, "folding chairs")
+        self.assertTrue(group)
 
     def test_clothing_changes_which_actor_is_marked(self):
         people = [([0, 0, 25, 60], .55), ([70, 0, 95, 60], .45)]

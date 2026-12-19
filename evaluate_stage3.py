@@ -7,7 +7,6 @@ from pathlib import Path
 import numpy as np
 
 from evaluate import hit
-from verification import Rule, shortlist
 
 
 def load(path):
@@ -85,28 +84,11 @@ def main():
     for name, group in subsets.items():
         summary[name] = {m: metrics([labels[i] for i in group], [answers[i] for i in group])
                          for m, answers in methods.items()}
-    # Use the full detector trace to replay the live budget on calibration only.
-    evidence = json.loads(load(root / "study/full.json"))["checks"]
-    full = [r for r in evidence if r["id"] in cal]
-    assert [r["id"] for r in full] == [keys[i] for i in subsets["calibration"]]
-    (root/"calibration.json").write_text(json.dumps(full, indent=2)+"\n")
-    tests = {}
-    for method in ("gap_only", "ignore_color", "ignore_neighbor", "verified"):
-        rejected = []
-        for r in full:
-            candidates = r["candidates"]
-            if method == "gap_only":
-                passed = any(c["gap"] <= Rule().max_gap for c in candidates)
-            else:
-                colors = r["subject"]["colors"] if method != "ignore_color" else ()
-                if method == "ignore_neighbor":
-                    candidates = [dict(c, neighbor_supported=True) for c in candidates]
-                winner, _ = shortlist(candidates, colors, Rule(), lambda i: candidates[i]["boxes"])
-                passed = winner is not None
-            if not passed:
-                rejected.append(r["id"])
-        tests[method] = rejected
-    summary["calibration_rejections"] = tests
+    # The historical full-box replay only applies to the earlier policy.
+    calibration = [r for r in checks if r["id"] in cal]
+    (root/"calibration.json").write_text(json.dumps(calibration, indent=2)+"\n")
+    summary["calibration_rejections"] = [
+        a["id"] for a in after if a["id"] in cal and a["status"] == "NOT_FOUND"]
     (root / "metrics.json").write_text(json.dumps(summary, indent=2)+"\n")
     with (root / "comparison.csv").open("w", newline="") as file:
         writer = csv.writer(file, lineterminator="\n")

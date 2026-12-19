@@ -13,9 +13,9 @@ Q11,cal,True,V4,33.5,0.306764,in window,NOT_FOUND,NOT_FOUND,FOUND,V4,33.5,0.3067
 Q12,eval,True,V3,53.5,0.359678,in window,NOT_FOUND,NOT_FOUND,FOUND,V3,53.5,0.359678,in window,person,pass
 Q13,eval,True,V4,44.0,0.341194,outside window,NOT_FOUND,NOT_FOUND,FOUND,V4,44.0,0.341194,outside window,person,pass
 Q14,cal,False,V3,36.5,0.339338,false match,NOT_FOUND,NOT_FOUND,NOT_FOUND,,,,correct rejection,cyclist,subject too far from peak / subject too far from peak / subject too far from peak / subject too far from peak / subject too far from peak
-Q15,eval,True,V1,14.5,0.307248,in window,NOT_FOUND,NOT_FOUND,FOUND,V1,50.0,0.306053,in window,freestanding sign,weak subject match / weak subject match / pass
-Q16,cal,False,V2,17.5,0.316507,false match,NOT_FOUND,NOT_FOUND,NOT_FOUND,,,,correct rejection,school bus,color mismatch / weak subject match / verification budget reached / verification budget reached / verification budget reached
+Q15,eval,True,V1,14.5,0.307248,in window,NOT_FOUND,NOT_FOUND,FOUND,V1,50.0,0.306053,in window,freestanding sign,outside verification budget / outside verification budget / pass
+Q16,cal,False,V2,17.5,0.316507,false match,NOT_FOUND,NOT_FOUND,NOT_FOUND,,,,correct rejection,school bus,color mismatch / outside verification budget / color mismatch / outside verification budget / outside verification budget
 Q17,eval,True,V1,59.0,0.281256,in window,NOT_FOUND,NOT_FOUND,FOUND,V1,59.0,0.281256,in window,handbag,pass
-Q18,eval,False,V4,0.0,0.301645,false match,NOT_FOUND,FOUND,NOT_FOUND,,,,correct rejection,motorcycle helmet,color mismatch / weak subject match / verification budget reached / verification budget reached / verification budget reached
+Q18,eval,False,V4,0.0,0.301645,false match,NOT_FOUND,FOUND,NOT_FOUND,,,,correct rejection,motorcycle helmet,color mismatch / weak subject match / outside verification budget / outside verification budget / outside verification budget
 Q19,eval,True,V4,11.0,0.310399,outside window,NOT_FOUND,NOT_FOUND,FOUND,V4,11.0,0.310399,outside window,exchange,pass
 Q20,eval,False,V1,55.0,0.302222,false match,NOT_FOUND,NOT_FOUND,NOT_FOUND,,,,correct rejection,bicycle,subject too far from peak / subject too far from peak / subject too far from peak / subject too far from peak / subject too far from peak

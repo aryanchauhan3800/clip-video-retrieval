@@ -13,6 +13,9 @@
 | Reduce the cost of verifying candidates. | Tested candidate limits, early decisions, two image sizes and three prompt templates. Stopping at rank two lost the sign. | Keep inexpensive checks on five, allow two detector calls at 512 pixels and report warm and CPU-only timings. |
 | Stress-test numerical choices. | Across 28 one-variable changes, the score ranged from 15 to 17. A 10% higher box cutoff lost the hydrant and dispensers. | Document the sensitivity and avoid retuning on the evaluation set. |
 | Check reproducibility and output format. | A clean local clone rebuilt the index and reproduced all 20 answers. Renamed inputs and CPU-only search also matched. | Pin both weight revisions and fail clearly for missing weights. |
+| Check compound object descriptions. | A manual substitution of “hat” diagnosed the earlier “knit” error. Tested materials, groups and compound nouns with other examples. | Use the tagger and WordNet at runtime. Keep the probe outside search. |
+| Test mandatory boxes and label competition. | Boxes alone still admitted both a dog and a cart. The cart led its closest rival by 0.00673. | Use a shared 0.01 lead for ambiguous uncolored boxes and report the tuning and cost. |
+| Check the revised rule on fresh questions. | Three correct rejections, one correct frame and two real objects lost on six frozen prompts. | Keep the failures, show the actual detector crops and leave the rule unchanged. |
 | Explore motion and joint CLIP training. | The isolated chair-rise control rejected reversed motion. No CLIP training took place. | Keep the prototype on its own local branch and describe fine-tuning as future work. |
 
 ## Stage 2

@@ -2,6 +2,10 @@
 
 ## Stage 3
 
+- Froze six additional questions and labels in `783afb3`. Froze the revised search in `47f90d6` before running them. It rejected three absent targets, kept the construction lift and missed the ATM and basketball hoop.
+- Added WordNet material and group parsing, required boxes for concrete subjects and compared ambiguous regions with common object names. Preserved the earlier search as `--fast-verifier` and the detector-only control as `--object-verifier`.
+- Recorded the original 7/10 separately from the 10/10 development retest. All 20 supplied answers stayed the same. Added matched timing, margin sensitivity, a review of the actual crops and new comparison sheets.
+
 - Preserved the original five-candidate verifier and froze ten extra questions and judgments before optimization. Both verifiers scored 17/20 on the supplied questions and 7/10 on the extra questions.
 - Added a shared two-call detector budget, conditional verification and a 512-pixel detector input. Preserved the 768-pixel review previews. Added load errors with model revisions and a flag to replay the original verifier.
 - Rebuilt Q08 images for the new 44.5 s timestamp. Added a gallery for the ten new questions, including false matches. Recorded calibration controls, threshold sensitivity, matched latency tests, CPU results, isolated search and a local clone check.

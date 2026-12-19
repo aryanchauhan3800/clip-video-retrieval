@@ -88,7 +88,7 @@ def sheet(rows, frames):
     return im
 
 
-def gallery(rows, frames, dest, fresh=False):
+def gallery(rows, frames, dest, heading=None):
     images = {f"f{i}": base64.b64encode(value).decode() for i, value in enumerate(frames.values())}
     refs = {key: f"f{i}" for i, key in enumerate(frames)}
     cards = []
@@ -128,7 +128,8 @@ def gallery(rows, frames, dest, fresh=False):
             else:
                 body.append(f'<section><h3>{stage}</h3><div class="no"><strong>NOT_FOUND</strong>'
                             f'<span>{escape(name)}</span><span>{escape(counts)}</span></div></section>')
-        group = {"cal": "Calibration", "eval": "Original evaluation", "new": "New query"}[review["split"]]
+        group = {"cal": "Calibration", "eval": "Original evaluation", "new": "First test",
+                 "dev": "Development retest", "audit": "Frozen audit"}[review["split"]]
         detail = " &nbsp;·&nbsp; "+escape(review["check"]) if "check" in review else ""
         cards.append(f'<article data-state="{category}" data-review="{review["stage3_review"]}">'
                      f'<header><h2>{title}</h2><span>{label}</span></header>'
@@ -136,22 +137,22 @@ def gallery(rows, frames, dest, fresh=False):
                      f'{review["stage3_review"].capitalize()} &nbsp;·&nbsp; '
                      f'{group}{detail}</p></article>')
     layout = Path("docs/comparison_template.html").read_text()
-    if fresh:
-        layout = layout.replace("Stage 2 and Stage 3 video results", "Ten new questions · Stage 2 and Stage 3")
+    if heading:
+        layout = layout.replace("Stage 2 and Stage 3 video results", heading+" · Stage 2 and Stage 3")
         layout = layout.replace("Boxes are added", '<span class="key wrong">False match</span>Boxes are added')
     dest.write_text(layout.replace("<!--CARDS-->", "".join(cards))
                     .replace("<!--CREDIT-->", escape(Path("CREDIT.txt").read_text()))
                     .replace("/*IMAGES*/{}", json.dumps(images)), encoding="utf-8")
 
 
-def overview(rows, frames):
+def overview(rows, frames, heading):
     """Display rejected candidates as context, with the decision clearly labeled."""
     width, height = 660, 478
     ink, teal, dark = "#132e3c", "#00685d", "#465b63"
     canvas = Image.new("RGB", (width*2+48, 153+height*((len(rows)+1)//2)), "#f3f7f5")
     d = ImageDraw.Draw(canvas)
     d.rectangle((0, 0, canvas.width, 98), fill=ink)
-    d.text((36, 18), "Stage 3    /    New questions", font=font(34, True), fill="white")
+    d.text((36, 18), "Stage 3    /    "+heading, font=font(34, True), fill="white")
     d.text((36, 63), "For a rejection, the picture shows Stage 2’s candidate for review.",
            font=font(20), fill="#a6ead9")
     correct = sum(r[4]["stage3_review"] in {"correct rejection", "in window"} for r in rows)
@@ -184,16 +185,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--videos", type=Path, required=True)
     parser.add_argument("--gallery", type=Path)
-    parser.add_argument("--fresh", action="store_true", help="Review the new ten queries separately")
+    group = parser.add_mutually_exclusive_group()
+    for subset in ("fresh", "dev", "audit"):
+        group.add_argument("--"+subset, dest="subset", action="store_const", const=subset)
     parser.add_argument("--locations", type=Path, help="Optional output from localize.py")
     args = parser.parse_args()
     root = Path("results/stage3")
-    if args.fresh:
-        root = root/"fresh"
-    before = json.loads((root/("always.json" if args.fresh else "baseline/answers.json")).read_text())
-    after = json.loads(((root if args.fresh else Path("."))/"answers.json").read_text())
+    heading = {"fresh": "First test of ten questions", "dev": "Development retest",
+               "audit": "Six frozen questions"}.get(args.subset)
+    if args.subset:
+        root = root/args.subset
+    before = json.loads((root/("always.json" if args.subset else "baseline/answers.json")).read_text())
+    after = json.loads(((root if args.subset else Path("."))/"answers.json").read_text())
     checks = json.loads((root/"search.json").read_text())["checks"]
-    queries = json.loads(Path("evaluation/fresh-queries.json" if args.fresh else "queries.json").read_text())
+    source = "audit" if args.subset == "audit" else "fresh"
+    queries = json.loads(Path(f"evaluation/{source}-queries.json" if args.subset else "queries.json").read_text())
     reviews = list(csv.DictReader((root/"comparison.csv").read_text().splitlines()))
     locations = load_markers(args.locations, queries, after)
     rows = list(zip(queries, before, after, checks, reviews, locations, strict=True))
@@ -209,11 +215,11 @@ def main():
         group = rows[i:i+4]
         name = f"{group[0][0]['id']}-{group[-1][0]['id']}.jpg"
         sheet(group, frames).save(root/name, quality=94, subsampling=0)
-    if args.fresh:
-        overview(rows, frames).save(root/"overview.jpg", quality=94, subsampling=0)
+    if args.subset:
+        overview(rows, frames, heading).save(root/"overview.jpg", quality=94, subsampling=0)
     if args.gallery:
         args.gallery.parent.mkdir(exist_ok=True, parents=True)
-        gallery(rows, frames, args.gallery, args.fresh)
+        gallery(rows, frames, args.gallery, heading)
 
 
 if __name__ == "__main__":

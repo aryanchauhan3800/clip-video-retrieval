@@ -1,0 +1,21 @@
+id,split,present,stage2_video,stage2_time,stage2_score,stage2_review,peak_status,z_status,stage3_status,stage3_video,stage3_time,stage3_score,stage3_review,subject,reasons
+Q01,eval,True,V1,39.5,0.319057,in window,NOT_FOUND,NOT_FOUND,FOUND,V1,39.5,0.319057,in window,indoor waiting area,pass
+Q02,cal,True,V2,20.0,0.364318,in window,FOUND,FOUND,FOUND,V2,20.0,0.364318,in window,bus,pass
+Q03,cal,True,V2,37.5,0.321503,in window,NOT_FOUND,FOUND,FOUND,V2,37.5,0.321503,in window,bicycle,pass
+Q04,eval,True,V1,40.5,0.272126,in window,NOT_FOUND,NOT_FOUND,FOUND,V1,40.5,0.272126,in window,person,pass
+Q05,cal,True,V2,49.0,0.239431,in window,NOT_FOUND,NOT_FOUND,FOUND,V2,49.0,0.239431,in window,pedestrian,pass
+Q06,eval,True,V1,14.5,0.291475,outside window,NOT_FOUND,FOUND,FOUND,V1,14.5,0.291475,outside window,backpack,pass
+Q07,cal,True,V2,42.0,0.323978,in window,NOT_FOUND,NOT_FOUND,FOUND,V2,42.0,0.323978,in window,fire hydrant,pass
+Q08,eval,True,V3,53.5,0.326545,in window,NOT_FOUND,NOT_FOUND,FOUND,V3,44.5,0.321246,in window,drink dispensers,weak detection / pass
+Q09,eval,True,V4,52.0,0.353086,in window,NOT_FOUND,NOT_FOUND,FOUND,V4,52.0,0.353086,in window,snack packets,pass
+Q10,eval,True,V3,9.0,0.36364,in window,NOT_FOUND,NOT_FOUND,FOUND,V3,9.0,0.36364,in window,person,pass
+Q11,cal,True,V4,33.5,0.306764,in window,NOT_FOUND,NOT_FOUND,FOUND,V4,33.5,0.306764,in window,person,pass
+Q12,eval,True,V3,53.5,0.359678,in window,NOT_FOUND,NOT_FOUND,FOUND,V3,53.5,0.359678,in window,person,pass
+Q13,eval,True,V4,44.0,0.341194,outside window,NOT_FOUND,NOT_FOUND,FOUND,V4,44.0,0.341194,outside window,person,pass
+Q14,cal,False,V3,36.5,0.339338,false match,NOT_FOUND,NOT_FOUND,NOT_FOUND,,,,correct rejection,cyclist,subject too far from peak / subject too far from peak / subject too far from peak / subject too far from peak / subject too far from peak
+Q15,eval,True,V1,14.5,0.307248,in window,NOT_FOUND,NOT_FOUND,FOUND,V1,50.0,0.306053,in window,freestanding sign,weak subject match / weak subject match / pass
+Q16,cal,False,V2,17.5,0.316507,false match,NOT_FOUND,NOT_FOUND,NOT_FOUND,,,,correct rejection,school bus,color mismatch / weak subject match / verification budget reached / verification budget reached / verification budget reached
+Q17,eval,True,V1,59.0,0.281256,in window,NOT_FOUND,NOT_FOUND,FOUND,V1,59.0,0.281256,in window,handbag,pass
+Q18,eval,False,V4,0.0,0.301645,false match,NOT_FOUND,FOUND,NOT_FOUND,,,,correct rejection,motorcycle helmet,color mismatch / weak subject match / verification budget reached / verification budget reached / verification budget reached
+Q19,eval,True,V4,11.0,0.310399,outside window,NOT_FOUND,NOT_FOUND,FOUND,V4,11.0,0.310399,outside window,exchange,pass
+Q20,eval,False,V1,55.0,0.302222,false match,NOT_FOUND,NOT_FOUND,NOT_FOUND,,,,correct rejection,bicycle,subject too far from peak / subject too far from peak / subject too far from peak / subject too far from peak / subject too far from peak

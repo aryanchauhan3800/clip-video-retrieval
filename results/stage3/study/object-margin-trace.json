@@ -1,0 +1,5004 @@
+[
+  {
+    "id": "Q01",
+    "subject": {
+      "noun": "indoor waiting area",
+      "colors": [],
+      "bright": false,
+      "action": false
+    },
+    "peak": 0.3190571069717407,
+    "z": 1.353273630142212,
+    "candidates": [
+      {
+        "video": "V1",
+        "time": 39.5,
+        "score": 0.319057,
+        "gap": 0.020362,
+        "object_required": false,
+        "prominence": 1.353273630142212,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.309287,
+            "color_share": 1.0,
+            "box": [
+              0,
+              2,
+              512,
+              283
+            ]
+          },
+          {
+            "confidence": 0.204701,
+            "color_share": 1.0,
+            "box": [
+              0,
+              3,
+              512,
+              282
+            ]
+          },
+          {
+            "confidence": 0.123974,
+            "color_share": 1.0,
+            "box": [
+              8,
+              73,
+              506,
+              278
+            ]
+          },
+          {
+            "confidence": 0.106683,
+            "color_share": 1.0,
+            "box": [
+              6,
+              74,
+              508,
+              276
+            ]
+          },
+          {
+            "confidence": 0.104473,
+            "color_share": 1.0,
+            "box": [
+              164,
+              168,
+              331,
+              284
+            ]
+          },
+          {
+            "confidence": 0.098899,
+            "color_share": 1.0,
+            "box": [
+              226,
+              49,
+              293,
+              87
+            ]
+          },
+          {
+            "confidence": 0.094089,
+            "color_share": 1.0,
+            "box": [
+              1,
+              38,
+              512,
+              282
+            ]
+          },
+          {
+            "confidence": 0.091017,
+            "color_share": 1.0,
+            "box": [
+              98,
+              70,
+              511,
+              271
+            ]
+          },
+          {
+            "confidence": 0.078998,
+            "color_share": 1.0,
+            "box": [
+              91,
+              45,
+              511,
+              271
+            ]
+          },
+          {
+            "confidence": 0.074078,
+            "color_share": 1.0,
+            "box": [
+              97,
+              65,
+              511,
+              265
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "pass"
+      }
+    ],
+    "detector_calls": 1
+  },
+  {
+    "id": "Q02",
+    "subject": {
+      "noun": "bus",
+      "colors": [
+        "white"
+      ],
+      "bright": false,
+      "action": true
+    },
+    "peak": 0.36431849002838135,
+    "z": 2.894973039627075,
+    "candidates": [
+      {
+        "video": "V2",
+        "time": 20.0,
+        "score": 0.364318,
+        "gap": 0.013596,
+        "object_required": true,
+        "prominence": 2.894973039627075,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.781153,
+            "color_share": 0.083507,
+            "box": [
+              262,
+              118,
+              478,
+              198
+            ]
+          },
+          {
+            "confidence": 0.25904,
+            "color_share": 0.002111,
+            "box": [
+              0,
+              47,
+              98,
+              76
+            ]
+          },
+          {
+            "confidence": 0.207477,
+            "color_share": 0.025926,
+            "box": [
+              497,
+              46,
+              512,
+              64
+            ]
+          },
+          {
+            "confidence": 0.16456,
+            "color_share": 0.041667,
+            "box": [
+              419,
+              49,
+              447,
+              67
+            ]
+          },
+          {
+            "confidence": 0.149539,
+            "color_share": 0.038136,
+            "box": [
+              352,
+              33,
+              499,
+              66
+            ]
+          },
+          {
+            "confidence": 0.134419,
+            "color_share": 0.009211,
+            "box": [
+              419,
+              45,
+              495,
+              65
+            ]
+          },
+          {
+            "confidence": 0.115511,
+            "color_share": 0.101103,
+            "box": [
+              273,
+              81,
+              305,
+              98
+            ]
+          },
+          {
+            "confidence": 0.113304,
+            "color_share": 0.0,
+            "box": [
+              474,
+              39,
+              498,
+              65
+            ]
+          },
+          {
+            "confidence": 0.110969,
+            "color_share": 0.008439,
+            "box": [
+              419,
+              39,
+              498,
+              66
+            ]
+          },
+          {
+            "confidence": 0.11001,
+            "color_share": 0.103788,
+            "box": [
+              2,
+              144,
+              62,
+              166
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "pass"
+      }
+    ],
+    "detector_calls": 1
+  },
+  {
+    "id": "Q03",
+    "subject": {
+      "noun": "bicycle",
+      "colors": [],
+      "bright": false,
+      "action": true
+    },
+    "peak": 0.32150304317474365,
+    "z": 2.9221649169921875,
+    "candidates": [
+      {
+        "video": "V2",
+        "time": 37.5,
+        "score": 0.321503,
+        "gap": 0.000833,
+        "object_required": true,
+        "prominence": 2.9221649169921875,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.734469,
+            "color_share": 1.0,
+            "box": [
+              452,
+              170,
+              482,
+              187
+            ]
+          },
+          {
+            "confidence": 0.125094,
+            "color_share": 1.0,
+            "box": [
+              361,
+              139,
+              375,
+              153
+            ]
+          },
+          {
+            "confidence": 0.110894,
+            "color_share": 1.0,
+            "box": [
+              360,
+              137,
+              371,
+              153
+            ]
+          },
+          {
+            "confidence": 0.085489,
+            "color_share": 1.0,
+            "box": [
+              33,
+              156,
+              60,
+              168
+            ]
+          },
+          {
+            "confidence": 0.078582,
+            "color_share": 1.0,
+            "box": [
+              471,
+              133,
+              477,
+              146
+            ]
+          },
+          {
+            "confidence": 0.077818,
+            "color_share": 1.0,
+            "box": [
+              335,
+              139,
+              377,
+              154
+            ]
+          },
+          {
+            "confidence": 0.076975,
+            "color_share": 1.0,
+            "box": [
+              53,
+              172,
+              64,
+              187
+            ]
+          },
+          {
+            "confidence": 0.072542,
+            "color_share": 1.0,
+            "box": [
+              338,
+              147,
+              369,
+              156
+            ]
+          },
+          {
+            "confidence": 0.065722,
+            "color_share": 1.0,
+            "box": [
+              444,
+              118,
+              496,
+              144
+            ]
+          },
+          {
+            "confidence": 0.065703,
+            "color_share": 1.0,
+            "box": [
+              361,
+              126,
+              374,
+              159
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "pass"
+      }
+    ],
+    "detector_calls": 1
+  },
+  {
+    "id": "Q04",
+    "subject": {
+      "noun": "person",
+      "colors": [],
+      "bright": false,
+      "action": true
+    },
+    "peak": 0.2721259295940399,
+    "z": 2.4327492713928223,
+    "candidates": [
+      {
+        "video": "V1",
+        "time": 40.5,
+        "score": 0.272126,
+        "gap": 0.0387,
+        "object_required": true,
+        "prominence": 2.4327492713928223,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.749536,
+            "color_share": 1.0,
+            "box": [
+              302,
+              91,
+              358,
+              180
+            ]
+          },
+          {
+            "confidence": 0.744862,
+            "color_share": 1.0,
+            "box": [
+              176,
+              29,
+              196,
+              77
+            ]
+          },
+          {
+            "confidence": 0.728819,
+            "color_share": 1.0,
+            "box": [
+              317,
+              30,
+              337,
+              91
+            ]
+          },
+          {
+            "confidence": 0.667797,
+            "color_share": 1.0,
+            "box": [
+              243,
+              45,
+              285,
+              103
+            ]
+          },
+          {
+            "confidence": 0.656062,
+            "color_share": 1.0,
+            "box": [
+              248,
+              21,
+              268,
+              54
+            ]
+          },
+          {
+            "confidence": 0.571015,
+            "color_share": 1.0,
+            "box": [
+              382,
+              211,
+              509,
+              286
+            ]
+          },
+          {
+            "confidence": 0.484714,
+            "color_share": 1.0,
+            "box": [
+              276,
+              23,
+              299,
+              83
+            ]
+          },
+          {
+            "confidence": 0.483208,
+            "color_share": 1.0,
+            "box": [
+              350,
+              91,
+              378,
+              117
+            ]
+          },
+          {
+            "confidence": 0.435692,
+            "color_share": 1.0,
+            "box": [
+              97,
+              87,
+              128,
+              163
+            ]
+          },
+          {
+            "confidence": 0.389193,
+            "color_share": 1.0,
+            "box": [
+              118,
+              105,
+              154,
+              148
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "pass"
+      }
+    ],
+    "detector_calls": 1
+  },
+  {
+    "id": "Q05",
+    "subject": {
+      "noun": "pedestrian",
+      "colors": [],
+      "bright": false,
+      "action": true
+    },
+    "peak": 0.2394307367503643,
+    "z": 1.761512083489514,
+    "candidates": [
+      {
+        "video": "V2",
+        "time": 49.0,
+        "score": 0.239431,
+        "gap": 0.011997,
+        "object_required": true,
+        "prominence": 1.761512083489514,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.347759,
+            "color_share": 1.0,
+            "box": [
+              301,
+              174,
+              316,
+              208
+            ],
+            "competition": {
+              "target": 0.284028,
+              "rival": "skateboard",
+              "rival_score": 0.253747,
+              "margin": 0.030282
+            }
+          },
+          {
+            "confidence": 0.30452,
+            "color_share": 1.0,
+            "box": [
+              300,
+              174,
+              316,
+              207
+            ]
+          },
+          {
+            "confidence": 0.253174,
+            "color_share": 1.0,
+            "box": [
+              34,
+              132,
+              40,
+              144
+            ]
+          },
+          {
+            "confidence": 0.226671,
+            "color_share": 1.0,
+            "box": [
+              301,
+              174,
+              315,
+              206
+            ]
+          },
+          {
+            "confidence": 0.185124,
+            "color_share": 1.0,
+            "box": [
+              34,
+              132,
+              40,
+              144
+            ]
+          },
+          {
+            "confidence": 0.144818,
+            "color_share": 1.0,
+            "box": [
+              361,
+              127,
+              374,
+              157
+            ]
+          },
+          {
+            "confidence": 0.138708,
+            "color_share": 1.0,
+            "box": [
+              32,
+              131,
+              42,
+              146
+            ]
+          },
+          {
+            "confidence": 0.116174,
+            "color_share": 1.0,
+            "box": [
+              336,
+              119,
+              354,
+              154
+            ]
+          },
+          {
+            "confidence": 0.115439,
+            "color_share": 1.0,
+            "box": [
+              505,
+              72,
+              512,
+              91
+            ]
+          },
+          {
+            "confidence": 0.112033,
+            "color_share": 1.0,
+            "box": [
+              292,
+              171,
+              322,
+              209
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "pass"
+      }
+    ],
+    "detector_calls": 1
+  },
+  {
+    "id": "Q06",
+    "subject": {
+      "noun": "backpack",
+      "colors": [],
+      "bright": false,
+      "action": true
+    },
+    "peak": 0.29147541522979736,
+    "z": 3.120016574859619,
+    "candidates": [
+      {
+        "video": "V1",
+        "time": 14.5,
+        "score": 0.291475,
+        "gap": 0.032413,
+        "object_required": true,
+        "prominence": 3.120016574859619,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.343305,
+            "color_share": 1.0,
+            "box": [
+              273,
+              83,
+              290,
+              101
+            ],
+            "competition": {
+              "target": 0.304673,
+              "rival": "person",
+              "rival_score": 0.281573,
+              "margin": 0.023101
+            }
+          },
+          {
+            "confidence": 0.325898,
+            "color_share": 1.0,
+            "box": [
+              391,
+              80,
+              410,
+              106
+            ]
+          },
+          {
+            "confidence": 0.289248,
+            "color_share": 1.0,
+            "box": [
+              439,
+              227,
+              501,
+              272
+            ]
+          },
+          {
+            "confidence": 0.267809,
+            "color_share": 1.0,
+            "box": [
+              266,
+              58,
+              286,
+              74
+            ]
+          },
+          {
+            "confidence": 0.229129,
+            "color_share": 1.0,
+            "box": [
+              345,
+              133,
+              366,
+              154
+            ]
+          },
+          {
+            "confidence": 0.212738,
+            "color_share": 1.0,
+            "box": [
+              491,
+              128,
+              512,
+              157
+            ]
+          },
+          {
+            "confidence": 0.17511,
+            "color_share": 1.0,
+            "box": [
+              499,
+              107,
+              512,
+              127
+            ]
+          },
+          {
+            "confidence": 0.173219,
+            "color_share": 1.0,
+            "box": [
+              427,
+              227,
+              500,
+              285
+            ]
+          },
+          {
+            "confidence": 0.170595,
+            "color_share": 1.0,
+            "box": [
+              440,
+              228,
+              476,
+              266
+            ]
+          },
+          {
+            "confidence": 0.161097,
+            "color_share": 1.0,
+            "box": [
+              292,
+              28,
+              299,
+              47
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "pass"
+      }
+    ],
+    "detector_calls": 1
+  },
+  {
+    "id": "Q07",
+    "subject": {
+      "noun": "fire hydrant",
+      "colors": [
+        "red"
+      ],
+      "bright": false,
+      "action": false
+    },
+    "peak": 0.32397812604904175,
+    "z": 2.260829448699951,
+    "candidates": [
+      {
+        "video": "V2",
+        "time": 42.0,
+        "score": 0.323978,
+        "gap": 0.026841,
+        "object_required": true,
+        "prominence": 2.260829448699951,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.178102,
+            "color_share": 0.0,
+            "box": [
+              442,
+              167,
+              453,
+              182
+            ]
+          },
+          {
+            "confidence": 0.164559,
+            "color_share": 0.179487,
+            "box": [
+              34,
+              132,
+              40,
+              145
+            ]
+          },
+          {
+            "confidence": 0.108151,
+            "color_share": 0.469841,
+            "box": [
+              336,
+              119,
+              354,
+              154
+            ]
+          },
+          {
+            "confidence": 0.106978,
+            "color_share": 0.408488,
+            "box": [
+              361,
+              126,
+              374,
+              155
+            ]
+          },
+          {
+            "confidence": 0.098607,
+            "color_share": 0.0,
+            "box": [
+              214,
+              65,
+              234,
+              78
+            ]
+          },
+          {
+            "confidence": 0.079446,
+            "color_share": 0.0,
+            "box": [
+              245,
+              83,
+              268,
+              99
+            ]
+          },
+          {
+            "confidence": 0.075243,
+            "color_share": 0.352044,
+            "box": [
+              335,
+              117,
+              374,
+              154
+            ]
+          },
+          {
+            "confidence": 0.075171,
+            "color_share": 0.0,
+            "box": [
+              54,
+              172,
+              64,
+              187
+            ]
+          },
+          {
+            "confidence": 0.071728,
+            "color_share": 0.0,
+            "box": [
+              344,
+              61,
+              374,
+              73
+            ]
+          },
+          {
+            "confidence": 0.068369,
+            "color_share": 0.0,
+            "box": [
+              245,
+              85,
+              253,
+              98
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "pass"
+      }
+    ],
+    "detector_calls": 1
+  },
+  {
+    "id": "Q08",
+    "subject": {
+      "noun": "drink dispensers",
+      "colors": [
+        "silver"
+      ],
+      "bright": false,
+      "action": false
+    },
+    "peak": 0.326544851064682,
+    "z": 2.435126304626465,
+    "candidates": [
+      {
+        "video": "V3",
+        "time": 53.5,
+        "score": 0.326545,
+        "gap": 0.021901,
+        "object_required": true,
+        "prominence": 2.435126304626465,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.149161,
+            "color_share": 0.125,
+            "box": [
+              62,
+              125,
+              70,
+              136
+            ]
+          },
+          {
+            "confidence": 0.143405,
+            "color_share": 0.0,
+            "box": [
+              149,
+              88,
+              162,
+              100
+            ]
+          },
+          {
+            "confidence": 0.138201,
+            "color_share": 0.022727,
+            "box": [
+              6,
+              81,
+              14,
+              92
+            ]
+          },
+          {
+            "confidence": 0.138164,
+            "color_share": 0.341346,
+            "box": [
+              231,
+              118,
+              244,
+              134
+            ]
+          },
+          {
+            "confidence": 0.130507,
+            "color_share": 0.113636,
+            "box": [
+              68,
+              39,
+              76,
+              50
+            ]
+          },
+          {
+            "confidence": 0.128525,
+            "color_share": 0.0,
+            "box": [
+              387,
+              106,
+              395,
+              120
+            ]
+          },
+          {
+            "confidence": 0.124206,
+            "color_share": 0.096154,
+            "box": [
+              421,
+              116,
+              429,
+              129
+            ]
+          },
+          {
+            "confidence": 0.115665,
+            "color_share": 0.122222,
+            "box": [
+              300,
+              53,
+              309,
+              63
+            ]
+          },
+          {
+            "confidence": 0.109877,
+            "color_share": 0.623377,
+            "box": [
+              124,
+              148,
+              131,
+              159
+            ]
+          },
+          {
+            "confidence": 0.108755,
+            "color_share": 0.0,
+            "box": [
+              387,
+              110,
+              395,
+              120
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "weak detection"
+      },
+      {
+        "video": "V3",
+        "time": 44.5,
+        "score": 0.321246,
+        "gap": 0.03923,
+        "object_required": true,
+        "prominence": 2.2225124835968018,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.155907,
+            "color_share": 0.12963,
+            "box": [
+              420,
+              116,
+              429,
+              128
+            ]
+          },
+          {
+            "confidence": 0.149605,
+            "color_share": 0.03125,
+            "box": [
+              6,
+              81,
+              14,
+              93
+            ]
+          },
+          {
+            "confidence": 0.140303,
+            "color_share": 0.0,
+            "box": [
+              149,
+              88,
+              163,
+              100
+            ]
+          },
+          {
+            "confidence": 0.13409,
+            "color_share": 0.113636,
+            "box": [
+              68,
+              39,
+              76,
+              50
+            ]
+          },
+          {
+            "confidence": 0.13334,
+            "color_share": 0.0625,
+            "box": [
+              62,
+              126,
+              70,
+              136
+            ]
+          },
+          {
+            "confidence": 0.126618,
+            "color_share": 0.341346,
+            "box": [
+              231,
+              118,
+              244,
+              134
+            ]
+          },
+          {
+            "confidence": 0.115582,
+            "color_share": 0.008333,
+            "box": [
+              387,
+              105,
+              395,
+              120
+            ]
+          },
+          {
+            "confidence": 0.113189,
+            "color_share": 0.494949,
+            "box": [
+              109,
+              141,
+              120,
+              150
+            ]
+          },
+          {
+            "confidence": 0.111518,
+            "color_share": 0.0,
+            "box": [
+              387,
+              111,
+              395,
+              120
+            ]
+          },
+          {
+            "confidence": 0.105997,
+            "color_share": 0.0,
+            "box": [
+              124,
+              91,
+              131,
+              104
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "pass"
+      }
+    ],
+    "detector_calls": 2
+  },
+  {
+    "id": "Q09",
+    "subject": {
+      "noun": "snack packets",
+      "colors": [
+        "orange"
+      ],
+      "bright": false,
+      "action": false
+    },
+    "peak": 0.35308629274368286,
+    "z": 2.146031618118286,
+    "candidates": [
+      {
+        "video": "V4",
+        "time": 52.0,
+        "score": 0.353086,
+        "gap": 0.006451,
+        "object_required": true,
+        "prominence": 2.146031618118286,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.331473,
+            "color_share": 0.15873,
+            "box": [
+              259,
+              191,
+              280,
+              206
+            ]
+          },
+          {
+            "confidence": 0.280863,
+            "color_share": 0.106996,
+            "box": [
+              259,
+              205,
+              286,
+              214
+            ]
+          },
+          {
+            "confidence": 0.246111,
+            "color_share": 0.040134,
+            "box": [
+              266,
+              167,
+              289,
+              180
+            ]
+          },
+          {
+            "confidence": 0.236612,
+            "color_share": 0.11756,
+            "box": [
+              258,
+              190,
+              286,
+              214
+            ]
+          },
+          {
+            "confidence": 0.205957,
+            "color_share": 0.054545,
+            "box": [
+              265,
+              171,
+              287,
+              181
+            ]
+          },
+          {
+            "confidence": 0.203161,
+            "color_share": 0.0,
+            "box": [
+              249,
+              160,
+              262,
+              167
+            ]
+          },
+          {
+            "confidence": 0.198674,
+            "color_share": 0.0,
+            "box": [
+              254,
+              175,
+              267,
+              181
+            ]
+          },
+          {
+            "confidence": 0.198099,
+            "color_share": 0.0,
+            "box": [
+              262,
+              151,
+              273,
+              158
+            ]
+          },
+          {
+            "confidence": 0.1859,
+            "color_share": 0.008721,
+            "box": [
+              249,
+              151,
+              292,
+              183
+            ]
+          },
+          {
+            "confidence": 0.185371,
+            "color_share": 0.0,
+            "box": [
+              266,
+              162,
+              280,
+              169
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "pass"
+      }
+    ],
+    "detector_calls": 1
+  },
+  {
+    "id": "Q10",
+    "subject": {
+      "noun": "person",
+      "colors": [],
+      "bright": false,
+      "action": true
+    },
+    "peak": 0.3636398911476135,
+    "z": 1.9821594953536987,
+    "candidates": [
+      {
+        "video": "V3",
+        "time": 9.0,
+        "score": 0.36364,
+        "gap": 0.034513,
+        "object_required": true,
+        "prominence": 1.9821594953536987,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.843724,
+            "color_share": 1.0,
+            "box": [
+              207,
+              102,
+              216,
+              134
+            ]
+          },
+          {
+            "confidence": 0.785726,
+            "color_share": 1.0,
+            "box": [
+              249,
+              102,
+              261,
+              140
+            ]
+          },
+          {
+            "confidence": 0.768149,
+            "color_share": 1.0,
+            "box": [
+              442,
+              97,
+              457,
+              134
+            ]
+          },
+          {
+            "confidence": 0.71101,
+            "color_share": 1.0,
+            "box": [
+              313,
+              95,
+              322,
+              118
+            ]
+          },
+          {
+            "confidence": 0.686275,
+            "color_share": 1.0,
+            "box": [
+              323,
+              91,
+              336,
+              113
+            ]
+          },
+          {
+            "confidence": 0.259485,
+            "color_share": 1.0,
+            "box": [
+              421,
+              117,
+              429,
+              129
+            ]
+          },
+          {
+            "confidence": 0.235908,
+            "color_share": 1.0,
+            "box": [
+              301,
+              53,
+              310,
+              71
+            ]
+          },
+          {
+            "confidence": 0.22677,
+            "color_share": 1.0,
+            "box": [
+              124,
+              92,
+              131,
+              104
+            ]
+          },
+          {
+            "confidence": 0.218552,
+            "color_share": 1.0,
+            "box": [
+              242,
+              88,
+              246,
+              99
+            ]
+          },
+          {
+            "confidence": 0.216927,
+            "color_share": 1.0,
+            "box": [
+              387,
+              106,
+              394,
+              120
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "pass"
+      }
+    ],
+    "detector_calls": 1
+  },
+  {
+    "id": "Q11",
+    "subject": {
+      "noun": "person",
+      "colors": [],
+      "bright": false,
+      "action": true
+    },
+    "peak": 0.3067643940448761,
+    "z": 2.0311434268951416,
+    "candidates": [
+      {
+        "video": "V4",
+        "time": 33.5,
+        "score": 0.306764,
+        "gap": 0.023741,
+        "object_required": true,
+        "prominence": 2.0311434268951416,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.837979,
+            "color_share": 1.0,
+            "box": [
+              314,
+              127,
+              341,
+              219
+            ]
+          },
+          {
+            "confidence": 0.699217,
+            "color_share": 1.0,
+            "box": [
+              250,
+              103,
+              262,
+              136
+            ]
+          },
+          {
+            "confidence": 0.676091,
+            "color_share": 1.0,
+            "box": [
+              261,
+              97,
+              271,
+              126
+            ]
+          },
+          {
+            "confidence": 0.674707,
+            "color_share": 1.0,
+            "box": [
+              227,
+              129,
+              253,
+              201
+            ]
+          },
+          {
+            "confidence": 0.375142,
+            "color_share": 1.0,
+            "box": [
+              297,
+              154,
+              316,
+              201
+            ]
+          },
+          {
+            "confidence": 0.305435,
+            "color_share": 1.0,
+            "box": [
+              295,
+              152,
+              316,
+              201
+            ]
+          },
+          {
+            "confidence": 0.251615,
+            "color_share": 1.0,
+            "box": [
+              294,
+              149,
+              316,
+              186
+            ]
+          },
+          {
+            "confidence": 0.250348,
+            "color_share": 1.0,
+            "box": [
+              219,
+              188,
+              271,
+              252
+            ]
+          },
+          {
+            "confidence": 0.2463,
+            "color_share": 1.0,
+            "box": [
+              219,
+              188,
+              231,
+              249
+            ]
+          },
+          {
+            "confidence": 0.223399,
+            "color_share": 1.0,
+            "box": [
+              220,
+              188,
+              271,
+              228
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "pass"
+      }
+    ],
+    "detector_calls": 1
+  },
+  {
+    "id": "Q12",
+    "subject": {
+      "noun": "person",
+      "colors": [],
+      "bright": false,
+      "action": true
+    },
+    "peak": 0.35967814922332764,
+    "z": 2.4419665336608887,
+    "candidates": [
+      {
+        "video": "V3",
+        "time": 53.5,
+        "score": 0.359678,
+        "gap": 0.014136,
+        "object_required": true,
+        "prominence": 2.4419665336608887,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.824541,
+            "color_share": 1.0,
+            "box": [
+              112,
+              121,
+              129,
+              155
+            ]
+          },
+          {
+            "confidence": 0.7955,
+            "color_share": 1.0,
+            "box": [
+              261,
+              92,
+              270,
+              121
+            ]
+          },
+          {
+            "confidence": 0.670969,
+            "color_share": 1.0,
+            "box": [
+              205,
+              124,
+              227,
+              173
+            ]
+          },
+          {
+            "confidence": 0.610604,
+            "color_share": 1.0,
+            "box": [
+              327,
+              93,
+              339,
+              111
+            ]
+          },
+          {
+            "confidence": 0.463877,
+            "color_share": 1.0,
+            "box": [
+              344,
+              93,
+              355,
+              109
+            ]
+          },
+          {
+            "confidence": 0.458656,
+            "color_share": 1.0,
+            "box": [
+              353,
+              94,
+              364,
+              111
+            ]
+          },
+          {
+            "confidence": 0.261863,
+            "color_share": 1.0,
+            "box": [
+              124,
+              92,
+              131,
+              104
+            ]
+          },
+          {
+            "confidence": 0.260864,
+            "color_share": 1.0,
+            "box": [
+              352,
+              94,
+              369,
+              126
+            ]
+          },
+          {
+            "confidence": 0.246834,
+            "color_share": 1.0,
+            "box": [
+              301,
+              53,
+              310,
+              71
+            ]
+          },
+          {
+            "confidence": 0.243479,
+            "color_share": 1.0,
+            "box": [
+              421,
+              116,
+              428,
+              128
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "pass"
+      }
+    ],
+    "detector_calls": 1
+  },
+  {
+    "id": "Q13",
+    "subject": {
+      "noun": "person",
+      "colors": [],
+      "bright": false,
+      "action": true
+    },
+    "peak": 0.34119415283203125,
+    "z": 2.1458499431610107,
+    "candidates": [
+      {
+        "video": "V4",
+        "time": 44.0,
+        "score": 0.341194,
+        "gap": 0.020489,
+        "object_required": true,
+        "prominence": 2.1458499431610107,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.747779,
+            "color_share": 1.0,
+            "box": [
+              232,
+              129,
+              258,
+              202
+            ]
+          },
+          {
+            "confidence": 0.726852,
+            "color_share": 1.0,
+            "box": [
+              302,
+              129,
+              331,
+              225
+            ]
+          },
+          {
+            "confidence": 0.661126,
+            "color_share": 1.0,
+            "box": [
+              248,
+              103,
+              258,
+              133
+            ]
+          },
+          {
+            "confidence": 0.651502,
+            "color_share": 1.0,
+            "box": [
+              285,
+              129,
+              311,
+              205
+            ]
+          },
+          {
+            "confidence": 0.465164,
+            "color_share": 1.0,
+            "box": [
+              279,
+              120,
+              298,
+              154
+            ]
+          },
+          {
+            "confidence": 0.402249,
+            "color_share": 1.0,
+            "box": [
+              220,
+              188,
+              271,
+              253
+            ]
+          },
+          {
+            "confidence": 0.376034,
+            "color_share": 1.0,
+            "box": [
+              219,
+              188,
+              231,
+              249
+            ]
+          },
+          {
+            "confidence": 0.259881,
+            "color_share": 1.0,
+            "box": [
+              281,
+              122,
+              303,
+              167
+            ]
+          },
+          {
+            "confidence": 0.25355,
+            "color_share": 1.0,
+            "box": [
+              278,
+              133,
+              292,
+              167
+            ]
+          },
+          {
+            "confidence": 0.237139,
+            "color_share": 1.0,
+            "box": [
+              221,
+              188,
+              270,
+              225
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "pass"
+      }
+    ],
+    "detector_calls": 1
+  },
+  {
+    "id": "Q14",
+    "subject": {
+      "noun": "cyclist",
+      "colors": [],
+      "bright": false,
+      "action": true
+    },
+    "peak": 0.3393375277519226,
+    "z": 2.654172658920288,
+    "candidates": [
+      {
+        "video": "V3",
+        "time": 36.5,
+        "score": 0.339338,
+        "gap": 0.081745,
+        "object_required": true,
+        "prominence": 2.654172658920288,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "subject too far from peak"
+      },
+      {
+        "video": "V3",
+        "time": 36.0,
+        "score": 0.33607,
+        "gap": 0.084194,
+        "object_required": true,
+        "prominence": 2.5440492630004883,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "subject too far from peak"
+      },
+      {
+        "video": "V3",
+        "time": 35.5,
+        "score": 0.33498,
+        "gap": 0.092667,
+        "object_required": true,
+        "prominence": 2.507317304611206,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "subject too far from peak"
+      },
+      {
+        "video": "V3",
+        "time": 43.5,
+        "score": 0.333204,
+        "gap": 0.061085,
+        "object_required": true,
+        "prominence": 2.4474399089813232,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "subject too far from peak"
+      },
+      {
+        "video": "V3",
+        "time": 38.5,
+        "score": 0.329922,
+        "gap": 0.084841,
+        "object_required": true,
+        "prominence": 2.3368382453918457,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "subject too far from peak"
+      }
+    ],
+    "detector_calls": 0
+  },
+  {
+    "id": "Q15",
+    "subject": {
+      "noun": "freestanding sign",
+      "colors": [],
+      "bright": false,
+      "action": false
+    },
+    "peak": 0.30724799633026123,
+    "z": 1.898228406906128,
+    "candidates": [
+      {
+        "video": "V1",
+        "time": 14.5,
+        "score": 0.307248,
+        "gap": 0.05027,
+        "object_required": true,
+        "prominence": 1.898228406906128,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "outside verification budget"
+      },
+      {
+        "video": "V1",
+        "time": 42.5,
+        "score": 0.306497,
+        "gap": 0.04009,
+        "object_required": true,
+        "prominence": 1.8661829233169556,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "outside verification budget"
+      },
+      {
+        "video": "V1",
+        "time": 50.0,
+        "score": 0.306053,
+        "gap": 0.030815,
+        "object_required": true,
+        "prominence": 1.8472319841384888,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.230337,
+            "color_share": 1.0,
+            "box": [
+              4,
+              141,
+              41,
+              218
+            ],
+            "competition": {
+              "target": 0.287045,
+              "rival": "parking meter",
+              "rival_score": 0.276837,
+              "margin": 0.010208
+            }
+          },
+          {
+            "confidence": 0.202839,
+            "color_share": 1.0,
+            "box": [
+              371,
+              37,
+              388,
+              88
+            ]
+          },
+          {
+            "confidence": 0.186387,
+            "color_share": 1.0,
+            "box": [
+              4,
+              141,
+              24,
+              167
+            ]
+          },
+          {
+            "confidence": 0.164797,
+            "color_share": 1.0,
+            "box": [
+              372,
+              37,
+              387,
+              50
+            ]
+          },
+          {
+            "confidence": 0.145745,
+            "color_share": 1.0,
+            "box": [
+              302,
+              35,
+              324,
+              83
+            ]
+          },
+          {
+            "confidence": 0.128963,
+            "color_share": 1.0,
+            "box": [
+              2,
+              40,
+              112,
+              199
+            ]
+          },
+          {
+            "confidence": 0.112579,
+            "color_share": 1.0,
+            "box": [
+              401,
+              10,
+              447,
+              38
+            ]
+          },
+          {
+            "confidence": 0.110102,
+            "color_share": 1.0,
+            "box": [
+              301,
+              30,
+              329,
+              84
+            ]
+          },
+          {
+            "confidence": 0.10422,
+            "color_share": 1.0,
+            "box": [
+              372,
+              7,
+              389,
+              88
+            ]
+          },
+          {
+            "confidence": 0.103288,
+            "color_share": 1.0,
+            "box": [
+              305,
+              16,
+              330,
+              36
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "ambiguous label"
+      },
+      {
+        "video": "V1",
+        "time": 49.0,
+        "score": 0.304333,
+        "gap": 0.039405,
+        "object_required": true,
+        "prominence": 1.7737895250320435,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.242793,
+            "color_share": 1.0,
+            "box": [
+              4,
+              141,
+              41,
+              218
+            ],
+            "competition": {
+              "target": 0.290837,
+              "rival": "parking meter",
+              "rival_score": 0.277273,
+              "margin": 0.013564
+            }
+          },
+          {
+            "confidence": 0.201527,
+            "color_share": 1.0,
+            "box": [
+              4,
+              141,
+              24,
+              167
+            ]
+          },
+          {
+            "confidence": 0.160856,
+            "color_share": 1.0,
+            "box": [
+              371,
+              38,
+              388,
+              86
+            ]
+          },
+          {
+            "confidence": 0.158235,
+            "color_share": 1.0,
+            "box": [
+              371,
+              37,
+              387,
+              50
+            ]
+          },
+          {
+            "confidence": 0.13312,
+            "color_share": 1.0,
+            "box": [
+              302,
+              15,
+              331,
+              83
+            ]
+          },
+          {
+            "confidence": 0.125792,
+            "color_share": 1.0,
+            "box": [
+              401,
+              10,
+              447,
+              38
+            ]
+          },
+          {
+            "confidence": 0.118039,
+            "color_share": 1.0,
+            "box": [
+              2,
+              39,
+              112,
+              201
+            ]
+          },
+          {
+            "confidence": 0.101574,
+            "color_share": 1.0,
+            "box": [
+              487,
+              28,
+              512,
+              113
+            ]
+          },
+          {
+            "confidence": 0.099791,
+            "color_share": 1.0,
+            "box": [
+              305,
+              16,
+              329,
+              37
+            ]
+          },
+          {
+            "confidence": 0.097223,
+            "color_share": 1.0,
+            "box": [
+              0,
+              249,
+              46,
+              287
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "ambiguous label"
+      },
+      {
+        "video": "V1",
+        "time": 51.0,
+        "score": 0.303131,
+        "gap": 0.035793,
+        "object_required": true,
+        "prominence": 1.7224674224853516,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "outside verification budget"
+      }
+    ],
+    "detector_calls": 2
+  },
+  {
+    "id": "Q16",
+    "subject": {
+      "noun": "school bus",
+      "colors": [
+        "yellow"
+      ],
+      "bright": true,
+      "action": true
+    },
+    "peak": 0.3165074586868286,
+    "z": 2.340894937515259,
+    "candidates": [
+      {
+        "video": "V2",
+        "time": 17.5,
+        "score": 0.316507,
+        "gap": 0.0031,
+        "object_required": true,
+        "prominence": 2.340894937515259,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.874829,
+            "color_share": 0.0,
+            "box": [
+              102,
+              128,
+              334,
+              229
+            ]
+          },
+          {
+            "confidence": 0.120986,
+            "color_share": 0.0,
+            "box": [
+              0,
+              47,
+              97,
+              76
+            ]
+          },
+          {
+            "confidence": 0.108489,
+            "color_share": 0.0,
+            "box": [
+              335,
+              116,
+              375,
+              153
+            ]
+          },
+          {
+            "confidence": 0.079699,
+            "color_share": 0.0,
+            "box": [
+              1,
+              144,
+              62,
+              166
+            ]
+          },
+          {
+            "confidence": 0.066776,
+            "color_share": 0.0,
+            "box": [
+              336,
+              116,
+              374,
+              140
+            ]
+          },
+          {
+            "confidence": 0.065357,
+            "color_share": 0.0,
+            "box": [
+              345,
+              117,
+              374,
+              136
+            ]
+          },
+          {
+            "confidence": 0.065049,
+            "color_share": 0.0,
+            "box": [
+              367,
+              169,
+              460,
+              207
+            ]
+          },
+          {
+            "confidence": 0.063818,
+            "color_share": 0.0,
+            "box": [
+              273,
+              81,
+              305,
+              98
+            ]
+          },
+          {
+            "confidence": 0.062968,
+            "color_share": 0.0,
+            "box": [
+              214,
+              65,
+              234,
+              78
+            ]
+          },
+          {
+            "confidence": 0.062183,
+            "color_share": 0.0,
+            "box": [
+              34,
+              132,
+              40,
+              144
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "color mismatch"
+      },
+      {
+        "video": "V2",
+        "time": 54.0,
+        "score": 0.309159,
+        "gap": 0.051214,
+        "object_required": true,
+        "prominence": 2.1489124298095703,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "outside verification budget"
+      },
+      {
+        "video": "V2",
+        "time": 50.0,
+        "score": 0.307599,
+        "gap": 0.027884,
+        "object_required": true,
+        "prominence": 2.108149290084839,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.526806,
+            "color_share": 0.0,
+            "box": [
+              469,
+              52,
+              512,
+              79
+            ]
+          },
+          {
+            "confidence": 0.314465,
+            "color_share": 0.0,
+            "box": [
+              0,
+              47,
+              97,
+              75
+            ]
+          },
+          {
+            "confidence": 0.200376,
+            "color_share": 0.0,
+            "box": [
+              333,
+              116,
+              375,
+              153
+            ]
+          },
+          {
+            "confidence": 0.194239,
+            "color_share": 0.0,
+            "box": [
+              244,
+              54,
+              269,
+              63
+            ]
+          },
+          {
+            "confidence": 0.193679,
+            "color_share": 0.0,
+            "box": [
+              387,
+              56,
+              423,
+              70
+            ]
+          },
+          {
+            "confidence": 0.185214,
+            "color_share": 0.0,
+            "box": [
+              245,
+              83,
+              268,
+              100
+            ]
+          },
+          {
+            "confidence": 0.163806,
+            "color_share": 0.0,
+            "box": [
+              273,
+              81,
+              305,
+              99
+            ]
+          },
+          {
+            "confidence": 0.162386,
+            "color_share": 0.0,
+            "box": [
+              305,
+              80,
+              335,
+              97
+            ]
+          },
+          {
+            "confidence": 0.156689,
+            "color_share": 0.0,
+            "box": [
+              367,
+              169,
+              460,
+              207
+            ]
+          },
+          {
+            "confidence": 0.151386,
+            "color_share": 0.0,
+            "box": [
+              231,
+              136,
+              277,
+              162
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "color mismatch"
+      },
+      {
+        "video": "V2",
+        "time": 20.0,
+        "score": 0.30645,
+        "gap": 0.017049,
+        "object_required": true,
+        "prominence": 2.078134775161743,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "outside verification budget"
+      },
+      {
+        "video": "V2",
+        "time": 51.0,
+        "score": 0.305843,
+        "gap": 0.033941,
+        "object_required": true,
+        "prominence": 2.0622737407684326,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "outside verification budget"
+      }
+    ],
+    "detector_calls": 2
+  },
+  {
+    "id": "Q17",
+    "subject": {
+      "noun": "handbag",
+      "colors": [],
+      "bright": false,
+      "action": true
+    },
+    "peak": 0.2812561094760895,
+    "z": 2.1205105781555176,
+    "candidates": [
+      {
+        "video": "V1",
+        "time": 59.0,
+        "score": 0.281256,
+        "gap": 0.014985,
+        "object_required": true,
+        "prominence": 2.1205105781555176,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.630988,
+            "color_share": 1.0,
+            "box": [
+              344,
+              134,
+              366,
+              155
+            ]
+          },
+          {
+            "confidence": 0.519667,
+            "color_share": 1.0,
+            "box": [
+              274,
+              85,
+              291,
+              101
+            ]
+          },
+          {
+            "confidence": 0.427441,
+            "color_share": 1.0,
+            "box": [
+              227,
+              60,
+              242,
+              73
+            ]
+          },
+          {
+            "confidence": 0.378767,
+            "color_share": 1.0,
+            "box": [
+              440,
+              229,
+              500,
+              269
+            ]
+          },
+          {
+            "confidence": 0.348745,
+            "color_share": 1.0,
+            "box": [
+              264,
+              57,
+              287,
+              75
+            ]
+          },
+          {
+            "confidence": 0.305327,
+            "color_share": 1.0,
+            "box": [
+              437,
+              134,
+              446,
+              151
+            ]
+          },
+          {
+            "confidence": 0.304398,
+            "color_share": 1.0,
+            "box": [
+              390,
+              80,
+              410,
+              106
+            ]
+          },
+          {
+            "confidence": 0.28906,
+            "color_share": 1.0,
+            "box": [
+              447,
+              96,
+              456,
+              111
+            ]
+          },
+          {
+            "confidence": 0.278718,
+            "color_share": 1.0,
+            "box": [
+              491,
+              129,
+              512,
+              158
+            ]
+          },
+          {
+            "confidence": 0.232731,
+            "color_share": 1.0,
+            "box": [
+              498,
+              112,
+              512,
+              130
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "pass"
+      }
+    ],
+    "detector_calls": 1
+  },
+  {
+    "id": "Q18",
+    "subject": {
+      "noun": "motorcycle helmet",
+      "colors": [
+        "yellow"
+      ],
+      "bright": true,
+      "action": true
+    },
+    "peak": 0.3016449213027954,
+    "z": 2.921381711959839,
+    "candidates": [
+      {
+        "video": "V4",
+        "time": 0.0,
+        "score": 0.301645,
+        "gap": 0.006116,
+        "object_required": true,
+        "prominence": 2.921381711959839,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.222653,
+            "color_share": 0.0,
+            "box": [
+              297,
+              123,
+              307,
+              129
+            ]
+          },
+          {
+            "confidence": 0.213815,
+            "color_share": 0.0,
+            "box": [
+              277,
+              114,
+              284,
+              120
+            ]
+          },
+          {
+            "confidence": 0.170829,
+            "color_share": 0.0,
+            "box": [
+              256,
+              146,
+              262,
+              152
+            ]
+          },
+          {
+            "confidence": 0.153241,
+            "color_share": 0.0,
+            "box": [
+              250,
+              154,
+              256,
+              161
+            ]
+          },
+          {
+            "confidence": 0.137606,
+            "color_share": 0.0,
+            "box": [
+              297,
+              127,
+              306,
+              131
+            ]
+          },
+          {
+            "confidence": 0.135643,
+            "color_share": 0.0,
+            "box": [
+              276,
+              113,
+              285,
+              126
+            ]
+          },
+          {
+            "confidence": 0.127825,
+            "color_share": 0.0,
+            "box": [
+              229,
+              142,
+              242,
+              154
+            ]
+          },
+          {
+            "confidence": 0.121779,
+            "color_share": 0.0,
+            "box": [
+              265,
+              151,
+              274,
+              160
+            ]
+          },
+          {
+            "confidence": 0.116471,
+            "color_share": 0.0,
+            "box": [
+              277,
+              113,
+              284,
+              118
+            ]
+          },
+          {
+            "confidence": 0.115883,
+            "color_share": 0.0,
+            "box": [
+              252,
+              88,
+              256,
+              94
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "color mismatch"
+      },
+      {
+        "video": "V4",
+        "time": 10.0,
+        "score": 0.289648,
+        "gap": 0.042833,
+        "object_required": true,
+        "prominence": 2.397413969039917,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.267317,
+            "color_share": 0.0,
+            "box": [
+              230,
+              189,
+              240,
+              195
+            ]
+          },
+          {
+            "confidence": 0.182248,
+            "color_share": 0.0,
+            "box": [
+              232,
+              188,
+              240,
+              193
+            ]
+          },
+          {
+            "confidence": 0.161601,
+            "color_share": 0.0,
+            "box": [
+              306,
+              124,
+              316,
+              131
+            ]
+          },
+          {
+            "confidence": 0.157233,
+            "color_share": 0.0,
+            "box": [
+              234,
+              104,
+              244,
+              114
+            ]
+          },
+          {
+            "confidence": 0.151224,
+            "color_share": 0.0,
+            "box": [
+              255,
+              147,
+              262,
+              152
+            ]
+          },
+          {
+            "confidence": 0.149065,
+            "color_share": 0.0,
+            "box": [
+              299,
+              118,
+              306,
+              123
+            ]
+          },
+          {
+            "confidence": 0.139091,
+            "color_share": 0.0,
+            "box": [
+              227,
+              114,
+              237,
+              121
+            ]
+          },
+          {
+            "confidence": 0.133263,
+            "color_share": 0.0,
+            "box": [
+              249,
+              160,
+              258,
+              168
+            ]
+          },
+          {
+            "confidence": 0.131772,
+            "color_share": 0.0,
+            "box": [
+              251,
+              158,
+              262,
+              167
+            ]
+          },
+          {
+            "confidence": 0.12846,
+            "color_share": 0.0,
+            "box": [
+              254,
+              149,
+              263,
+              161
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "weak subject match"
+      },
+      {
+        "video": "V4",
+        "time": 54.0,
+        "score": 0.288865,
+        "gap": 0.04313,
+        "object_required": true,
+        "prominence": 2.363218307495117,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "outside verification budget"
+      },
+      {
+        "video": "V4",
+        "time": 11.5,
+        "score": 0.283683,
+        "gap": 0.053154,
+        "object_required": true,
+        "prominence": 2.1368985176086426,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "outside verification budget"
+      },
+      {
+        "video": "V4",
+        "time": 12.5,
+        "score": 0.283249,
+        "gap": 0.048052,
+        "object_required": true,
+        "prominence": 2.1179652214050293,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "outside verification budget"
+      }
+    ],
+    "detector_calls": 2
+  },
+  {
+    "id": "Q19",
+    "subject": {
+      "noun": "exchange",
+      "colors": [],
+      "bright": false,
+      "action": true
+    },
+    "peak": 0.3103991746902466,
+    "z": 1.832519292831421,
+    "candidates": [
+      {
+        "video": "V4",
+        "time": 11.0,
+        "score": 0.310399,
+        "gap": 0.00602,
+        "object_required": false,
+        "prominence": 1.832519292831421,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "pass"
+      }
+    ],
+    "detector_calls": 0
+  },
+  {
+    "id": "Q20",
+    "subject": {
+      "noun": "bicycle",
+      "colors": [
+        "red"
+      ],
+      "bright": false,
+      "action": true
+    },
+    "peak": 0.3022218644618988,
+    "z": 2.5231006145477295,
+    "candidates": [
+      {
+        "video": "V1",
+        "time": 55.0,
+        "score": 0.302222,
+        "gap": 0.115719,
+        "object_required": true,
+        "prominence": 2.5231006145477295,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "subject too far from peak"
+      },
+      {
+        "video": "V1",
+        "time": 3.0,
+        "score": 0.300485,
+        "gap": 0.091036,
+        "object_required": true,
+        "prominence": 2.4374136924743652,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "subject too far from peak"
+      },
+      {
+        "video": "V1",
+        "time": 56.0,
+        "score": 0.299107,
+        "gap": 0.103129,
+        "object_required": true,
+        "prominence": 2.3694252967834473,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "subject too far from peak"
+      },
+      {
+        "video": "V1",
+        "time": 19.5,
+        "score": 0.297864,
+        "gap": 0.110374,
+        "object_required": true,
+        "prominence": 2.308089017868042,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "subject too far from peak"
+      },
+      {
+        "video": "V1",
+        "time": 21.5,
+        "score": 0.295784,
+        "gap": 0.119757,
+        "object_required": true,
+        "prominence": 2.2054898738861084,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "subject too far from peak"
+      }
+    ],
+    "detector_calls": 0
+  },
+  {
+    "id": "H01",
+    "subject": {
+      "noun": "hat",
+      "colors": [
+        "red"
+      ],
+      "bright": false,
+      "action": true
+    },
+    "peak": 0.3224003314971924,
+    "z": 2.154630661010742,
+    "candidates": [
+      {
+        "video": "V1",
+        "time": 55.0,
+        "score": 0.3224,
+        "gap": 0.050306,
+        "object_required": true,
+        "prominence": 2.154630661010742,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "outside verification budget"
+      },
+      {
+        "video": "V1",
+        "time": 29.5,
+        "score": 0.319832,
+        "gap": 0.031333,
+        "object_required": true,
+        "prominence": 2.067232847213745,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.347999,
+            "color_share": 0.269231,
+            "box": [
+              330,
+              92,
+              348,
+              105
+            ]
+          },
+          {
+            "confidence": 0.32324,
+            "color_share": 0.763889,
+            "box": [
+              271,
+              47,
+              280,
+              55
+            ]
+          },
+          {
+            "confidence": 0.215184,
+            "color_share": 0.02807,
+            "box": [
+              116,
+              99,
+              135,
+              114
+            ]
+          },
+          {
+            "confidence": 0.176745,
+            "color_share": 0.0,
+            "box": [
+              313,
+              110,
+              325,
+              121
+            ]
+          },
+          {
+            "confidence": 0.176259,
+            "color_share": 0.0,
+            "box": [
+              325,
+              30,
+              333,
+              34
+            ]
+          },
+          {
+            "confidence": 0.169374,
+            "color_share": 0.0,
+            "box": [
+              96,
+              86,
+              107,
+              93
+            ]
+          },
+          {
+            "confidence": 0.166699,
+            "color_share": 0.0,
+            "box": [
+              282,
+              19,
+              290,
+              26
+            ]
+          },
+          {
+            "confidence": 0.15413,
+            "color_share": 0.0,
+            "box": [
+              269,
+              22,
+              276,
+              26
+            ]
+          },
+          {
+            "confidence": 0.15387,
+            "color_share": 0.008547,
+            "box": [
+              317,
+              166,
+              330,
+              175
+            ]
+          },
+          {
+            "confidence": 0.152613,
+            "color_share": 0.0,
+            "box": [
+              325,
+              31,
+              333,
+              36
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "pass"
+      }
+    ],
+    "detector_calls": 1
+  },
+  {
+    "id": "H02",
+    "subject": {
+      "noun": "bench",
+      "colors": [
+        "yellow"
+      ],
+      "bright": true,
+      "action": false
+    },
+    "peak": 0.31153079867362976,
+    "z": 2.078613042831421,
+    "candidates": [
+      {
+        "video": "V1",
+        "time": 50.0,
+        "score": 0.311531,
+        "gap": 0.011145,
+        "object_required": true,
+        "prominence": 2.078613042831421,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.627763,
+            "color_share": 0.000715,
+            "box": [
+              165,
+              167,
+              331,
+              285
+            ]
+          },
+          {
+            "confidence": 0.612614,
+            "color_share": 0.0,
+            "box": [
+              374,
+              78,
+              451,
+              133
+            ]
+          },
+          {
+            "confidence": 0.609798,
+            "color_share": 0.0,
+            "box": [
+              322,
+              115,
+              415,
+              188
+            ]
+          },
+          {
+            "confidence": 0.548114,
+            "color_share": 0.0,
+            "box": [
+              153,
+              75,
+              226,
+              127
+            ]
+          },
+          {
+            "confidence": 0.538199,
+            "color_share": 0.0,
+            "box": [
+              225,
+              52,
+              291,
+              85
+            ]
+          },
+          {
+            "confidence": 0.291188,
+            "color_share": 0.0,
+            "box": [
+              490,
+              111,
+              512,
+              158
+            ]
+          },
+          {
+            "confidence": 0.268361,
+            "color_share": 0.0,
+            "box": [
+              434,
+              213,
+              512,
+              286
+            ]
+          },
+          {
+            "confidence": 0.239812,
+            "color_share": 0.0,
+            "box": [
+              462,
+              173,
+              512,
+              216
+            ]
+          },
+          {
+            "confidence": 0.220849,
+            "color_share": 0.0,
+            "box": [
+              225,
+              52,
+              271,
+              84
+            ]
+          },
+          {
+            "confidence": 0.212,
+            "color_share": 0.0,
+            "box": [
+              383,
+              76,
+              458,
+              113
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "color mismatch"
+      },
+      {
+        "video": "V1",
+        "time": 44.5,
+        "score": 0.310375,
+        "gap": 0.00717,
+        "object_required": true,
+        "prominence": 2.037163734436035,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.619555,
+            "color_share": 0.000761,
+            "box": [
+              164,
+              167,
+              331,
+              285
+            ]
+          },
+          {
+            "confidence": 0.595771,
+            "color_share": 0.0,
+            "box": [
+              320,
+              114,
+              415,
+              188
+            ]
+          },
+          {
+            "confidence": 0.571455,
+            "color_share": 0.0,
+            "box": [
+              375,
+              78,
+              450,
+              132
+            ]
+          },
+          {
+            "confidence": 0.542991,
+            "color_share": 0.0,
+            "box": [
+              153,
+              75,
+              227,
+              126
+            ]
+          },
+          {
+            "confidence": 0.535091,
+            "color_share": 0.0,
+            "box": [
+              225,
+              52,
+              292,
+              86
+            ]
+          },
+          {
+            "confidence": 0.311736,
+            "color_share": 0.0,
+            "box": [
+              426,
+              215,
+              511,
+              286
+            ]
+          },
+          {
+            "confidence": 0.308843,
+            "color_share": 0.0,
+            "box": [
+              462,
+              173,
+              512,
+              215
+            ]
+          },
+          {
+            "confidence": 0.294379,
+            "color_share": 0.0,
+            "box": [
+              383,
+              76,
+              458,
+              112
+            ]
+          },
+          {
+            "confidence": 0.276541,
+            "color_share": 0.0,
+            "box": [
+              491,
+              107,
+              512,
+              159
+            ]
+          },
+          {
+            "confidence": 0.270617,
+            "color_share": 0.0,
+            "box": [
+              462,
+              174,
+              512,
+              220
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "color mismatch"
+      },
+      {
+        "video": "V1",
+        "time": 49.0,
+        "score": 0.309681,
+        "gap": 0.021831,
+        "object_required": true,
+        "prominence": 2.0122897624969482,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "outside verification budget"
+      },
+      {
+        "video": "V1",
+        "time": 46.0,
+        "score": 0.308944,
+        "gap": 0.00532,
+        "object_required": true,
+        "prominence": 1.9858360290527344,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "outside verification budget"
+      },
+      {
+        "video": "V1",
+        "time": 51.5,
+        "score": 0.308678,
+        "gap": 0.007627,
+        "object_required": true,
+        "prominence": 1.976300597190857,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "outside verification budget"
+      }
+    ],
+    "detector_calls": 2
+  },
+  {
+    "id": "H03",
+    "subject": {
+      "noun": "lockers",
+      "colors": [],
+      "bright": false,
+      "action": false
+    },
+    "peak": 0.37607938051223755,
+    "z": 2.386418581008911,
+    "candidates": [
+      {
+        "video": "V4",
+        "time": 0.0,
+        "score": 0.376079,
+        "gap": 0.0,
+        "object_required": true,
+        "prominence": 2.386418581008911,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.567538,
+            "color_share": 1.0,
+            "box": [
+              334,
+              102,
+              506,
+              284
+            ],
+            "competition": {
+              "target": 0.32285,
+              "rival": "bench",
+              "rival_score": 0.279782,
+              "margin": 0.043068
+            }
+          },
+          {
+            "confidence": 0.226098,
+            "color_share": 1.0,
+            "box": [
+              226,
+              84,
+              242,
+              114
+            ]
+          },
+          {
+            "confidence": 0.219592,
+            "color_share": 1.0,
+            "box": [
+              227,
+              137,
+              250,
+              161
+            ]
+          },
+          {
+            "confidence": 0.186855,
+            "color_share": 1.0,
+            "box": [
+              259,
+              78,
+              282,
+              108
+            ]
+          },
+          {
+            "confidence": 0.18169,
+            "color_share": 1.0,
+            "box": [
+              225,
+              83,
+              244,
+              129
+            ]
+          },
+          {
+            "confidence": 0.161609,
+            "color_share": 1.0,
+            "box": [
+              0,
+              24,
+              222,
+              281
+            ]
+          },
+          {
+            "confidence": 0.147091,
+            "color_share": 1.0,
+            "box": [
+              258,
+              78,
+              300,
+              124
+            ]
+          },
+          {
+            "confidence": 0.123859,
+            "color_share": 1.0,
+            "box": [
+              287,
+              78,
+              301,
+              126
+            ]
+          },
+          {
+            "confidence": 0.123613,
+            "color_share": 1.0,
+            "box": [
+              225,
+              82,
+              251,
+              161
+            ]
+          },
+          {
+            "confidence": 0.110721,
+            "color_share": 1.0,
+            "box": [
+              224,
+              80,
+              508,
+              283
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "pass"
+      }
+    ],
+    "detector_calls": 1
+  },
+  {
+    "id": "H04",
+    "subject": {
+      "noun": "dog",
+      "colors": [],
+      "bright": false,
+      "action": true
+    },
+    "peak": 0.34440797567367554,
+    "z": 2.3372011184692383,
+    "candidates": [
+      {
+        "video": "V3",
+        "time": 35.0,
+        "score": 0.344408,
+        "gap": 0.044343,
+        "object_required": true,
+        "prominence": 2.3372011184692383,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "outside verification budget"
+      },
+      {
+        "video": "V3",
+        "time": 34.0,
+        "score": 0.342397,
+        "gap": 0.010498,
+        "object_required": true,
+        "prominence": 2.282745122909546,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.291045,
+            "color_share": 1.0,
+            "box": [
+              421,
+              117,
+              429,
+              128
+            ],
+            "competition": {
+              "target": 0.249481,
+              "rival": "person",
+              "rival_score": 0.270204,
+              "margin": -0.020724
+            }
+          },
+          {
+            "confidence": 0.163274,
+            "color_share": 1.0,
+            "box": [
+              249,
+              112,
+              270,
+              140
+            ]
+          },
+          {
+            "confidence": 0.160125,
+            "color_share": 1.0,
+            "box": [
+              285,
+              110,
+              306,
+              127
+            ]
+          },
+          {
+            "confidence": 0.156434,
+            "color_share": 1.0,
+            "box": [
+              249,
+              112,
+              277,
+              142
+            ]
+          },
+          {
+            "confidence": 0.146624,
+            "color_share": 1.0,
+            "box": [
+              285,
+              110,
+              303,
+              123
+            ]
+          },
+          {
+            "confidence": 0.143164,
+            "color_share": 1.0,
+            "box": [
+              102,
+              141,
+              132,
+              163
+            ]
+          },
+          {
+            "confidence": 0.136595,
+            "color_share": 1.0,
+            "box": [
+              415,
+              105,
+              441,
+              125
+            ]
+          },
+          {
+            "confidence": 0.123862,
+            "color_share": 1.0,
+            "box": [
+              420,
+              116,
+              429,
+              122
+            ]
+          },
+          {
+            "confidence": 0.111717,
+            "color_share": 1.0,
+            "box": [
+              250,
+              112,
+              266,
+              128
+            ]
+          },
+          {
+            "confidence": 0.107756,
+            "color_share": 1.0,
+            "box": [
+              270,
+              115,
+              292,
+              137
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "ambiguous label"
+      },
+      {
+        "video": "V3",
+        "time": 33.5,
+        "score": 0.342296,
+        "gap": 0.014159,
+        "object_required": true,
+        "prominence": 2.2799859046936035,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.296595,
+            "color_share": 1.0,
+            "box": [
+              421,
+              117,
+              429,
+              128
+            ],
+            "competition": {
+              "target": 0.249667,
+              "rival": "person",
+              "rival_score": 0.271573,
+              "margin": -0.021906
+            }
+          },
+          {
+            "confidence": 0.157735,
+            "color_share": 1.0,
+            "box": [
+              249,
+              112,
+              270,
+              140
+            ]
+          },
+          {
+            "confidence": 0.140861,
+            "color_share": 1.0,
+            "box": [
+              103,
+              141,
+              133,
+              163
+            ]
+          },
+          {
+            "confidence": 0.136447,
+            "color_share": 1.0,
+            "box": [
+              285,
+              110,
+              305,
+              128
+            ]
+          },
+          {
+            "confidence": 0.125185,
+            "color_share": 1.0,
+            "box": [
+              285,
+              110,
+              302,
+              122
+            ]
+          },
+          {
+            "confidence": 0.116368,
+            "color_share": 1.0,
+            "box": [
+              228,
+              116,
+              245,
+              144
+            ]
+          },
+          {
+            "confidence": 0.112311,
+            "color_share": 1.0,
+            "box": [
+              250,
+              115,
+              277,
+              143
+            ]
+          },
+          {
+            "confidence": 0.112248,
+            "color_share": 1.0,
+            "box": [
+              415,
+              105,
+              440,
+              126
+            ]
+          },
+          {
+            "confidence": 0.10484,
+            "color_share": 1.0,
+            "box": [
+              47,
+              129,
+              57,
+              139
+            ]
+          },
+          {
+            "confidence": 0.101705,
+            "color_share": 1.0,
+            "box": [
+              152,
+              88,
+              161,
+              100
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "ambiguous label"
+      },
+      {
+        "video": "V3",
+        "time": 34.5,
+        "score": 0.338856,
+        "gap": 0.035273,
+        "object_required": true,
+        "prominence": 2.186818838119507,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "outside verification budget"
+      },
+      {
+        "video": "V3",
+        "time": 35.5,
+        "score": 0.334725,
+        "gap": 0.04122,
+        "object_required": true,
+        "prominence": 2.0749425888061523,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "outside verification budget"
+      }
+    ],
+    "detector_calls": 2
+  },
+  {
+    "id": "H05",
+    "subject": {
+      "noun": "suv",
+      "colors": [
+        "red"
+      ],
+      "bright": false,
+      "action": true
+    },
+    "peak": 0.3628295660018921,
+    "z": 2.388793706893921,
+    "candidates": [
+      {
+        "video": "V2",
+        "time": 33.0,
+        "score": 0.36283,
+        "gap": 0.014228,
+        "object_required": true,
+        "prominence": 2.388793706893921,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.635049,
+            "color_share": 0.00122,
+            "box": [
+              201,
+              221,
+              320,
+              283
+            ]
+          },
+          {
+            "confidence": 0.576141,
+            "color_share": 0.124621,
+            "box": [
+              367,
+              169,
+              460,
+              208
+            ]
+          },
+          {
+            "confidence": 0.498389,
+            "color_share": 0.0,
+            "box": [
+              273,
+              81,
+              305,
+              99
+            ]
+          },
+          {
+            "confidence": 0.491408,
+            "color_share": 0.0,
+            "box": [
+              304,
+              80,
+              335,
+              97
+            ]
+          },
+          {
+            "confidence": 0.487723,
+            "color_share": 0.0,
+            "box": [
+              214,
+              65,
+              234,
+              78
+            ]
+          },
+          {
+            "confidence": 0.448627,
+            "color_share": 0.0,
+            "box": [
+              444,
+              118,
+              496,
+              146
+            ]
+          },
+          {
+            "confidence": 0.444725,
+            "color_share": 0.0,
+            "box": [
+              245,
+              84,
+              268,
+              100
+            ]
+          },
+          {
+            "confidence": 0.41039,
+            "color_share": 0.0,
+            "box": [
+              1,
+              144,
+              63,
+              167
+            ]
+          },
+          {
+            "confidence": 0.406351,
+            "color_share": 0.0,
+            "box": [
+              356,
+              80,
+              387,
+              95
+            ]
+          },
+          {
+            "confidence": 0.395917,
+            "color_share": 0.0,
+            "box": [
+              274,
+              134,
+              322,
+              158
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "pass"
+      }
+    ],
+    "detector_calls": 1
+  },
+  {
+    "id": "H06",
+    "subject": {
+      "noun": "shopping cart",
+      "colors": [],
+      "bright": false,
+      "action": true
+    },
+    "peak": 0.34490829706192017,
+    "z": 2.3998794555664062,
+    "candidates": [
+      {
+        "video": "V4",
+        "time": 10.0,
+        "score": 0.344908,
+        "gap": 0.025218,
+        "object_required": true,
+        "prominence": 2.3998794555664062,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.407804,
+            "color_share": 1.0,
+            "box": [
+              258,
+              189,
+              286,
+              213
+            ],
+            "competition": {
+              "target": 0.274838,
+              "rival": "chair",
+              "rival_score": 0.268108,
+              "margin": 0.00673
+            }
+          },
+          {
+            "confidence": 0.190416,
+            "color_share": 1.0,
+            "box": [
+              254,
+              174,
+              289,
+              213
+            ]
+          },
+          {
+            "confidence": 0.16759,
+            "color_share": 1.0,
+            "box": [
+              248,
+              153,
+              291,
+              214
+            ]
+          },
+          {
+            "confidence": 0.153181,
+            "color_share": 1.0,
+            "box": [
+              252,
+              149,
+              264,
+              167
+            ]
+          },
+          {
+            "confidence": 0.133103,
+            "color_share": 1.0,
+            "box": [
+              248,
+              149,
+              263,
+              169
+            ]
+          },
+          {
+            "confidence": 0.12233,
+            "color_share": 1.0,
+            "box": [
+              220,
+              204,
+              270,
+              252
+            ]
+          },
+          {
+            "confidence": 0.108315,
+            "color_share": 1.0,
+            "box": [
+              249,
+              158,
+              260,
+              169
+            ]
+          },
+          {
+            "confidence": 0.106709,
+            "color_share": 1.0,
+            "box": [
+              249,
+              152,
+              293,
+              189
+            ]
+          },
+          {
+            "confidence": 0.105725,
+            "color_share": 1.0,
+            "box": [
+              249,
+              150,
+              275,
+              170
+            ]
+          },
+          {
+            "confidence": 0.10348,
+            "color_share": 1.0,
+            "box": [
+              227,
+              111,
+              245,
+              126
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "ambiguous label"
+      },
+      {
+        "video": "V4",
+        "time": 26.0,
+        "score": 0.341063,
+        "gap": 0.031968,
+        "object_required": true,
+        "prominence": 2.274923324584961,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.428419,
+            "color_share": 1.0,
+            "box": [
+              258,
+              189,
+              286,
+              214
+            ],
+            "competition": {
+              "target": 0.273941,
+              "rival": "chair",
+              "rival_score": 0.276401,
+              "margin": -0.002461
+            }
+          },
+          {
+            "confidence": 0.22385,
+            "color_share": 1.0,
+            "box": [
+              294,
+              163,
+              314,
+              197
+            ]
+          },
+          {
+            "confidence": 0.19053,
+            "color_share": 1.0,
+            "box": [
+              248,
+              153,
+              290,
+              214
+            ]
+          },
+          {
+            "confidence": 0.139944,
+            "color_share": 1.0,
+            "box": [
+              257,
+              171,
+              288,
+              213
+            ]
+          },
+          {
+            "confidence": 0.129796,
+            "color_share": 1.0,
+            "box": [
+              250,
+              149,
+              269,
+              169
+            ]
+          },
+          {
+            "confidence": 0.1256,
+            "color_share": 1.0,
+            "box": [
+              227,
+              111,
+              246,
+              126
+            ]
+          },
+          {
+            "confidence": 0.125592,
+            "color_share": 1.0,
+            "box": [
+              253,
+              148,
+              264,
+              168
+            ]
+          },
+          {
+            "confidence": 0.12536,
+            "color_share": 1.0,
+            "box": [
+              239,
+              111,
+              246,
+              122
+            ]
+          },
+          {
+            "confidence": 0.116002,
+            "color_share": 1.0,
+            "box": [
+              226,
+              137,
+              251,
+              168
+            ]
+          },
+          {
+            "confidence": 0.114112,
+            "color_share": 1.0,
+            "box": [
+              250,
+              156,
+              263,
+              169
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "ambiguous label"
+      },
+      {
+        "video": "V4",
+        "time": 16.0,
+        "score": 0.34036,
+        "gap": 0.029059,
+        "object_required": true,
+        "prominence": 2.252091646194458,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "outside verification budget"
+      },
+      {
+        "video": "V4",
+        "time": 14.5,
+        "score": 0.338679,
+        "gap": 0.029565,
+        "object_required": true,
+        "prominence": 2.19744873046875,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "outside verification budget"
+      },
+      {
+        "video": "V4",
+        "time": 11.0,
+        "score": 0.335872,
+        "gap": 0.003067,
+        "object_required": true,
+        "prominence": 2.1062281131744385,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "outside verification budget"
+      }
+    ],
+    "detector_calls": 2
+  },
+  {
+    "id": "H07",
+    "subject": {
+      "noun": "folding chairs",
+      "colors": [],
+      "bright": false,
+      "action": true
+    },
+    "peak": 0.32108360528945923,
+    "z": 2.1489055156707764,
+    "candidates": [
+      {
+        "video": "V3",
+        "time": 0.0,
+        "score": 0.321084,
+        "gap": 0.015185,
+        "object_required": true,
+        "prominence": 2.1489055156707764,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.234415,
+            "color_share": 1.0,
+            "box": [
+              249,
+              109,
+              367,
+              151
+            ],
+            "competition": {
+              "target": 0.30331,
+              "rival": "train",
+              "rival_score": 0.275155,
+              "margin": 0.028155
+            }
+          },
+          {
+            "confidence": 0.144996,
+            "color_share": 1.0,
+            "box": [
+              229,
+              118,
+              246,
+              143
+            ]
+          },
+          {
+            "confidence": 0.105769,
+            "color_share": 1.0,
+            "box": [
+              99,
+              141,
+              146,
+              185
+            ]
+          },
+          {
+            "confidence": 0.102761,
+            "color_share": 1.0,
+            "box": [
+              109,
+              143,
+              146,
+              185
+            ]
+          },
+          {
+            "confidence": 0.100068,
+            "color_share": 1.0,
+            "box": [
+              250,
+              118,
+              273,
+              146
+            ]
+          },
+          {
+            "confidence": 0.09941,
+            "color_share": 1.0,
+            "box": [
+              171,
+              87,
+              199,
+              97
+            ]
+          },
+          {
+            "confidence": 0.089283,
+            "color_share": 1.0,
+            "box": [
+              228,
+              118,
+              246,
+              145
+            ]
+          },
+          {
+            "confidence": 0.083667,
+            "color_share": 1.0,
+            "box": [
+              109,
+              140,
+              120,
+              152
+            ]
+          },
+          {
+            "confidence": 0.082343,
+            "color_share": 1.0,
+            "box": [
+              149,
+              88,
+              163,
+              100
+            ]
+          },
+          {
+            "confidence": 0.074247,
+            "color_share": 1.0,
+            "box": [
+              334,
+              125,
+              353,
+              150
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "pass"
+      }
+    ],
+    "detector_calls": 1
+  },
+  {
+    "id": "H08",
+    "subject": {
+      "noun": "fire hydrant",
+      "colors": [],
+      "bright": false,
+      "action": false
+    },
+    "peak": 0.3156612515449524,
+    "z": 2.29565691947937,
+    "candidates": [
+      {
+        "video": "V4",
+        "time": 38.0,
+        "score": 0.315661,
+        "gap": 0.050611,
+        "object_required": true,
+        "prominence": 2.29565691947937,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.1111,
+            "color_share": 1.0,
+            "box": [
+              219,
+              188,
+              271,
+              253
+            ]
+          },
+          {
+            "confidence": 0.110194,
+            "color_share": 1.0,
+            "box": [
+              258,
+              190,
+              284,
+              212
+            ]
+          },
+          {
+            "confidence": 0.095415,
+            "color_share": 1.0,
+            "box": [
+              254,
+              148,
+              265,
+              165
+            ]
+          },
+          {
+            "confidence": 0.090321,
+            "color_share": 1.0,
+            "box": [
+              258,
+              191,
+              281,
+              206
+            ]
+          },
+          {
+            "confidence": 0.055546,
+            "color_share": 1.0,
+            "box": [
+              313,
+              166,
+              338,
+              217
+            ]
+          },
+          {
+            "confidence": 0.054328,
+            "color_share": 1.0,
+            "box": [
+              219,
+              188,
+              231,
+              248
+            ]
+          },
+          {
+            "confidence": 0.051401,
+            "color_share": 1.0,
+            "box": [
+              265,
+              117,
+              278,
+              143
+            ]
+          },
+          {
+            "confidence": 0.050309,
+            "color_share": 1.0,
+            "box": [
+              220,
+              205,
+              252,
+              251
+            ]
+          },
+          {
+            "confidence": 0.047738,
+            "color_share": 1.0,
+            "box": [
+              227,
+              113,
+              238,
+              129
+            ]
+          },
+          {
+            "confidence": 0.047724,
+            "color_share": 1.0,
+            "box": [
+              262,
+              158,
+              291,
+              205
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "weak subject match"
+      },
+      {
+        "video": "V4",
+        "time": 9.5,
+        "score": 0.311289,
+        "gap": 0.054848,
+        "object_required": true,
+        "prominence": 2.1226553916931152,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.103017,
+            "color_share": 1.0,
+            "box": [
+              220,
+              188,
+              271,
+              253
+            ]
+          },
+          {
+            "confidence": 0.091043,
+            "color_share": 1.0,
+            "box": [
+              258,
+              189,
+              285,
+              212
+            ]
+          },
+          {
+            "confidence": 0.078023,
+            "color_share": 1.0,
+            "box": [
+              259,
+              190,
+              281,
+              207
+            ]
+          },
+          {
+            "confidence": 0.069766,
+            "color_share": 1.0,
+            "box": [
+              228,
+              110,
+              245,
+              128
+            ]
+          },
+          {
+            "confidence": 0.069025,
+            "color_share": 1.0,
+            "box": [
+              227,
+              112,
+              239,
+              130
+            ]
+          },
+          {
+            "confidence": 0.061381,
+            "color_share": 1.0,
+            "box": [
+              233,
+              102,
+              245,
+              126
+            ]
+          },
+          {
+            "confidence": 0.059432,
+            "color_share": 1.0,
+            "box": [
+              248,
+              148,
+              264,
+              169
+            ]
+          },
+          {
+            "confidence": 0.056038,
+            "color_share": 1.0,
+            "box": [
+              219,
+              193,
+              271,
+              250
+            ]
+          },
+          {
+            "confidence": 0.054411,
+            "color_share": 1.0,
+            "box": [
+              233,
+              118,
+              240,
+              130
+            ]
+          },
+          {
+            "confidence": 0.052648,
+            "color_share": 1.0,
+            "box": [
+              234,
+              101,
+              245,
+              117
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "weak subject match"
+      },
+      {
+        "video": "V4",
+        "time": 17.5,
+        "score": 0.307958,
+        "gap": 0.056738,
+        "object_required": true,
+        "prominence": 1.9908579587936401,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "outside verification budget"
+      },
+      {
+        "video": "V4",
+        "time": 15.5,
+        "score": 0.307943,
+        "gap": 0.057765,
+        "object_required": true,
+        "prominence": 1.9902613162994385,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "outside verification budget"
+      },
+      {
+        "video": "V4",
+        "time": 15.0,
+        "score": 0.307492,
+        "gap": 0.058888,
+        "object_required": true,
+        "prominence": 1.9724444150924683,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "outside verification budget"
+      }
+    ],
+    "detector_calls": 2
+  },
+  {
+    "id": "H09",
+    "subject": {
+      "noun": "person",
+      "colors": [],
+      "bright": false,
+      "action": true
+    },
+    "peak": 0.3742773234844208,
+    "z": 2.0825014114379883,
+    "candidates": [
+      {
+        "video": "V3",
+        "time": 50.5,
+        "score": 0.374277,
+        "gap": 0.01608,
+        "object_required": true,
+        "prominence": 2.0825014114379883,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.729267,
+            "color_share": 1.0,
+            "box": [
+              261,
+              92,
+              270,
+              121
+            ]
+          },
+          {
+            "confidence": 0.682182,
+            "color_share": 1.0,
+            "box": [
+              300,
+              120,
+              326,
+              172
+            ]
+          },
+          {
+            "confidence": 0.669769,
+            "color_share": 1.0,
+            "box": [
+              124,
+              122,
+              138,
+              161
+            ]
+          },
+          {
+            "confidence": 0.550646,
+            "color_share": 1.0,
+            "box": [
+              327,
+              91,
+              337,
+              111
+            ]
+          },
+          {
+            "confidence": 0.450972,
+            "color_share": 1.0,
+            "box": [
+              343,
+              93,
+              352,
+              111
+            ]
+          },
+          {
+            "confidence": 0.39077,
+            "color_share": 1.0,
+            "box": [
+              356,
+              92,
+              366,
+              112
+            ]
+          },
+          {
+            "confidence": 0.347867,
+            "color_share": 1.0,
+            "box": [
+              387,
+              107,
+              394,
+              120
+            ]
+          },
+          {
+            "confidence": 0.299875,
+            "color_share": 1.0,
+            "box": [
+              301,
+              53,
+              310,
+              71
+            ]
+          },
+          {
+            "confidence": 0.299388,
+            "color_share": 1.0,
+            "box": [
+              421,
+              117,
+              428,
+              128
+            ]
+          },
+          {
+            "confidence": 0.264626,
+            "color_share": 1.0,
+            "box": [
+              124,
+              92,
+              131,
+              104
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "pass"
+      }
+    ],
+    "detector_calls": 1
+  },
+  {
+    "id": "H10",
+    "subject": {
+      "noun": "suv",
+      "colors": [
+        "green"
+      ],
+      "bright": true,
+      "action": true
+    },
+    "peak": 0.3435908555984497,
+    "z": 2.3152682781219482,
+    "candidates": [
+      {
+        "video": "V2",
+        "time": 33.0,
+        "score": 0.343591,
+        "gap": 0.014228,
+        "object_required": true,
+        "prominence": 2.3152682781219482,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.635049,
+            "color_share": 0.0,
+            "box": [
+              201,
+              221,
+              320,
+              283
+            ]
+          },
+          {
+            "confidence": 0.576141,
+            "color_share": 0.0,
+            "box": [
+              367,
+              169,
+              460,
+              208
+            ]
+          },
+          {
+            "confidence": 0.498389,
+            "color_share": 0.0,
+            "box": [
+              273,
+              81,
+              305,
+              99
+            ]
+          },
+          {
+            "confidence": 0.491408,
+            "color_share": 0.0,
+            "box": [
+              304,
+              80,
+              335,
+              97
+            ]
+          },
+          {
+            "confidence": 0.487723,
+            "color_share": 0.0,
+            "box": [
+              214,
+              65,
+              234,
+              78
+            ]
+          },
+          {
+            "confidence": 0.448627,
+            "color_share": 0.0,
+            "box": [
+              444,
+              118,
+              496,
+              146
+            ]
+          },
+          {
+            "confidence": 0.444725,
+            "color_share": 0.0,
+            "box": [
+              245,
+              84,
+              268,
+              100
+            ]
+          },
+          {
+            "confidence": 0.41039,
+            "color_share": 0.0,
+            "box": [
+              1,
+              144,
+              63,
+              167
+            ]
+          },
+          {
+            "confidence": 0.406351,
+            "color_share": 0.0,
+            "box": [
+              356,
+              80,
+              387,
+              95
+            ]
+          },
+          {
+            "confidence": 0.395917,
+            "color_share": 0.0,
+            "box": [
+              274,
+              134,
+              322,
+              158
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "color mismatch"
+      },
+      {
+        "video": "V2",
+        "time": 41.5,
+        "score": 0.340675,
+        "gap": 0.014006,
+        "object_required": true,
+        "prominence": 2.250969409942627,
+        "neighbor_supported": true,
+        "boxes": [
+          {
+            "confidence": 0.627036,
+            "color_share": 0.0,
+            "box": [
+              201,
+              221,
+              320,
+              283
+            ]
+          },
+          {
+            "confidence": 0.572378,
+            "color_share": 0.0,
+            "box": [
+              367,
+              169,
+              461,
+              208
+            ]
+          },
+          {
+            "confidence": 0.521261,
+            "color_share": 0.0,
+            "box": [
+              305,
+              80,
+              335,
+              97
+            ]
+          },
+          {
+            "confidence": 0.517043,
+            "color_share": 0.0,
+            "box": [
+              332,
+              59,
+              363,
+              73
+            ]
+          },
+          {
+            "confidence": 0.509219,
+            "color_share": 0.0,
+            "box": [
+              214,
+              65,
+              234,
+              78
+            ]
+          },
+          {
+            "confidence": 0.508871,
+            "color_share": 0.0,
+            "box": [
+              273,
+              81,
+              305,
+              99
+            ]
+          },
+          {
+            "confidence": 0.459642,
+            "color_share": 0.0,
+            "box": [
+              444,
+              118,
+              497,
+              146
+            ]
+          },
+          {
+            "confidence": 0.424064,
+            "color_share": 0.0,
+            "box": [
+              245,
+              83,
+              268,
+              100
+            ]
+          },
+          {
+            "confidence": 0.412589,
+            "color_share": 0.0,
+            "box": [
+              2,
+              144,
+              63,
+              167
+            ]
+          },
+          {
+            "confidence": 0.385918,
+            "color_share": 0.0,
+            "box": [
+              356,
+              80,
+              387,
+              95
+            ]
+          }
+        ],
+        "checked": true,
+        "reason": "color mismatch"
+      },
+      {
+        "video": "V2",
+        "time": 54.0,
+        "score": 0.340239,
+        "gap": 0.023105,
+        "object_required": true,
+        "prominence": 2.241342544555664,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "outside verification budget"
+      },
+      {
+        "video": "V2",
+        "time": 27.5,
+        "score": 0.340068,
+        "gap": 0.02255,
+        "object_required": true,
+        "prominence": 2.237577438354492,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "outside verification budget"
+      },
+      {
+        "video": "V2",
+        "time": 42.0,
+        "score": 0.33969,
+        "gap": 0.024731,
+        "object_required": true,
+        "prominence": 2.229245901107788,
+        "neighbor_supported": true,
+        "boxes": [],
+        "checked": false,
+        "reason": "outside verification budget"
+      }
+    ],
+    "detector_calls": 2
+  }
+]

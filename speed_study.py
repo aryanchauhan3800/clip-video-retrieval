@@ -92,7 +92,7 @@ def run():
     original = aligned(labels, data(STUDY/"evidence.json")["checks"])
     reduced = aligned(labels, data(STUDY/"full.json")["checks"])
     assert replay(original, ORIGINAL)[0] == data(ROOT/"original/answers.json")
-    selected = data("answers.json")
+    selected = data(ROOT/"fast/answers.json")
     assert replay(reduced, Rule())[0] == selected
     for a, b in zip(original, reduced, strict=True):
         for c, d in zip(a["candidates"], b["candidates"], strict=True):

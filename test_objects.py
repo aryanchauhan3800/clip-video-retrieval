@@ -36,6 +36,17 @@ class ObjectChecks(unittest.TestCase):
         self.assertEqual(best, 1)
         self.assertEqual(trace[0]["reason"], "ambiguous label")
 
+    def test_lead_replay_keeps_allocated_budget(self):
+        from object_study import replay_lead
+        entry = dict(gap=.01, neighbor_supported=True, object_required=True,
+                     time=1, score=.4, video="clip")
+        trace = [dict(id="example", subject={"colors": []}, candidates=[
+            dict(entry, checked=False, reason="outside verification budget", boxes=[]),
+            dict(entry, checked=True, reason="pass", boxes=[dict(confidence=.7)])])]
+        results, calls = replay_lead(trace, .01)
+        self.assertEqual(calls, 1)
+        self.assertEqual(results[0]["status"], "FOUND")
+
     def test_bank_uses_only_the_proposed_box(self):
         from unittest.mock import patch
         bank = LabelBank.__new__(LabelBank)

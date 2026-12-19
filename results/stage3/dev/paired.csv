@@ -1,0 +1,5 @@
+policy,positive,absent,rejected_false,rejected_real,timed_hits,correct,calls_per_pass,median_ms,mean_ms,p95_ms
+fast,5,5,3,1,4,7,10.0,770.913,656.523,1290.223
+parsed,5,5,3,0,5,8,10.0,717.655,647.965,1170.28
+objects,5,5,3,0,5,8,13.0,635.62,774.142,1151.076
+safe,5,5,5,0,5,10,15.0,999.506,929.687,1374.724

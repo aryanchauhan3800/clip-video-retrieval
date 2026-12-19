@@ -1,0 +1,97 @@
+{
+  "model": "IDEA-Research/grounding-dino-tiny",
+  "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+  "locations": [
+    {
+      "query": {
+        "id": "A01",
+        "text": "Find an ATM beside the service window in the waiting room."
+      },
+      "answer": {
+        "id": "A01",
+        "status": "NOT_FOUND"
+      },
+      "kind": "absent",
+      "boxes": []
+    },
+    {
+      "query": {
+        "id": "A02",
+        "text": "Show a bright purple locker along the wall opposite the snack table."
+      },
+      "answer": {
+        "id": "A02",
+        "status": "NOT_FOUND"
+      },
+      "kind": "absent",
+      "boxes": []
+    },
+    {
+      "query": {
+        "id": "A03",
+        "text": "Find a basketball hoop hanging above the wooden gym floor."
+      },
+      "answer": {
+        "id": "A03",
+        "status": "NOT_FOUND"
+      },
+      "kind": "absent",
+      "boxes": []
+    },
+    {
+      "query": {
+        "id": "A04",
+        "text": "Show a sofa in the parking lot between the parked cars."
+      },
+      "answer": {
+        "id": "A04",
+        "status": "NOT_FOUND"
+      },
+      "kind": "absent",
+      "boxes": []
+    },
+    {
+      "query": {
+        "id": "A05",
+        "text": "Find an orange construction lift parked among the cars."
+      },
+      "answer": {
+        "id": "A05",
+        "status": "FOUND",
+        "video_id": "V2",
+        "time_s": 30.0,
+        "score": 0.328919
+      },
+      "kind": "subject",
+      "label": "construction lift",
+      "size": [
+        768,
+        432
+      ],
+      "boxes": [
+        {
+          "box": [
+            491,
+            171,
+            589,
+            236
+          ],
+          "score": 0.76481
+        }
+      ],
+      "caption": "orange construction lift parked among the cars"
+    },
+    {
+      "query": {
+        "id": "A06",
+        "text": "Show a person carrying an open umbrella past the snack table in the corridor."
+      },
+      "answer": {
+        "id": "A06",
+        "status": "NOT_FOUND"
+      },
+      "kind": "absent",
+      "boxes": []
+    }
+  ]
+}

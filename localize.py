@@ -22,7 +22,10 @@ def describe(text, pos):
     caption = re.sub(r"\b(?:someone|somebody)\b", "person", caption)
     # For groups the members are more informative than a box around the scene.
     group = re.search(r"\b(?:rows?|groups?|clusters?|piles?|stacks?) of (\w+)\b", caption)
-    noun = group[1] if group else subject.noun
+    # Preserve a parsed compound such as "folding chairs" when it follows "of".
+    noun = subject.noun
+    if group and not caption[group.start(1):].startswith(noun):
+        noun = group[1]
     # A color immediately after an apparel cue can disambiguate person boxes.
     garment = re.search(r"\b(?:in|wearing) (?:a |an |the )?(?:(?:bright|dark|light) )?(\w+)", caption)
     shade = garment[1] if garment and garment[1] in ImageColor.colormap else None

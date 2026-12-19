@@ -1,0 +1,124 @@
+{
+  "cutoffs": {
+    "peak": 0.36431849002838135,
+    "z": 2.894973039627075
+  },
+  "calibration": {
+    "always": {
+      "positive": 5,
+      "absent": 2,
+      "rejected_false": 0,
+      "rejected_real": 0,
+      "timed_hits": 5,
+      "correct": 5
+    },
+    "peak": {
+      "positive": 5,
+      "absent": 2,
+      "rejected_false": 2,
+      "rejected_real": 4,
+      "timed_hits": 1,
+      "correct": 3
+    },
+    "z": {
+      "positive": 5,
+      "absent": 2,
+      "rejected_false": 2,
+      "rejected_real": 3,
+      "timed_hits": 2,
+      "correct": 4
+    },
+    "verified": {
+      "positive": 5,
+      "absent": 2,
+      "rejected_false": 2,
+      "rejected_real": 0,
+      "timed_hits": 5,
+      "correct": 7
+    }
+  },
+  "evaluation": {
+    "always": {
+      "positive": 11,
+      "absent": 2,
+      "rejected_false": 0,
+      "rejected_real": 0,
+      "timed_hits": 8,
+      "correct": 8
+    },
+    "peak": {
+      "positive": 11,
+      "absent": 2,
+      "rejected_false": 2,
+      "rejected_real": 11,
+      "timed_hits": 0,
+      "correct": 2
+    },
+    "z": {
+      "positive": 11,
+      "absent": 2,
+      "rejected_false": 1,
+      "rejected_real": 10,
+      "timed_hits": 0,
+      "correct": 1
+    },
+    "verified": {
+      "positive": 11,
+      "absent": 2,
+      "rejected_false": 2,
+      "rejected_real": 0,
+      "timed_hits": 8,
+      "correct": 10
+    }
+  },
+  "all": {
+    "always": {
+      "positive": 16,
+      "absent": 4,
+      "rejected_false": 0,
+      "rejected_real": 0,
+      "timed_hits": 13,
+      "correct": 13
+    },
+    "peak": {
+      "positive": 16,
+      "absent": 4,
+      "rejected_false": 4,
+      "rejected_real": 15,
+      "timed_hits": 1,
+      "correct": 5
+    },
+    "z": {
+      "positive": 16,
+      "absent": 4,
+      "rejected_false": 3,
+      "rejected_real": 13,
+      "timed_hits": 2,
+      "correct": 5
+    },
+    "verified": {
+      "positive": 16,
+      "absent": 4,
+      "rejected_false": 4,
+      "rejected_real": 0,
+      "timed_hits": 13,
+      "correct": 17
+    }
+  },
+  "calibration_rejections": {
+    "gap_only": [
+      "Q14"
+    ],
+    "ignore_color": [
+      "Q14"
+    ],
+    "ignore_neighbor": [
+      "Q14",
+      "Q16"
+    ],
+    "verified": [
+      "Q14",
+      "Q16"
+    ]
+  }
+}
