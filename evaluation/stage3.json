@@ -1,0 +1,12 @@
+{
+  "calibration": ["Q02", "Q03", "Q05", "Q07", "Q11", "Q14", "Q16"],
+  "additional_labels": [
+    {"id":"Q14","video":null,"check":"Gym floor and people, no cyclist crossing indoors."},
+    {"id":"Q15","video":"V1","windows":[[0,60]],"check":"Small sign on a narrow black pole by the left wall."},
+    {"id":"Q16","video":null,"check":"A white coach crosses the lot. No bright yellow school bus."},
+    {"id":"Q17","video":"V1","windows":[[0,60]],"check":"Light handbag beside the seated person in a pale top. Check for occlusion."},
+    {"id":"Q18","video":null,"check":"No bright yellow motorcycle helmet on the people in the locker hallway."},
+    {"id":"Q19","video":"V4","windows":[[51,52]],"check":"Customer in dark sunglasses reaches across the snack table to meet the seller's hand."},
+    {"id":"Q20","video":null,"check":"Pink bench indoors, no red bicycle beside it."}
+  ]
+}
