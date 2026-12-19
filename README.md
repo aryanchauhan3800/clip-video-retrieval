@@ -6,7 +6,7 @@ Search silent MP4s by text. Build the index once and query it in a separate proc
 
 ## Stage 2 results
 
-We ran the Stage 1 code on all four videos before changing search. Adding two crops around movement and adjusting the text prompts raised matches from **8/13 to 11/13** against our development windows. The [notes](NOTES.md) explain which results remain uncertain.
+We ran the Stage 1 code on all four videos before changing search. Adding two crops around movement and adjusting the text prompts raised matches from **8/13 to 11/13** against our development windows. The [notes](NOTES.md) explain which results remain uncertain. A [separate sampling test](docs/STAGE2.md#why-we-kept-2-fps) compared 1 fps with 2 fps and showed why Q13 still failed.
 
 **Q11** asks for a person bending over a bag on the floor.
 

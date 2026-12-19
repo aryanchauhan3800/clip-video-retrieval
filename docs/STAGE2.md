@@ -56,11 +56,9 @@ The final method recovered Q01 and Q04 and retained the other three earlier hits
 
 **How the judgment affects the count.** We report **11/13** using the same windows for every method. Accepting Q06 on visual review alone would give 12/13 if Q03 and Q12 both count. Requiring a clearer reach for Q12 would bring that count back to 11/13. These are examples of how a reviewer might score the same frames. We kept all predictions and labels unchanged.
 
-For a follow-up test on Q13, compare evidence for sitting just before each candidate with evidence for standing just after it. A frame in the middle of prolonged standing should score lower than the transition.
-
 ## Cost
 
-The runs used an Apple M2 with 8 GB RAM, MPS and [CLIP ViT-B/32](https://huggingface.co/openai/clip-vit-base-patch32/tree/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268) at revision `3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268`. Each run sampled 480 timestamps at 2 fps. A build covers decoding through writing the index, excluding model loading. Each warm median covers 130 searches after a warm-up pass, including parsing, text encoding, scoring and selection. It excludes loading, JSON I/O and rendering.
+The runs used an Apple M2 with 8 GB RAM, MPS and [CLIP ViT-B/32](https://huggingface.co/openai/clip-vit-base-patch32/tree/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268) at revision `3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268`. The method comparison below uses 480 timestamps at 2 fps. A build covers decoding through writing the index, excluding model loading. Each warm median covers 130 searches after a warm-up pass, including parsing, text encoding, scoring and selection. It excludes loading, JSON I/O and rendering.
 
 | Run | Image vectors | Index bytes | Build | Warm median |
 |---|---:|---:|---:|---:|
@@ -71,6 +69,29 @@ The runs used an Apple M2 with 8 GB RAM, MPS and [CLIP ViT-B/32](https://hugging
 | Motion repeat | 1,440 | 2,974,400 | [31.377 s](../results/stage2/repeat/motion-index.json) | [28.017 ms](../results/stage2/repeat/motion-search.json) |
 
 The original full-frame build was unexpectedly slow. In a consecutive repeat the motion index took about twice as long to build, used three times the storage and needed two text encodings per ordinary query. Both repeats reproduced the corresponding saved arrays, answers and scores. The few timing runs show substantial variation.
+
+## Why we kept 2 fps
+
+Could a cheaper index still capture the best frame? We rebuilt the **Stage 2 motion index** once per rate on the same four videos, keeping the 13 queries, review windows, prompts and ranking weights fixed. Both runs used 12 seconds of background history. Changing the rate changes which frames contribute to that history, so crop positions can change even at shared timestamps.
+
+| Sampling | Frames | Index size | Build | Warm median | Q01–05 | Q06–13 | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| [1 fps](../results/stage2/sampling/1fps-answers.json) | 240 | 1.49 MB | [18.2 s](../results/stage2/sampling/1fps-index.json) | [16.7 ms](../results/stage2/sampling/1fps-search.json) | 5/5 | 5/8 | 10/13 |
+| [2 fps](../answers.json) | 480 | 2.97 MB | [33.7 s](../results/stage2/sampling/2fps-index.json) | [17.3 ms](../results/stage2/sampling/2fps-search.json) | 5/5 | 6/8 | **11/13** |
+
+These are separate runs from the method comparison above. The 2 fps answers and scores matched the saved Stage 2 file exactly. Timings vary between runs. One run per rate on four familiar clips gives limited evidence about speed or accuracy elsewhere.
+
+**What changed.** At 1 fps, Q06 moved to 0 s and gained a hit, although both frames show the bag. Q10 moved from 9 s to 52 s, losing the requested position to the left of the chairs. Q11 lost the bend in V4 at 33.5 s and selected the waiting room in V1 at 5 s. We kept **2 fps** because it preserved both action results and gave us a frame every half second for brief transitions. [All 13 results](../results/stage2/sampling/comparison.csv) · [Action frames at both rates](../results/stage2/sampling/actions.jpg)
+
+### Q13 · Sampling and ranking
+
+> Find a person in a blue shirt getting up from the chair behind the snack table.
+
+![V4 at 9, 9.5, 10 and 44 seconds. The person rises in the second frame and is already standing in the last.](../results/stage2/sampling/q13-frames.jpg)
+
+At 1 fps the samples went from 9 s to 10 s, skipping the clearest moment of the rise. At 2 fps the 9.5 s frame scored **0.332967** and ranked **5th of 480** across all four clips. Both rates ranked V4 at **44 s** first (0.341194), when the person was already standing. [Top five at each rate](../results/stage2/sampling/q13-top5.csv) · [Frame credits](../CREDIT.txt)
+
+**Q13 remains a miss at both rates.** At 2 fps we have the evidence, but the score favors a later pose. A next experiment would check the five highest-ranked candidates for a seated pose just before each frame and a standing pose just after. We have not tested that change.
 
 ## Reproduction
 
@@ -91,3 +112,40 @@ python -m unittest -v test_regions
 The [offline tests](../test_regions.py) use synthetic inputs. In `test_local_evidence_can_rescue_an_action_from_a_scene_distractor`, the full-frame score favors the lobby. Adding one strong crop must move the result to the hall and return the timestamp of that frame. Separate tests check motion crop placement and timestamp alignment. These checks isolate ranking behavior. The four-video run tests the real CLIP model.
 
 A separate search in a clean directory with only the four runtime modules, saved index, queries and cached model weights reproduced all 13 answers and scores. Regenerating the contact sheet and all three paired sheets from the source videos produced byte-identical files.
+
+### Reproduce the sampling comparison
+
+From the repository root with `VIDEOS` set as above, build a separate index per rate. The final command inspects Q13 offline using the same two prompts and frame scores as search. It leaves the answers unchanged.
+
+```sh
+for fps in 1 2
+do
+  out="index/rate-${fps}"
+  mkdir -p "$out"
+  python main.py index --videos "$VIDEOS" --fps "$fps" --views motion --out "$out" 2> "$out/index.json"
+  python main.py search --index "$out" --queries queries.json --out "$out/answers.json" --benchmark-runs 10 2> "$out/search.json"
+done
+python - <<'PY'
+from pathlib import Path
+import json
+import numpy as np
+from evaluate import hit
+from regions import view_prompts
+from retrieval import Encoder, Index
+
+queries = json.loads(Path("queries.json").read_text())
+labels = json.loads(Path("evaluation/stage2.json").read_text())
+query = next(q["text"] for q in queries if q["id"] == "Q13")
+encoder = Encoder("auto")
+scene, detail = map(encoder.text, view_prompts(query))
+for fps in (1, 2):
+    folder = Path(f"index/rate-{fps}")
+    answers = json.loads((folder / "answers.json").read_text())
+    by_id = {a["id"]: a for a in answers}
+    print(fps, "fps, hits", sum(hit(q, by_id[q["id"]]) for q in labels))
+    index = Index.load(folder)
+    scores = index.scores(scene, detail)
+    for rank, i in enumerate(np.argsort(-scores, kind="stable")[:5], 1):
+        print(rank, index.ids[i], index.times[i], round(float(scores[i]), 6))
+PY
+```

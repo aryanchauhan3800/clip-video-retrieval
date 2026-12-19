@@ -1,0 +1,20 @@
+{
+  "fps": 1,
+  "batch_size": 16,
+  "frames": 240,
+  "per_video": {
+    "V1": 60,
+    "V2": 60,
+    "V3": 60,
+    "V4": 60
+  },
+  "index_bytes": 1488320,
+  "model_load_s": 4.253,
+  "index_s": 18.202,
+  "total_s": 22.455,
+  "views": "motion",
+  "tiles_per_frame": 2,
+  "model": "openai/clip-vit-base-patch32",
+  "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "device": "mps"
+}

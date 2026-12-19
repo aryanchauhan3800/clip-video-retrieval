@@ -7,6 +7,7 @@
 - Added paired frames, prompt and weight controls, timing repeats and five offline tests. Updated the contact sheet, credits and documentation. The two-video results remain available at the submitted Stage 1 commit.
 - Documented the visual review of all 13 top results with additional frames for disputed cases. Kept the original time windows, predictions and scores.
 - Added the two Q11 results side by side, distinguished the later Q04 example from the returned frame and kept the submitted Stage 1 images with their original links.
+- Compared Stage 2 at 1 and 2 fps on the same four clips. Saved timings, per-query results and the Q13 rankings. Kept 2 fps and the original answers.
 
 ## Stage 1
 

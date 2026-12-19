@@ -33,6 +33,12 @@ In V1 the baseline chose **25.5 s** and Stage 2 chose **40.5 s**. Both show a pe
 
 - [Q03](results/stage2/review/q03-cycle.jpg) caught the cyclist at 37.5 s, just before leaving view. At 34.5 s the rider is more clearly between parked cars.
 - [Q06](results/stage2/review/q06-backpack.jpg) shows the backpack at 14.5 s. Our next window starts at 15 s, so the automatic check counted a miss.
-- [Q12](results/stage2/review/q12-reach.jpg) counted as a hit, though the reach is ambiguous. [Q13](results/stage2/review/q13-rise.jpg) missed the rise at 9.5 s and returned someone already standing at 44 s.
+- [Q12](results/stage2/review/q12-reach.jpg) counted as a hit, though the reach is ambiguous.
+
+## Why we kept 2 fps
+
+We rebuilt the Stage 2 index at [both sampling rates](docs/STAGE2.md#why-we-kept-2-fps). At **1 fps** the index was half the size and took 18.2 s to build, but only **10/13** results matched our windows. At **2 fps** it took 33.7 s and matched **11/13**. The higher rate kept Q10 and Q11. At 1 fps we gained Q06, where the backpack was already visible at both rates.
+
+**Q13 asks for the moment someone gets up.** At 1 fps we sampled 9 s and 10 s, skipping the [rise at 9.5 s](results/stage2/sampling/q13-frames.jpg). At 2 fps that frame [ranked fifth out of 480](results/stage2/sampling/q13-top5.csv). Both runs chose 44 s, when the person was already standing. We kept 2 fps to preserve brief actions for ranking. Q13 remains a miss.
 
 [All 13 judgments](docs/STAGE2.md#regressions-and-ambiguous-matches) · [Before and after Q01–05](results/stage2/original.jpg) · [Q06–09](results/stage2/objects.jpg) · [Q10–13](results/stage2/interactions.jpg) · [Tests and reproduction](docs/STAGE2.md#reproduction) · [Stage 1](docs/STAGE1.md) · [Credits](CREDIT.txt)
