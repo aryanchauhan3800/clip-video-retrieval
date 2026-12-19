@@ -4,11 +4,16 @@ from dataclasses import asdict, dataclass
 import numpy as np
 from PIL import ImageOps
 
-from grounding import Grounder, extract_subject, object_required, tagger
 from competition import LabelBank
+from grounding import Grounder, extract_subject, object_required, tagger
+from interactions import (
+    InteractionReview,
+    check_depiction,
+    depiction,
+    parse_interaction,
+)
 from regions import view_prompts
 from relations import Evidence, plan_for
-from interactions import InteractionReview, parse_interaction
 from temporal import ordered_best, parse_order
 
 
@@ -131,6 +136,18 @@ def rank(index, text, encoder, query_id, trace):
     return index.scores(encoder.text(text)), text
 
 
+def credible_interval(ids, allowed, target):
+    """For a distinctive peak, require at least half its rise above the clip median."""
+    valid = np.isfinite(allowed)
+    if not valid.any():
+        return False
+    in_clip = ids == ids[np.argmax(np.where(valid, allowed, -np.inf))]
+    clip = target[in_clip]
+    floor = np.median(clip)
+    peak = clip.max() - floor
+    return peak < 0.02 or target[in_clip & valid].max() - floor >= peak / 2
+
+
 class Verifier:
     rule = SAFE
     bank = None
@@ -187,6 +204,21 @@ class Verifier:
                 best["competition"] = self.bank.compare(image, best["box"], subject.noun, concept)
             return boxes
 
+        extra = self.interactions and self.rule == SAFE and not exhaustive
+        if extra and len(top):
+            art = depiction(target)
+            order = parse_order(q["text"])
+            if art and order is None:
+                return check_depiction(index, curve, art, encoder, self.detector, q["id"], trace)
+            # A temporal filter can leave only background. Never promote that
+            # weak remnant if the target has a distinct peak outside the window.
+            if order:
+                full = index.vectors @ encoder.text(target)
+                if not credible_interval(index.ids, curve, full):
+                    if trace is not None:
+                        trace.append(dict(id=q["id"], subject=asdict(subject), candidates=[],
+                                          reason="target outside interval", detector_calls=0))
+                    return {"id": q["id"], "status": "NOT_FOUND"}
         winner, records = shortlist(candidates, subject.colors, self.rule, detect, exhaustive)
         if trace is not None:
             trace.append(dict(id=q["id"], subject=asdict(subject), peak=peak,
@@ -194,13 +226,20 @@ class Verifier:
                               candidates=records,
                               detector_calls=len(records) if exhaustive else
                               sum(c["checked"] for c in records)))
+        if extra and len(top):
+            spec = parse_interaction(q["text"])
+            if spec:
+                # A person role or compound object can fail the first noun
+                # check. Only use its top clip as a proposal. Require direct
+                # evidence for the complete relation before accepting a frame.
+                row = top[0 if winner is None else winner]
+                base = index.answer(q["id"], row, curve[row])
+                record = trace[-1] if trace is not None else None
+                if record is not None:
+                    record["initial_verified"] = winner is not None
+                review = InteractionReview(index, self.detector, self.rule.preview_edge, q["text"], spec)
+                return review.refine(base, encoder, self.tagger, record)
         if winner is None:
             return {"id": q["id"], "status": "NOT_FOUND"}
         row = top[winner]
-        base = index.answer(q["id"], row, curve[row])
-        if self.interactions and self.rule == SAFE and not exhaustive:
-            spec = parse_interaction(q["text"])
-            if spec:
-                review = InteractionReview(index, self.detector, self.rule.preview_edge, q["text"], spec)
-                return review.refine(base, encoder, self.tagger, trace[-1] if trace is not None else None)
-        return base
+        return index.answer(q["id"], row, curve[row])

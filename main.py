@@ -81,7 +81,7 @@ def main():
     modes.add_argument("--stage3", dest="mode", action="store_const", const="stage3",
                        help="Use the previous verification rules without relation checks")
     find.add_argument("--no-interactions", action="store_true",
-                      help="Disable contrastive checks for placement and handoffs")
+                      help="Disable interaction, illustration and interval checks")
     find.add_argument("--no-detector-cache", action="store_true",
                       help="Run every detector forward pass, including duplicates")
     find.set_defaults(mode="verified")

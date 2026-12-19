@@ -112,11 +112,14 @@ def same_side(subject, anchor, direction, aligned):
     return subject[2] < anchor[0] if direction < 0 else subject[0] > anchor[2]
 
 
+def same_level(actor, landmark):
+    """Use foot height to reject motion on a distant plane in the image."""
+    return landmark[1] - 0.45 * height(actor) <= actor[3] <= landmark[3] + 0.5 * height(actor)
+
+
 def near(a, b):
     """Approximate contact with a landmark using ground position and object scale."""
-    return abs(cx(a) - cx(b)) < width(b) / 2 + 0.5 * height(a) and b[1] - 0.45 * height(a) <= a[
-        3
-    ] <= b[3] + 0.5 * height(a)
+    return abs(cx(a) - cx(b)) < width(b) / 2 + 0.5 * height(a) and same_level(a, b)
 
 
 def match(box, others, moving=False):
@@ -177,6 +180,37 @@ def top_spaced(index, scores, count=5, gap=1.5):
             if len(selected) == count:
                 break
     return selected
+
+
+def diverse_rows(index, curves, count=8, gap=1.0):
+    """Round robin across views, suppressing neighboring times within each clip."""
+    streams = [top_spaced(index, curve, count=count, gap=gap) for curve in curves]
+    selected = []
+    for rank in range(count):
+        for stream in streams:
+            if rank >= len(stream):
+                continue
+            i = stream[rank]
+            if all(
+                index.ids[i] != index.ids[j] or abs(index.times[i] - index.times[j]) >= gap
+                for j in selected
+            ):
+                selected.append(i)
+                if len(selected) == count:
+                    return selected
+    return selected
+
+
+def approaching(old, actor, destination, direction):
+    """Require approach from outside the destination, rather than movement in place."""
+    # A distant bystander may move the right way on another level of the
+    # image. Compare the foot position with the destination at actor scale.
+    if not same_level(actor, destination):
+        return False
+    edge = destination[0] if direction > 0 else destination[2]
+    return direction * (edge - cx(actor)) >= 0 and abs(cx(actor) - cx(destination)) < abs(
+        cx(old) - cx(destination)
+    )
 
 
 class Evidence:
@@ -289,13 +323,27 @@ class Evidence:
             return
         for a in self.actors(row):
             old = match(a, self.actors(earlier), moving=True)
-            if not old or p.direction * (cx(a) - cx(old)) < 0.12 * height(a):
+            if not old:
+                continue
+            # Small apparent shifts can be detector jitter or a turn in place.
+            # For a slow approach look for a second step in the same direction.
+            minimum = max(3, 0.12 * height(a))
+            distance = p.direction * (cx(a) - cx(old))
+            if distance < minimum:
                 continue
             marks = [self.mark(row, a, "target"), self.mark(earlier, old, "motion")]
             if p.anchor:
                 places = self.boxes(row, p.anchor)
-                if not places or abs(cx(a) - cx(places[0])) >= abs(cx(old) - cx(places[0])):
+                if not places or not approaching(old, a, places[0], p.direction):
                     continue
+                if distance < 0.30 * height(a):
+                    later = self.offset(row, 1)
+                    if later is None:
+                        continue
+                    step = match(a, self.actors(later), moving=True)
+                    if not step or p.direction * (cx(step) - cx(a)) < minimum:
+                        continue
+                    marks.append(self.mark(later, step, "continued motion"))
                 marks.append(self.mark(row, places[0], "destination"))
                 if self.order and re.search(r"\barriv\w*", self.order.references[0], re.IGNORECASE):
                     ref = self.order.references[0].lower()
@@ -416,13 +464,34 @@ class Evidence:
             return 0.5 * (scores + regions) if self.order else regions
         return scores
 
+    def candidates(self, scores, encoder):
+        if self.plan.kind not in {"side", "motion"} or self.order:
+            return top_spaced(self.index, scores, gap=0.5 if self.plan.kind == "cross" else 1.5)
+        # The overview can contain both objects while a motion crop gives
+        # stronger evidence for a small actor. Verify on the same full frame.
+        curves = [scores]
+        if self.plan.kind == "motion":
+            actor = re.split(r"\b(?:walk|run|head|mov)\w*", self.target)[0].strip()
+            actor = re.sub(r"^(?:find|show|locate) (?:me )?", "", actor)
+            actor = re.sub(r"^(?:the|a|an) ", "", actor)
+            if actor:
+                # An actor-only prompt drops the location. Use it to find
+                # additional times within the most likely scene.
+                focus = self.index.vectors @ encoder.text(actor)
+                scene = self.index.ids[np.argmax(scores)]
+                curves.append(np.where(self.index.ids == scene, focus, -np.inf))
+            return diverse_rows(self.index, curves, count=12)
+        if self.index.tiles is not None:
+            curves.append(self.index.scores(*encoder.texts(list(view_prompts(self.text)))))
+        return diverse_rows(self.index, curves)
+
     def search(self, encoder, query_id, trace):
         scores = self.scores(encoder, query_id, trace)
         kind = self.plan.kind
         check = getattr(self, kind)
         records = []
         result = {"id": query_id, "status": "NOT_FOUND"}
-        for row in top_spaced(self.index, scores, gap=0.5 if kind == "cross" else 1.5):
+        for row in self.candidates(scores, encoder):
             answer = self.index.answer(query_id, row, scores[row])
             marks = check(row)
             records.append(
