@@ -6,6 +6,7 @@
 - Compared six fixed crops with two motion-based crops per frame. The default uses motion crops for ordinary search and preserves full-frame ordering. Existing full-frame indexes still load.
 - Added paired frames, prompt and weight controls, timing repeats and five offline tests. Updated the contact sheet, credits and documentation. The two-video results remain available at the submitted Stage 1 commit.
 - Documented the visual review of all 13 top results with additional frames for disputed cases. Kept the original time windows, predictions and scores.
+- Added the two Q11 results side by side, distinguished the later Q04 example from the returned frame and kept the submitted Stage 1 images with their original links.
 
 ## Stage 1
 

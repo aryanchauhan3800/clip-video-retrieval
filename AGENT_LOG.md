@@ -9,6 +9,7 @@
 | Separate the effect of wording from that of the crops. | The original wording plus motion crops found Q11 at 33.5 s. A new scene prompt alone still picked V1. | Keep both controls and show the bend in adjacent frames. |
 | Rebuild the two indexes and check failures. | The answers and scores repeated. Q06 was visibly plausible outside its window and Q13 showed standing. | Keep the labels fixed and report both misses and the extra cost. |
 | Check borderline results against nearby frames. | Q03 catches the rider just before leaving view. Q06 shows the backpack 0.5 s before its window. Q12 is ambiguous and Q13 misses the rise. | Link the evidence and separate visual judgments from the fixed 11/13 count. |
+| Compare the Q11 failure and review the later Q04 seat. | Checked both top frames against the saved answers. The second sitter at 59 s is closer to the window. | Show the later view as context and keep 40.5 s as the Stage 2 answer. |
 
 ## Stage 1
 

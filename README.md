@@ -2,7 +2,19 @@
 
 Search silent MP4s by text. Build the index once and query it in a separate process. The current checkpoint searches four videos for 13 moments.
 
-[Brief notes](NOTES.md) · [Answers](answers.json) · [Contact sheet](contact_sheet.png) · [Before and after](docs/STAGE2.md) · [Agent log](AGENT_LOG.md) · [Changelog](CHANGELOG.md)
+[Stage 2 notes](NOTES.md) · [Answers](answers.json) · [Contact sheet](contact_sheet.png) · [Detailed experiment](docs/STAGE2.md) · [Agent log](AGENT_LOG.md) · [Changelog](CHANGELOG.md)
+
+## Stage 2 results
+
+We ran the Stage 1 code on all four videos before changing search. Adding two crops around movement and adjusting the text prompts raised matches from **8/13 to 11/13** against our development windows. The [notes](NOTES.md) explain which results remain uncertain.
+
+**Q11** asks for a person bending over a bag on the floor.
+
+| Stage 1 code on four videos · V1 at 1.5 s | Stage 2 on four videos · V4 at 33.5 s |
+|---|---|
+| ![Waiting room with bags and dark coats](results/stage2/review/q11-baseline.png) | ![A person bending over a floor bag next to the snack table](results/stage2/review/q11-motion.png) |
+
+[Baseline answers](results/stage2/baseline/answers.json) · [Stage 2 answers](answers.json) · [Paired frames Q01–05](results/stage2/original.jpg) · [Q06–09](results/stage2/objects.jpg) · [Q10–13](results/stage2/interactions.jpg) · [All 13 judgments](docs/STAGE2.md#regressions-and-ambiguous-matches)
 
 ## Setup and run
 
@@ -32,6 +44,22 @@ Indexing defaults to 2 fps, batches of 16 images and `--views motion`. Use `--vi
 ## Reproduce the comparisons
 
 [Stage 2 experiments](docs/STAGE2.md#reproduction) include all four clips, timing, controls and paired evidence. [Stage 1 notes](docs/STAGE1.md) and the [two-video evaluation](docs/EVALUATION.md) describe the earlier results. For its exact code, outputs and commands, use the [submitted Stage 1 snapshot](https://github.com/aryanchauhan3800/clip-video-retrieval/tree/7749374af4f599ede640e8ca34fb94776ec1c3a9).
+
+## Stage 1 results
+
+We searched both videos for each of the [five queries](evaluation/stage1-queries.json). The frames below match the [submitted contact sheet](https://github.com/aryanchauhan3800/clip-video-retrieval/blob/7749374af4f599ede640e8ca34fb94776ec1c3a9/contact_sheet.png).
+
+| Q01 · V1 · 14.5 s | Q04 · V1 · 25.5 s |
+|---|---|
+| ![Rows of benches in the indoor waiting area](results/stage1/q01-v1.png) | ![A person in a red hat seated on the pink bench near the window](results/stage1/q04-v1.png) |
+| Waiting area with rows of benches | Person on the pink bench by the window |
+
+| Q02 · V2 · 17.5 s | Q03 · V2 · 30.5 s | Q05 · V2 · 49 s |
+|---|---|---|
+| ![A white bus passing through the foreground of the parking lot](results/stage1/q02-v2.png) | ![A cyclist on the left side of the aisle near parked cars](results/stage1/q03-v2.png) | ![A pedestrian crossing the foreground to the left of the red SUV](results/stage1/q05-v2.png) |
+| Bus crossing the foreground | Cyclist near parked cars | Pedestrian after the crossings |
+
+[Q05 search analysis](docs/STAGE1.md) · [Frame credits](CREDIT.txt)
 
 ## Credits
 

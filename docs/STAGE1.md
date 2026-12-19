@@ -7,7 +7,7 @@
 | ![Several rows of benches in the waiting area](../results/stage1/q01-v1.png) | ![A person sitting on the pink bench near the window](../results/stage1/q04-v1.png) |
 | The black benches form several rows across the room. | A person in a red hat sits on the pink bench by the window. |
 
-These are the two V1 frames from the [submitted Stage 1 contact sheet](https://github.com/aryanchauhan3800/clip-video-retrieval/blob/7749374af4f599ede640e8ca34fb94776ec1c3a9/contact_sheet.png). Stage 1 searched V1 and V2. The [Stage 2 comparison](STAGE2.md) reran the same search over four videos. [Footage credits](../CREDIT.txt)
+These are the two V1 frames from the [submitted Stage 1 contact sheet](https://github.com/aryanchauhan3800/clip-video-retrieval/blob/7749374af4f599ede640e8ca34fb94776ec1c3a9/contact_sheet.png). Stage 1 searched V1 and V2. The [original five results](../README.md#stage-1-results) include the three V2 frames. The [Stage 2 comparison](STAGE2.md) reran the same search over four videos. [Footage credits](../CREDIT.txt)
 
 ## Pipeline and runtime
 
@@ -38,6 +38,11 @@ After viewing both videos, we wrote and labeled **20 development questions** bef
 ## Q05 · Finding the pedestrian
 
 > Show a pedestrian walking left across the foreground after the bus and bicycle are gone.
+
+| [Full query](../results/full-query.json) · V2 at 17.5 s | [Temporal search](https://github.com/aryanchauhan3800/clip-video-retrieval/blob/7749374af4f599ede640e8ca34fb94776ec1c3a9/answers.json) · V2 at 49 s |
+|---|---|
+| ![White bus in the foreground](../results/stage1/q02-v2.png) | ![Pedestrian walking to the left of the red SUV](../results/stage1/q05-v2.png) |
+| The bus fills the foreground. | The pedestrian crosses after the bus and cyclist clear the foreground. |
 
 CLIP picked the bus at 17.5 s. If naming the bus rewarded its presence, removing the reference words should move the top match away from it. The result shifted to the pedestrian at 49 s, but reversing “after” to “before” still gave 49 s. To enforce order without retraining, we reused the saved vectors to estimate the bus and bicycle end times (23 s and 35.5 s) and added a three-second wait for departures.
 

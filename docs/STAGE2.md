@@ -6,6 +6,8 @@
 
 Before editing the retrieval code, we ran [the submitted Stage 1 commit](https://github.com/aryanchauhan3800/clip-video-retrieval/commit/7749374af4f599ede640e8ca34fb94776ec1c3a9) on all four videos at 2 fps and all [13 questions](../results/stage2/queries.json). We saved the [predictions and logs](../results/stage2/baseline/) and inspected the original videos. We recorded [review windows](../evaluation/stage2.json) and our prediction in commit `1c1f1cf` before trying the first change.
 
+Q11 was one of the eight questions added in Stage 2. The comparison uses the same four clips, 480 samples, CLIP weights and 13 queries on both sides. The [original Stage 1 run](STAGE1.md) only covered five questions on two clips.
+
 **Q11.** The baseline chose V1 at 1.5 s. The waiting room contains dark coats and bags. The requested bend happens in V4, where the person is upright at 25 s, bends over the bag around 27–35 s and stands again by 36 s. Shrinking a 1,920-pixel-wide image to 224 pixels leaves little room for the hands and bag. We predicted that larger local views would move Q11 into V4 during the bend. The risk was losing the surrounding context.
 
 **How we counted.** A hit requires the expected video and a time in an interval including its start and excluding its end. We used one fixed set of windows for every method. Some static objects have a whole-minute window, so even a hit can rely on a scene cue. We also reviewed the top frame from each method. We explored query phrasing, crop placement and weights on these same examples. These are development results.
@@ -28,27 +30,29 @@ We kept the same full-frame vectors while varying prompts and region weights. Th
 | Two prompts, 50% motion crop | 4/5 | 4/8 | 8/13 | V1 · 3 s |
 | Two prompts, 75% motion crop | 5/5 | 6/8 | **11/13** | V4 · 33.5 s |
 
+The fixed grid gave the scene and the strongest crop equal weight. Switching to two motion crops and two prompts at equal weight still missed Q11. Increasing the crop weight to 75% moved the answer into the hallway. Repeating that test with the original query also found the bend. This supports the importance of local evidence for Q11. The four-video experiment gives limited evidence for using the same weight elsewhere.
+
 The winning Q11 crop covers the bent torso, hands and floor bag. The bun and shoes are clearer in [nearby frames](../results/stage2/q11-sequence.jpg). Those three enlarged views use the same inspection rectangle for context. The [before/after images](../results/stage2/interactions.jpg) use exactly the rank-one timestamps from the two saved answer files. [Credits](../CREDIT.txt)
 
 ## Regressions and ambiguous matches
 
-The final method recovered Q01 and Q04 and retained the other three earlier hits. Q06 was the only baseline hit that became a miss under our [fixed time windows](../evaluation/stage2.json). The table separates that automatic check from what we saw in the footage. Each time in the second column is the actual top result. The linked frames are for inspection only. [Image credits](../CREDIT.txt)
+The final method recovered Q01 and Q04 and retained the other three earlier hits. Q06 was the only baseline hit that became a miss under our [fixed time windows](../evaluation/stage2.json). We gained Q01, Q10, Q11 and Q12. The two time columns show the actual top results. The window column scores the Stage 2 result. The linked frames are for inspection only. [Image credits](../CREDIT.txt)
 
-| Query | Returned frame | Window | Visual review |
-|---|---|---|---|
-| Q01 | V1 · 39.5 s | Hit | **Clear.** Several rows of benches are visible. Adding V4 had drawn the baseline to a hallway with lockers. |
-| Q02 | V2 · 20 s | Hit | **Clear.** A large white coach crosses the near lane of the parking lot. |
-| [Q03](../results/stage2/review/q03-cycle.jpg) | V2 · 37.5 s | Hit | **Late but plausible.** The rider has just emerged from behind the red SUV near the right edge and is out of view by 38.5 s. The bicycle is still visible at 37.5 s, but the position between parked cars is much clearer at 34.5 s. |
-| [Q04](../results/stage2/review/q04-bench.jpg) | V1 · 40.5 s | Hit | **Valid.** One person is seated on the pink bench beside the window. At 59 s a second person sits closer to the window. Either frame satisfies the request. Fixed crops had selected gym seating. |
-| Q05 | V2 · 49 s | Hit | **Depends on the meaning of “gone.”** The pedestrian walks left after the foreground crossings. A bus remains visible on the distant road. A strict requirement that no bus be visible anywhere would exclude this frame. |
-| [Q06](../results/stage2/review/q06-backpack.jpg) | V1 · 14.5 s | Miss | **Visually correct.** A passerby briefly obscures the backpack. At 14.5 s its camouflage pattern and the black bench are clear again. We resumed counting at 15 s, half a second too late. The baseline at 3.5 s also shows the bag. |
-| Q07 | V2 · 42 s | Hit | **Right frame, weak evidence of localization.** The hydrant is visible on the left. The highest-scoring crop covers cars on the right. |
-| Q08 | V3 · 53.5 s | Hit | **Clear.** Silver dispensers sit on the table beside the bleachers. The query only asks for the objects. |
-| [Q09](../results/stage2/review/q09-table.png) | V4 · 52 s | Hit | **Valid across many frames.** Orange packets sit at the near end of the table by the lockers. Both 48 s and 52 s work. A whole-minute window cannot tell us whether the packets drove the match. |
-| Q10 | V3 · 9 s | Hit | **Clear.** The person in red stands on the wooden floor to the left of the leftmost chair. |
-| [Q11](../results/stage2/q11-sequence.jpg) | V4 · 33.5 s | Hit | **Bend confirmed.** The person bends over the floor bag. Nearby frames make the bun and green shoes easier to verify. |
-| [Q12](../results/stage2/review/q12-reach.jpg) | V3 · 53.5 s | Hit | **Borderline.** The person in light blue extends an arm beside the drinks. It could be a gesture past the table. A clearer reach toward the items occurs at 43 s. |
-| [Q13](../results/stage2/review/q13-rise.jpg) | V4 · 44 s | Miss | **Wrong action.** The person in blue is already standing. The sequence shows them seated at 8.5 s, rising at 9.5 s and upright at 10.5 s. |
+| Query | Stage 1 code | Stage 2 | Window | Visual review |
+|---|---|---|---|---|
+| Q01 | V4 · 1 s | V1 · 39.5 s | Hit | **Clear.** Several rows of benches are visible. Adding V4 had drawn the baseline to a hallway with lockers. |
+| Q02 | V2 · 17.5 s | V2 · 20 s | Hit | **Clear.** A large white coach crosses the near lane of the parking lot. |
+| [Q03](../results/stage2/review/q03-cycle.jpg) | V2 · 30.5 s | V2 · 37.5 s | Hit | **Late but plausible.** The rider has just emerged from behind the red SUV near the right edge and is out of view by 38.5 s. The bicycle is still visible at 37.5 s, but the position between parked cars is much clearer at 34.5 s. |
+| [Q04](../results/stage2/review/q04-bench.jpg) | V1 · 25.5 s | V1 · 40.5 s | Hit | **Valid.** One person is seated on the pink bench beside the window. The baseline also shows this person. Fixed crops lost the scene (V3 at 12.5 s). At 59 s a second sitter is closer to the window. The query permits any seated person on that bench. |
+| Q05 | V2 · 49 s | V2 · 49 s | Hit | **Depends on the meaning of “gone.”** The pedestrian walks left after the foreground crossings. A bus remains visible on the distant road. A strict requirement that no bus be visible anywhere would exclude this frame. |
+| [Q06](../results/stage2/review/q06-backpack.jpg) | V1 · 3.5 s | V1 · 14.5 s | Miss | **Visually correct.** A passerby briefly obscures the backpack. At 14.5 s its camouflage pattern and the black bench are clear again. We resumed counting at 15 s, half a second too late. The baseline at 3.5 s also shows the bag. |
+| Q07 | V2 · 30 s | V2 · 42 s | Hit | **Right frame, weak evidence of localization.** The hydrant is visible on the left. The highest-scoring crop covers cars on the right. |
+| Q08 | V3 · 55.5 s | V3 · 53.5 s | Hit | **Clear.** Silver dispensers sit on the table beside the bleachers. The query only asks for the objects. Q12 asks for an action at the same table. |
+| [Q09](../results/stage2/review/q09-table.png) | V4 · 48 s | V4 · 52 s | Hit | **Valid across many frames.** Orange packets sit at the near end of the table by the lockers. Both 48 s and 52 s work. A whole-minute window cannot tell us whether the packets drove the match. |
+| Q10 | V3 · 40.5 s | V3 · 9 s | Hit | **Clear.** The person in red stands on the wooden floor to the left of the leftmost chair. |
+| [Q11](../results/stage2/q11-sequence.jpg) | V1 · 1.5 s | V4 · 33.5 s | Hit | **Bend confirmed.** The person bends over the floor bag. Nearby frames make the bun and green shoes easier to verify. |
+| [Q12](../results/stage2/review/q12-reach.jpg) | V3 · 54.5 s | V3 · 53.5 s | Hit | **Borderline.** The person in light blue extends an arm beside the drinks. It could be a gesture past the table. The baseline time of 54.5 s falls exactly on the excluded endpoint. A clearer reach toward the items occurs at 43 s. |
+| [Q13](../results/stage2/review/q13-rise.jpg) | V4 · 43.5 s | V4 · 44 s | Miss | **Wrong action.** The person in blue is already standing. The sequence shows them seated at 8.5 s, rising at 9.5 s and upright at 10.5 s. |
 
 **How the judgment affects the count.** We report **11/13** using the same windows for every method. Accepting Q06 on visual review alone would give 12/13 if Q03 and Q12 both count. Requiring a clearer reach for Q12 would bring that count back to 11/13. These are examples of how a reviewer might score the same frames. We kept all predictions and labels unchanged.
 
@@ -84,4 +88,6 @@ python stage2_controls.py --index index/recheck/motion --out index/recheck/contr
 python -m unittest -v test_regions
 ```
 
-[Offline tests](../test_regions.py) check whether a changed patch attracts a crop despite a static distractor, local evidence can correct the scene ranking and the result retains the matching frame's timestamp. A separate search in a clean directory with only the four runtime modules, saved index, queries and cached model weights reproduced all 13 answers and scores. Regenerating the contact sheet and all three paired sheets from the source videos produced byte-identical files.
+The [offline tests](../test_regions.py) use synthetic inputs. In `test_local_evidence_can_rescue_an_action_from_a_scene_distractor`, the full-frame score favors the lobby. Adding one strong crop must move the result to the hall and return the timestamp of that frame. Separate tests check motion crop placement and timestamp alignment. These checks isolate ranking behavior. The four-video run tests the real CLIP model.
+
+A separate search in a clean directory with only the four runtime modules, saved index, queries and cached model weights reproduced all 13 answers and scores. Regenerating the contact sheet and all three paired sheets from the source videos produced byte-identical files.
