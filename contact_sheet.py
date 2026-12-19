@@ -14,7 +14,8 @@ def fetch_frames(folder, answers):
     paths = {p.stem: p for p in videos_in(folder)}
     wanted = defaultdict(set)
     for a in answers:
-        wanted[a["video_id"]].add(a["time_s"])
+        if a.get("status") != "NOT_FOUND":
+            wanted[a["video_id"]].add(a["time_s"])
     frames = {}
     for video_id, times in wanted.items():
         for t, frame in decoded_frames(paths[video_id]):
@@ -65,13 +66,21 @@ def render(folder, queries, answers):
     body = font(24)
     for i, (q, answer) in enumerate(zip(queries, answers)):
         y = 104 + 428 * i
-        video, t = answer["video_id"], answer["time_s"]
-        canvas.paste(frames[video, t], (392, y))
+        found = answer["status"] == "FOUND"
+        if found:
+            video, t = answer["video_id"], answer["time_s"]
+            canvas.paste(frames[video, t], (392, y))
+            label = f"{video}   /   {t:g} s"
+        else:
+            label = "NOT_FOUND"
+            draw.rectangle((392, y, 1096, y+395), fill="#e8eeef")
+            draw.text((744, y+198), "No frame returned", font=font(25), fill=muted, anchor="mm")
         draw.text((26, y + 14), str(q["id"]), font=font(22, True), fill=accent)
-        draw.text((26, y + 61), f"{video}   /   {t:g} s", font=font(32, True), fill=ink)
+        draw.text((26, y + 61), label, font=font(32, True), fill=ink)
         draw.multiline_text((26, y + 132), wrap(q["text"], body, 336), font=body,
                             spacing=9, fill=ink)
-        draw.text((26, y + 350), f"Ranking score    {answer['score']:.4f}",
+        if found:
+            draw.text((26, y + 350), f"Ranking score    {answer['score']:.4f}",
                   font=font(20), fill=muted)
         draw.line((26, y + 412, 1096, y + 412), fill="#c6d4d0", width=2)
     draw.text((26, height - 19), "MEVA   /   Kitware and IARPA   /   CC BY 4.0   /   "

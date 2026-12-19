@@ -1,0 +1,82 @@
+"""Run with no external data, trained models or network."""
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import Mock, patch
+
+import numpy as np
+from PIL import Image
+
+from grounding import Subject, color_share, extract_subject
+from main import search
+from retrieval import Index, build_index
+from test_retrieval import ColorEncoder, write_clip
+from verification import Verifier, decide, subject_gaps, supported
+
+
+class Checks(unittest.TestCase):
+    def test_same_object_different_colors(self):
+        red = Image.new("RGB", (12, 12), "red")
+        self.assertEqual(color_share(red, ("blue",)), 0)
+        self.assertEqual(color_share(red, ("violet", "red")), 1)
+        self.assertEqual(color_share(red, ("white",)), 0)
+        self.assertEqual(color_share(Image.new("RGB", (5, 5), "navy"), ("blue",), True), 1)
+
+    def test_direct_object_of_action(self):
+        pos = Mock()
+        pos.tag.return_value = list(zip("a man carrying a bright blue suitcase".split(),
+                                        "DT NN VBG DT JJ JJ NN".split()))
+        self.assertEqual(extract_subject("Locate a man carrying a bright blue suitcase.", pos),
+                         Subject("suitcase", ("blue",), True, True))
+
+    def test_color_and_confidence_must_share_one_box(self):
+        c = dict(gap=0., neighbor_supported=True,
+                 boxes=[dict(confidence=.9, color_share=0.), dict(confidence=.01, color_share=.9)])
+        self.assertEqual(decide(c, True), "color mismatch")
+        c["boxes"][0]["color_share"] = .2
+        self.assertEqual(decide(c, True), "pass")
+        c["gap"] = .12
+        c["boxes"][0]["confidence"] = .4
+        self.assertEqual(decide(c, True), "weak subject match")
+
+    def test_subject_peak_uses_full_and_local_views(self):
+        index = Index(np.array(["x", "z"]), np.zeros(2), np.eye(2), 1,
+                      tiles=np.array([[[0., 1.]], [[.8, .6]]]))
+        np.testing.assert_allclose(subject_gaps(index, np.array([1., 0.])), [0., .2])
+
+    def test_neighbor_does_not_cross_boundary(self):
+        index = Index(np.array(["a"]*4+["b"]), np.array([0,1,2,3,3]), np.eye(5), 1)
+        self.assertFalse(supported(index, np.array([.4, .4, 0., .8, .9]), 3))
+        self.assertTrue(supported(index, np.array([.4, .4, .6, .8, .9]), 3))
+
+    def test_roundtrip_without_footage_and_rejection_schema(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            encoder = ColorEncoder()
+            write_clip(path/"unfamiliar.mp4", [255, 0, 0])
+            build_index(path, encoder, views="full").save(path)
+            (path/"unfamiliar.mp4").unlink()
+            index = Index.load(path)
+            self.assertGreater(index.preview(1).getpixel((3, 3))[0], 200)
+            engine = Verifier.__new__(Verifier)
+            engine.tagger, engine.detector = Mock(), Mock()
+            engine.tagger.tag.return_value = [("yellow", "JJ"), ("kite", "NN")]
+            query = [{"text": "yellow kite", "id": 404}]
+            empty = {"id": 404, "status": "NOT_FOUND"}
+            good = [dict(confidence=.8, color_share=.7)]
+            with patch("av.open", side_effect=AssertionError("search opened video")):
+                engine.detector.boxes.return_value = []
+                self.assertEqual(search(index, query, encoder, verifier=engine)[0], [empty])
+                engine.detector.boxes.side_effect = [[], good]
+                answer = search(index, query, encoder, verifier=engine)[0][0]
+                self.assertEqual(answer, dict(id=404, status="FOUND", video_id="unfamiliar",
+                                              time_s=.5, score=0.))
+
+    def test_unresolved_order_returns_no_frame(self):
+        engine = Verifier.__new__(Verifier)
+        engine.tagger = Mock()
+        engine.tagger.tag.return_value = [("kite", "NN")]
+        index = Index(np.array(["unknown"]*4), np.arange(4), np.ones((4, 2)), 1)
+        order = {"text": "kite after a boat", "id": "renamed"}
+        self.assertEqual(engine.search(index, order, ColorEncoder()),
+                         dict(id="renamed", status="NOT_FOUND"))

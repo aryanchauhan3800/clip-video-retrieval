@@ -23,10 +23,14 @@ def read_queries(path):
     return queries
 
 
-def search(index, queries, encoder, mode="temporal", trace=None):
+def search(index, queries, encoder, mode="temporal", trace=None, verifier=None, exhaustive=False):
     results, latency_ms = [], []
     for q in queries:
         start = perf_counter()
+        if verifier is not None:
+            results.append(verifier.search(index, q, encoder, trace, exhaustive))
+            latency_ms.append(1000 * (perf_counter() - start))
+            continue
         order = parse_order(q["text"]) if mode == "temporal" else None
         if order:
             results.append(ordered_best(index, q["id"], order, encoder, trace))
@@ -58,7 +62,11 @@ def main():
                        help="Skip order parsing. For raw CLIP scores, index with --views full.")
     modes.add_argument("--action-only", dest="mode", action="store_const", const="action",
                        help="Drop the time condition for supported before/after queries")
-    find.set_defaults(mode="temporal")
+    modes.add_argument("--no-rejection", dest="mode", action="store_const", const="temporal",
+                       help="Reproduce Stage 2, always returning a frame")
+    find.set_defaults(mode="verified")
+    find.add_argument("--exhaustive", action="store_true",
+                      help="Record box evidence on all five candidates for offline experiments")
     find.add_argument("--benchmark-runs", type=int, default=0,
                       help="Repeat the query list N times after the initial pass for timing")
     for cmd in (build, find):
@@ -85,14 +93,27 @@ def main():
         index = Index.load(args.index)
         encoder = Encoder(args.device)
         trace = []
-        answers, times = search(index, queries, encoder, args.mode, trace)
+        verifier = None
+        if args.mode == "verified":
+            from verification import Verifier
+            if index.previews is None:
+                parser.error("Rebuild the index for Stage 3 or use --no-rejection.")
+            verifier = Verifier(encoder.device)
+        answers, times = search(index, queries, encoder, args.mode, trace, verifier, args.exhaustive)
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(answers, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-        stats = dict(queries=len(queries), mode=args.mode, temporal_checks=trace,
+        stats = dict(queries=len(queries), mode=args.mode,
+                     temporal_checks=[item for item in trace if "events" in item],
                      first_pass_ms=[round(t, 3) for t in times])
+        if verifier is not None:
+            from grounding import DETECTOR, WEIGHTS
+            stats.update(detector=DETECTOR, detector_revision=WEIGHTS,
+                         detector_device=verifier.detector.device, exhaustive=args.exhaustive,
+                         checks=[item for item in trace if "candidates" in item])
         warm = []
         for _ in range(args.benchmark_runs):
-            _, times = search(index, queries, encoder, args.mode)
+            _, times = search(index, queries, encoder, args.mode, verifier=verifier,
+                              exhaustive=args.exhaustive)
             warm.extend(times)
         if warm:
             per_query = [round(median(warm[i::len(queries)]), 3) for i in range(len(queries))]

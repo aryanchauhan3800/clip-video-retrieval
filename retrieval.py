@@ -2,6 +2,7 @@
 import re
 from dataclasses import dataclass
 from fractions import Fraction
+from io import BytesIO
 from pathlib import Path
 
 import av
@@ -132,12 +133,25 @@ class Index:
     tiles: np.ndarray | None = None
     boxes: np.ndarray | None = None  # Pixel bounds for motion-based proposals only.
 
+    # Concatenated preview JPEGs. No raw footage or object arrays in the index.
+    previews: np.ndarray | None = None
+    offsets: np.ndarray | None = None
+
+    def preview(self, row):
+        if self.previews is None or self.offsets is None:
+            raise ValueError("Rebuild with 'main.py index' for verification or use --no-rejection.")
+        start, stop = self.offsets[row:row + 2]
+        with Image.open(BytesIO(self.previews[start:stop])) as image:
+            return image.convert("RGB")
+
     def save(self, folder: Path):
         folder.mkdir(parents=True, exist_ok=True)
         path = folder / "frames.npz"
         extra = {} if self.tiles is None else {"tiles": self.tiles}
         if self.boxes is not None:
             extra["boxes"] = self.boxes
+        if self.previews is not None:
+            extra.update(previews=self.previews, offsets=self.offsets)
         np.savez(path, ids=self.ids, times=self.times, vectors=self.vectors,
                  fps=self.fps, model=MODEL, revision=REVISION, **extra)
         return path.stat().st_size
@@ -149,7 +163,9 @@ class Index:
                 raise ValueError("Index uses different weights. Rebuild it with this version.")
             return cls(data["ids"], data["times"], data["vectors"], int(data["fps"]),
                        data["tiles"] if "tiles" in data else None,
-                       data["boxes"] if "boxes" in data else None)
+                       data["boxes"] if "boxes" in data else None,
+                       data["previews"] if "previews" in data else None,
+                       data["offsets"] if "offsets" in data else None)
 
     def scores(self, vector, detail=None):
         # Pool regions per frame before ranking. All context and detail must share a timestamp.
@@ -175,6 +191,7 @@ def build_index(folder, encoder, fps=2, batch_size=16, views="motion"):
     if views not in {"full", "grid", "motion"}:
         raise ValueError("Unknown view type")
     boxes = []
+    previews, offsets = BytesIO(), [0]
     ids, times, batch, features, regions = [], [], [], [], []
 
     def flush():
@@ -198,6 +215,9 @@ def build_index(folder, encoder, fps=2, batch_size=16, views="motion"):
             ids.append(path.stem)
             times.append(time_s)
             image = frame.to_image()
+            preview = ImageOps.contain(image, (768, 768), Image.Resampling.BILINEAR)
+            preview.save(previews, format="JPEG", quality=90)
+            offsets.append(previews.tell())
             batch.append(image)
             if proposer is not None:
                 boxes.append(proposer.boxes(image))
@@ -210,4 +230,5 @@ def build_index(folder, encoder, fps=2, batch_size=16, views="motion"):
     vectors = np.concatenate(features)
     tiles = np.concatenate(regions).reshape(len(ids), -1, vectors.shape[1]) if regions else None
     bounds = np.asarray(boxes, dtype=np.int32) if views == "motion" else None
-    return Index(np.array(ids), np.array(times), vectors, fps, tiles, bounds)
+    return Index(np.array(ids), np.array(times), vectors, fps, tiles, bounds,
+                 np.frombuffer(previews.getvalue(), dtype=np.uint8), np.asarray(offsets))

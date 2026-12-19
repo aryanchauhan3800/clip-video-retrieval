@@ -77,7 +77,7 @@ def episode(times, scores, fps):
                 end_s=float(times[event[-1]]), peak_score=float(smoothed[peak]))
 
 
-def ordered_best(index, query_id, order, encoder, trace=None):
+def ordered_best(index, query_id, order, encoder, trace=None, *, return_curve=False):
     target = index.vectors @ encoder.text(order.target)
     curves = [index.vectors @ encoder.text(ref) for ref in order.references]
     best = None
@@ -119,4 +119,11 @@ def ordered_best(index, query_id, order, encoder, trace=None):
                           eligible_s=([float(index.times[allowed[0]]), float(index.times[allowed[-1]])]
                                       if len(allowed) else []),
                           chosen_s=float(index.times[row]), target_score=float(target[row])))
+    if return_curve:
+        # Reuse the exact Stage 1 gate. Keep alternatives in the selected clip.
+        curve = np.full(len(target), -np.inf)
+        if best is not None:
+            curve[allowed] = .75 * target[allowed].astype(float) + .25 * np.mean(
+                [e["peak_score"] for e in events])
+        return curve
     return index.answer(query_id, row, score)
