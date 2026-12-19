@@ -9,7 +9,7 @@
 - Preserved the original five-candidate verifier and froze ten extra questions and judgments before optimization. Both verifiers scored 17/20 on the supplied questions and 7/10 on the extra questions.
 - Added a shared two-call detector budget, conditional verification and a 512-pixel detector input. Preserved the 768-pixel review previews. Added load errors with model revisions and a flag to replay the original verifier.
 - Rebuilt Q08 images for the new 44.5 s timestamp. Added a gallery for the ten new questions, including false matches. Recorded calibration controls, threshold sensitivity, matched latency tests, CPU results, isolated search and a local clone check.
-- Documented the separate chair-rise diagnostic and the untested CLIP fine-tuning proposal.
+- Summarized the measured rejection experiments and their failure cases. Documented the separate chair-rise diagnostic and why we deferred joint CLIP fine-tuning with hard negatives.
 
 - Added optional post-search object localization, a box toggle and zoom to the marked region. Regenerated the contact sheet and all five paired sheets. The original predictions are unchanged.
 

@@ -16,7 +16,8 @@
 | Check compound object descriptions. | A manual substitution of “hat” diagnosed the earlier “knit” error. Tested materials, groups and compound nouns with other examples. | Use the tagger and WordNet at runtime. Keep the probe outside search. |
 | Test mandatory boxes and label competition. | Boxes alone still admitted both a dog and a cart. The cart led its closest rival by 0.00673. | Use a shared 0.01 lead for ambiguous uncolored boxes and report the tuning and cost. |
 | Check the revised rule on fresh questions. | Three correct rejections, one correct frame and two real objects lost on six frozen prompts. | Keep the failures, show the actual detector crops and leave the rule unchanged. |
-| Explore motion and joint CLIP training. | The isolated chair-rise control rejected reversed motion. No CLIP training took place. | Keep the prototype on its own local branch and describe fine-tuning as future work. |
+| Test whether order matters for the chair rise. | The isolated prototype rejected reversed motion. | Keep it on a separate branch and exclude it from Stage 3 results. |
+| Document the idea of aligning text and image embeddings. | Checked the illustrative cosine scores against the example vectors and the objective in Figure 3 of the CLIP paper. | Defer [hard-negative training](docs/STAGE3.md#proposed-clip-fine-tuning) given the four short clips and the deadline. Both encoders stayed frozen. |
 
 ## Stage 2
 

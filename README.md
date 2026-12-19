@@ -16,7 +16,7 @@ On the supplied questions the verifier rejected all four absent requests and kep
 
 The new checks increased the supplied warm median from **44.2 to 590.4 ms** in the same two-pass test. The earlier shortcut is available with `--fast-verifier`. The [initial speed study](docs/STAGE3.md#timing-and-reproduction) used a different run. All the experiments use the same four videos and local visual judgments.
 
-[What the verifier actually saw](results/stage3/object-review.jpg) · [Changes and timings](docs/OBJECT_CHECKS.md) · [First experiments](docs/STAGE3.md) · [Proposed CLIP fine-tuning](docs/STAGE3.md#deferred-work)
+[What the verifier actually saw](results/stage3/object-review.jpg) · [Changes and timings](docs/OBJECT_CHECKS.md) · [What we tested](NOTES.md#what-we-tested-with-clip-frozen) · [First experiments](docs/STAGE3.md) · [Proposed CLIP fine-tuning with hard negatives](docs/STAGE3.md#proposed-clip-fine-tuning)
 
 The [contact sheet](contact_sheet.png) and the right side of each comparison show estimated locations. Teal outlines mark the subject. Amber marks context only. Salmon outlines on the first ten-question review identify false matches after manual inspection. For Q19 the table is visible while the handoff is missing. The left side keeps the raw frame. [Locations and detection scores](results/stage3/locations.json)
 

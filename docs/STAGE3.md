@@ -97,8 +97,46 @@ Both verifiers produced identical answers. Detector calls fell from 23 to 10. St
 
 We used these mistakes to develop the [object checks](OBJECT_CHECKS.md). The 7/10 above remains the first result. Later runs on H01–H10 are development comparisons.
 
-## Deferred work
+## Chair-rise experiment
 
-**Fine-tuning CLIP.** The idea was to train the two encoders together so a caption such as “a red car” scores closer to the matching image than to a green car or a red object in the wrong place. The [CLIP paper, section 2.3](https://proceedings.mlr.press/v139/radford21a/radford21a.pdf) explains how the image and text encoders already learn a shared space. Matching vectors can point in similar directions while having different individual values. For this domain we would collect paired crops and captions, include confusing alternatives in the same batches, then compare contrastive fine-tuning with the frozen model on separate videos. We would rebuild the image index after changing the image encoder and recalibrate rejection independently. With four short clips, few labels and limited assessment time we deferred training. No model weights changed and no gain is claimed.
+**Q13 · Separate prototype.** On a separate local branch, `codex/q13-temporal` at `94ddfc3`, a prototype associated nearby person boxes across frames and checked upward movement, height gain and foot stability. The fifth-ranked frame at 9.5 s was the only rise. Reversing the track or holding either pose fixed failed the check. A 23-second shift moved the answer equally. This is one diagnostic on a known example. The Stage 3 code still returns 44 s and counts it as a miss. A later study should include sitting down, entering and leaving across more videos.
 
-**Q13 temporal experiment.** On a separate local branch, `codex/q13-temporal` at `94ddfc3`, a prototype associated nearby person boxes across frames and checked upward movement, height gain and foot stability. The fifth-ranked frame at 9.5 s was the only rise. Reversing the track or holding either pose fixed failed the check. A 23-second shift moved the answer equally. This is one diagnostic on a known example. The Stage 3 code still returns 44 s and counts it as a miss. A later study should include sitting down, entering and leaving across more videos.
+## Proposed CLIP fine-tuning
+
+**We deferred training because of the assessment deadline and the small amount of labeled footage.** All Stage 3 results use the original CLIP weights. Any benefit from fine-tuning remains untested.
+
+### What a matching embedding means
+
+The idea was to make the text “car” and an image of a car produce similar numbers. CLIP already trains its image and text encoders together using contrastive learning. Within a batch, it rewards a higher cosine similarity for each real image–caption pair than for mismatched pairs. It learns in both directions, from text to image and from image to text. See [Radford et al., Section 2.2 and Figure 3](https://proceedings.mlr.press/v139/radford21a/radford21a.pdf#page=3).
+
+The example uses **illustrative three-number vectors**. We calculated the similarities below from those values. Stage 3 uses 512 numbers per embedding.
+
+| Input | Illustrative embedding | Cosine similarity to the text “car” |
+|---|---|---:|
+| Text “car” | `[0.80, 0.20, 0.50]` | 1.0000 |
+| Image of a car | `[0.81, 0.19, 0.51]` | 0.9999 |
+| Image of a dog | `[0.10, 0.90, 0.20]` | 0.4025 |
+
+The car image wins because its vector points in almost the same direction as the text vector. The coordinates can differ. If every car image had exactly the same vector, a later search for “a red car” could never rank a red car above a blue one using those vectors alone.
+
+### Why hard negatives might help
+
+A hard negative is an incorrect example that looks convincing. In Q16, Grounding DINO gave the white coach a [school bus score of 0.875](../results/stage3/search.json) on the first preview. The box contained no bright yellow pixels, so the color check rejected it. For other ambiguous objects we [compared alternative labels on the crop](OBJECT_CHECKS.md) during search. These checks illustrate which distinctions a future training set could emphasize.
+
+A car and a dog are easy to tell apart. We would give the model harder choices within each training batch.
+
+| Request | Matching example | Hard negative | Detail to learn |
+|---|---|---|---|
+| A yellow bus | A yellow bus passing parked cars | A white bus on a similar road | Color |
+| A person cycling | A rider pedaling | A person walking beside a bicycle | Action |
+| A person getting up | A seated person rising | A person already standing | Change over time |
+
+For the chair example, we would compare short sequences in order. A single frame can show a standing person without showing how they got there. We would test that temporal change separately so we could tell which part of the system helped.
+
+### How we would test it
+
+1. Collect verified image–caption pairs from more cameras and locations. Reserve whole videos for evaluation before training so adjacent frames cannot appear on both sides of the split.
+2. Compare frozen CLIP with two fine-tuned copies, one trained on ordinary pairs and one with hard negatives in each batch. Keep the source data, training budget, frame sampling and search logic comparable. Update both encoders and rebuild the image index for each trained model.
+3. Select rejection thresholds on separate calibration videos. On untouched videos, compare false matches rejected at a similar rate of genuine matches retained. Report correct timestamps, search latency and any new errors as well.
+
+Four one-minute clips supply many nearly identical frames. The 20 supplied questions describe searches, and some describe things that never appear. They provide few independent training pairs. We used the remaining time to test the frozen model on new questions and document both false matches and missed objects.
