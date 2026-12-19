@@ -1,0 +1,18 @@
+[
+  {"id": "R01", "video": "V1", "windows": [[0, 59.5]], "check": "Narrow shelving between the entrance and the rear window."},
+  {"id": "R02", "video": "V1", "windows": [[0, 59.5]], "check": "The banknote design is on the upper right wall."},
+  {"id": "R03", "video": null, "windows": [], "check": "There is no white suitcase on that bench."},
+  {"id": "R04", "video": "V1", "windows": [[0, 59.5]], "check": "Small pole-mounted sign by the left wall."},
+  {"id": "R05", "video": "V2", "windows": [[31.5, 35.5]], "check": "Use a clear view after the rider passes the hydrant and before the SUV obscures the bicycle."},
+  {"id": "R06", "video": null, "windows": [], "check": "The bicycle crosses after the large bus."},
+  {"id": "R07", "video": "V2", "windows": [[13, 18]], "check": "The large bus enters from the left. Its front has not overlapped the SUV yet."},
+  {"id": "R08", "video": null, "windows": [], "check": "The visible rider is on a bicycle."},
+  {"id": "R09", "video": "V3", "windows": [[0, 59.5]], "check": "The stage is at the back, behind the hanging basket."},
+  {"id": "R10", "video": "V3", "windows": [[47, 56]], "check": "Dark-clothed walker crosses the open floor toward the drinks."},
+  {"id": "R11", "video": null, "windows": [], "check": "No football is visible on the court."},
+  {"id": "R12", "video": null, "windows": [], "check": "No piano between the chairs and the table."},
+  {"id": "R13", "video": "V4", "windows": [[0, 59.5]], "check": "Stacked printed boxes below the near end of the table."},
+  {"id": "R14", "video": "V4", "windows": [[51, 52]], "check": "Accept the visible shared reach. Transfer of an item is uncertain."},
+  {"id": "R15", "video": null, "windows": [], "check": "No one wearing a red baseball cap participates in the exchange."},
+  {"id": "R16", "video": "V4", "windows": [[9, 10]], "check": "Look for the transition from sitting to standing behind the table."}
+]

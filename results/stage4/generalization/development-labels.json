@@ -1,0 +1,17 @@
+[
+  {"id": "N01", "video": "V1", "windows": [[0, 59.5]], "check": "Balance scales on the left wall."},
+  {"id": "N02", "video": "V1", "windows": [[0, 59.5]], "check": "Light handbag beside the seated person. Rewording of an earlier object request."},
+  {"id": "N03", "video": null, "windows": [], "check": "A different bag and a different color. No green suitcase on that bench."},
+  {"id": "N04", "video": "V2", "windows": [[37.5, 38]], "check": "Rider visible beyond the right edge of the SUV."},
+  {"id": "N05", "video": "V2", "windows": [[30, 35.5]], "check": "Rider clearly visible before being obscured by the SUV."},
+  {"id": "N06", "video": null, "windows": [], "check": "The foreground coach crosses before the cyclist. A distant bus does not count."},
+  {"id": "N07", "video": "V3", "windows": [[0, 59.5]], "check": "Red bench rows at the lower left."},
+  {"id": "N08", "video": "V3", "windows": [[36, 42]], "check": "Visible approach from the chairs, before reaching the drinks."},
+  {"id": "N09", "video": null, "windows": [], "check": "There are drink containers on the table, no basketball."},
+  {"id": "N10", "video": "V4", "windows": [[0, 59.5]], "check": "Dark garment on chair at the near end of the table."},
+  {"id": "N11", "video": "V4", "windows": [[51, 52]], "check": "Rephrasing of the visible hand-to-hand reach, not proof an item changed hands."},
+  {"id": "N12", "video": null, "windows": [], "check": "The reaching customer does not have an orange hard hat."},
+  {"id": "N13", "video": "V4", "windows": [[58, 59]], "check": "Later customer reaching down near the far corner of the snack table."},
+  {"id": "N14", "video": "V4", "windows": [[0, 59.5]], "check": "Visible snack bags on the near end of the table. Rephrasing of an earlier object request."},
+  {"id": "N15", "video": null, "windows": [], "check": "Several walkers, no skateboard."}
+]
