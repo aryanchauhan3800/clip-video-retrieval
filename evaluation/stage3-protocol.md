@@ -36,3 +36,22 @@ For score-only controls, choose a cutoff at a calibration value or just
 above the maximum. Maximize balanced accuracy of presence and absence,
 breaking ties in favor of retaining more positives. Use the same procedure
 for a standardized peak. Keep all constants fixed for the evaluation split.
+
+## Speed and new questions
+
+We inspected the footage and wrote ten new questions before running them.
+[Prompts](fresh-queries.json) and [local judgments](fresh-labels.json) are
+separate. Positives cover all four scenes and a brief walk. The five negatives
+include color swaps, a cross-scene mix and missing objects or actions.
+These questions test new wording and combinations on familiar footage.
+
+For optimization, use only the seven original calibration questions for choices.
+The old 13 have already been reviewed. Treat them as regression checks.
+Compare smaller candidate budgets, an early decision on strong or weak subject
+evidence, reduced detector resolution, and a second wording of the subject prompt.
+Prefer preserving the calibration decisions and time hits, then reduce detector
+work. Record the effect of independent threshold changes of 10% and 20% in
+both directions. Freeze the selected implementation before searching the new
+ten. Run the original and the selected verifier on them once each, with the
+same saved index. Keep every prediction, including failures. Use the same
+scoring definition for the new set and report it separately from the official 20.

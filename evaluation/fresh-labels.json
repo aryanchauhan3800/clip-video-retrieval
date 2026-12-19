@@ -1,0 +1,12 @@
+[
+  {"id":"H01","video":"V1","windows":[[0,60]],"check":"Red knit cap on the seated person at the rear bench. Inspect obstruction at the returned time."},
+  {"id":"H02","video":null,"check":"Bench colors by the doors are pink and black. No bright yellow bench."},
+  {"id":"H03","video":"V4","windows":[[0,60]],"check":"Long bank of pale lockers at right opposite a table of snacks."},
+  {"id":"H04","video":null,"check":"Gym has people and folding chairs. No dog crosses the rows."},
+  {"id":"H05","video":"V2","windows":[[0,60]],"check":"Boxy red SUV by grass, facing right. It stays visible in front of the passing coach."},
+  {"id":"H06","video":null,"check":"Visitors, bags and tables in the hallway. No one pushes a shopping cart."},
+  {"id":"H07","video":"V3","windows":[[0,60]],"check":"Block of folding chairs on the court facing the raised stage."},
+  {"id":"H08","video":null,"check":"The hydrant is outdoors. The indoor table is in a different clip."},
+  {"id":"H09","video":"V3","windows":[[48.5,53]],"check":"Dark-clothed walker overlaps the block of chairs horizontally while crossing left in the foreground. Exclude approach and departure."},
+  {"id":"H10","video":null,"check":"Red and dark blue SUVs in the near lot. No bright green SUV there."}
+]
