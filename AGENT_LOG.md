@@ -13,6 +13,7 @@
 | Generalize beyond the original questions. | Recorded 7/15 on the earlier search, inspected markers and kept the windows fixed. The retest scored 15/15. | Freeze the search and label 16 different questions before comparing either version. |
 | Test the frozen version. | The drawing and exchange improved. Six targets were missed and a football was falsely accepted. | Keep the [7/16 to 9/16 comparison](docs/GENERALIZATION.md) separate from tuning and report the slower long-running queries. |
 | Check dependence on specific IDs and timestamps. | All 55 answers matched in an isolated search with renamed inputs and times shifted by 7.25 s. | Record this separately from evidence about new questions. |
+| Repeat the cache test on the frozen search. | Four passes per setting. All 24 result records and evidence traces matched. Median repeat time fell from 678.7 to 32.0 ms. | Retain bounded proposal reuse. Report first-pass and new-question costs separately in the [two-page report](docs/STAGE4.pdf). |
 
 ## Stage 3
 

@@ -1,46 +1,46 @@
-# Stage 4 · Finding the right moment
+# Stage 4 · Repeated search and event timing
 
-**18/24 → 22/24 → 24/24** on the same four clips. The first four gains came from position and motion checks. Two more came from checking interactions. All four absent requests stayed rejected. We kept the first 20 judgments and [added four](../evaluation/stage4.json) after viewing the footage. These are development results on familiar questions. Only the [offline scorer](../evaluate_stage4.py) reads labels.
+[Two-page report with frames](STAGE4.pdf) · [24 answers](../answers.json) · [Contact sheet](../contact_sheet.png) · [Agent log](../AGENT_LOG.md) · [Run the tests](../README.md#reproduce-stage-4)
 
-[Stage 3 comparison](../results/stage4/comparison.csv) · [First four improvements](../results/stage4/changes.jpg) · [Last two changes](../results/stage4/interaction.jpg) · [Final four](../results/stage4/new-queries.jpg) · [Posture sequences](../results/stage4/transitions.jpg)
-
-## Results with new questions
-
-The [broader search](GENERALIZATION.md) kept all 24 answers and improved 7/15 to 15/15 on questions used for debugging. It scored 9/16 on a separate test written after freezing the code. Both sets use the same videos. The sections below trace the earlier development steps.
-
-## What went wrong
-
-CLIP ranks candidate frames. For supported phrases, hand-written English rules choose which positions or movements to check using Grounding DINO boxes in saved previews. The initial position and motion checks tested up to five separated candidates. Other requests start with Stage 3 verification. IDs, filenames and fixed answers play no role.
-
-| Request | Observation and change |
-|---|---|
-| Q21 · left of SUV | Stage 3 rejected five candidates around 39–41 s. At V2, 40.5 s the pedestrian is on the right. Using the full frame preserves the SUV. Comparing boxes found the pedestrian on the left at **49 s**. |
-| Q22 · crossing before cyclist | At V2, 16.5 s the bus has yet to cover the lift. We require motion and overlap before the estimated cyclist appearance at 28.5 s. Nearby detections locate the lift, visible at 18 s, when the bus obscures it at **19 s**. Overlap approximates depth. |
-| Q23 · upright with bag | The order check rejected V1 at 59.5 s. Ranking across clips with a four-second lookback found the V4 bag near the customer’s feet at 35 s and against their upper body at **38 s**. Strap contact remains uncertain. |
-| Q13 and Q24 | Q13 moved from standing at V4, 44 s to rising at **9.5 s**, between seated at 9 s and upright at 10 s. Q24 stayed at **V3, 54.5 s**. The walker moves left toward the table where someone in blue was present a second earlier. The exact arrival is uncertain. |
-
-**Decision.** We accepted the suggestion to check neighboring frames and added a [reverse-order test](../results/stage4/replay.json). The 9–10 s and 35–38 s excerpts matched forward and returned `NOT_FOUND` backward. These diagnostics reuse indexed features and original motion crops and are excluded from accuracy.
-
-## Two further changes
-
-We tried comparing the request with a description that names the visible objects but omits the action. Used alone on 14 eligible queries, this lost one hit. We kept it for shortlisting objects on surfaces and handoffs, then checked nearby frames. [Experiment details](INTERACTIONS.md) · [Before and after](../results/stage4/interaction.jpg)
-
-- **Q06.** The backpack was visible at V1, 14.5 s, just outside a review window. At **52 s** the cropped pattern scored better and the bag stayed in place on the black bench.
-- **Q19.** V4, 11 s shows the right table too early. Contrast lifted the reach from rank 15 to 6. At **51.5 s** their hands meet over the table. One second before and after, their hands are apart. This cannot prove an item changed hands.
-
-The [other 22 answers](../results/stage4/interaction/comparison.csv) stayed identical. Renaming clips and queries, reversing query order and shifting all times by 7.25 s preserved every decision and shifted every match accordingly. Search had no videos or labels. Crowds, camera motion and wording remain risks. Q12 at V3, 53.5 s remains borderline.
+**The submitted Stage 3 search met 18 of 24 local judgments.** Position and movement checks raised that to 22. Checking object placement and handoffs brought the result to 24. All four absent requests stayed rejected. After we froze the final search, it answered **9 of 16 fresh questions** correctly on the same footage. We have no results on unseen videos.
 
 ## Measuring the detector bottleneck
 
-Apple M2 with CLIP on MPS and Grounding DINO on four CPU threads. Both builds produced identical 44,994,073-byte indexes with 480 frames at 2 fps, two motion crops, 224 px CLIP inputs and previews up to 768 px. Detector inputs were at most 512 px. Decoding, encoding and writing took 31.40 s for Stage 3 and 28.88 s for Stage 4, or 36.44 and 32.73 s including model loading. One build each, unchanged algorithm.
+Grounding DINO repeatedly located the same objects in the same previews. We cached its raw proposals in memory, using the RGB pixels, dimensions and ordered labels as the key. We retain up to 96 entries. Every search still encodes the query, ranks candidates and verifies evidence.
 
-| Run | Launch to first answer | First pass after loading | Warm median | Warm p95 |
+| Search | Launch to first answer | First pass | Warm median | Warm p95 |
 |---|---:|---:|---:|---:|
-| [Submitted Stage 3](../results/stage4/baseline/measurements.json) | 11.87 s | 23.11 s | 571.1 ms | 1,274.2 ms |
-| [Before interaction checks](../results/stage4/interaction/before/measurements.json) | 9.00 s | 30.70 s | 31.5 ms | 69.6 ms |
-| [With interaction checks](../results/stage4/measurements.json) | 8.38 s | 41.19 s | 32.1 ms | 81.4 ms |
-| [Broader search](../results/stage4/generalization/measurements.json) | 8.15 s | 38.64 s | 32.0 ms | 342.4 ms |
+| [Stage 3 reference](../results/stage4/baseline/measurements.json) | 11.87 s | 23.11 s | 571.1 ms | 1,274.2 ms |
+| [Final code, cache off](../results/stage4/generalization/uncached/measurements.json) | 9.35 s | 43.80 s | 678.7 ms | 5,056.8 ms |
+| [Final code, cache on](../results/stage4/generalization/measurements.json) | 8.15 s | 38.64 s | 32.0 ms | 342.4 ms |
 
-Each process used local weights and identical query order. After one warm-up, we timed 72 calls over three passes, including text encoding, ranking and verification. We synchronized MPS at both boundaries. File output and rendering were excluded. System caches stayed intact. We used nearest-rank p95. First passes are single runs and sensitive to machine load.
+**Controlled test.** Only the detector cache setting changed between the last two runs. All 24 answers and first-pass evidence traces matched. All 186 repeat detector requests hit the cache. Memory use increases and the cache starts empty in every new process. The extra visual checks make the first pass slower than Stage 3. The [16 fresh questions](../results/stage4/generalization/extra-timings.csv) took a median 3.91 s each in one pass.
 
-In the initial interaction experiment, the extra checks raised first-pass detector calls from 46 to 65. Median repeat times rose from 48 to 518 ms for Q06 and 27 to 71 ms for Q19. Q06 still encodes object crops. The 96-entry cache holds raw proposals keyed by pixels, dimensions and labels. All 195 repeated detector calls hit. A fresh process starts empty. Answers and checks matched with reuse disabled. The earlier cache experiment measured [1,000.8 ms without reuse](../results/stage4/interaction/before/uncached/measurements.json) and [31.2 ms with it](../results/stage4/interaction/before/historical-cached.json) before adding interaction checks.
+**Method.** Same Apple M2, public questions in the same order, CLIP ViT-B/32 on MPS and Grounding DINO Tiny on four CPU threads. Cold start includes loading local weights and the index. First pass measures the 24 requests after loading. We excluded it from warm statistics, then timed 72 calls over three passes, including feature extraction, ranking and verification. We synchronized MPS before and after each call. We excluded file output and used nearest-rank p95. [Uncached timings](../results/stage4/generalization/uncached/timings.csv) · [Cached timings](../results/stage4/generalization/timings.csv)
+
+**Index.** Both builds produced identical files of 44,994,073 bytes for 480 frames at 2 fps across four videos. Each sample keeps embeddings for a full frame and two motion crops at 224 px, plus a JPEG preview up to 768 px. The [Stage 4 build](../results/stage4/index.json) took 28.88 s, or 32.73 s with model loading. Stage 3 took 31.40 s and 36.44 s respectively. One build per stage, with the same algorithm.
+
+## Two failures we investigated
+
+**Q22 · V2, 16.5 s to 19 s.** The bus was visible but had not reached the orange lift. The new check located the lift at 18 s and verified the moving bus covered its position at 19 s, before the estimated cyclist appearance at 28.5 s. Overlap in the image approximates depth.
+
+**Q19 · V4, 11 s to 51.5 s.** Stage 3 found the table too early. Comparing the request with a description of the scene moved the reach from rank 15 to 6. Local motion suggested additional frames. We checked for a hand between two people, then for separation at 50.5 and 52.5 s. Their hands meet at 51.5 s. An actual transfer remains uncertain.
+
+**Decision on the AI suggestion.** We changed the proposal to use contrastive ranking broadly. Applied alone it reduced hits from 12 to 11 on 14 eligible queries. We kept it for interaction shortlists and required visible evidence. We accepted the suggestion to use nearby frames. Both [reverse-order tests](../results/stage4/replay.json) rejected the action played backward. We kept both encoders frozen. The deadline and four short clips left too little scope to train and validate on independent footage. [Deferred training experiment](STAGE3.md#proposed-clip-fine-tuning)
+
+## Other decisions and limits
+
+| Query | Evidence and caveat |
+|---|---|
+| Q06 | The backpack was visible at V1, 14.5 s, half a second outside one review window. At 52 s the pattern matched more strongly and the bag stayed on the bench. |
+| Q12 | V3, 53.5 s counted under the existing label. The reach toward the drinks remains borderline. |
+| Q13 | V4, 44 s showed a standing person. At 9.5 s the person is rising between sitting at 9 s and standing at 10 s. |
+| Q21 | A rejected candidate at V2, 40.5 s showed the pedestrian on the right. At 49 s the person is left of the red SUV. |
+| Q23 | V4, 35 s showed the bag near the feet. At 38 s the customer is upright with the bag near the shoulder. Strap contact is uncertain. |
+| Q24 | V3, 54.5 s stayed unchanged. The walker moves left while someone in light blue was already at the table a second earlier. Exact arrival time is uncertain. |
+
+[All comparisons](../results/stage4/comparison.csv) · [Position and movement](../results/stage4/changes.jpg) · [Interactions](../results/stage4/interaction.jpg) · [Posture sequences](../results/stage4/transitions.jpg) · [Q21 to Q24](../results/stage4/new-queries.jpg)
+
+Hand-written rules select checks from the text. All 78 unit tests passed. The [isolated search](../results/stage4/generalization/isolation.txt) reproduced all 55 decisions after renaming clips and queries, reversing query order and shifting timestamps by 7.25 s. The 15 development questions improved from 7 to 15 after tuning. On the separate fresh set, the initial and revised Stage 4 versions scored 7 and 9 out of 16. We found four of ten targets and correctly rejected five of six absent requests. R16 missed the chair rise and R11 falsely detected a football in a tiny patch at V3, 52.5 s. [All seven misses and further experiments](GENERALIZATION.md)
+
+[Historical interaction study](INTERACTIONS.md) · [Earlier timing runs](../results/stage4/interaction/before/measurements.json) · [Initial interaction timings](../results/stage4/measurements.json)

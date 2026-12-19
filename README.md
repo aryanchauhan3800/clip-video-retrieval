@@ -2,13 +2,13 @@
 
 Search silent MP4s by text. Build the index once, then search from a separate process using only the index and a JSON file of requests.
 
-[Stage 4 report](docs/STAGE4.md) · [New questions](docs/GENERALIZATION.md) · [All 24 answers](answers.json) · [Contact sheet](contact_sheet.png) · [Compared with Stage 3](results/stage4/comparison.csv) · [Setup](#setup-and-run) · [Agent log](AGENT_LOG.md) · [Changelog](CHANGELOG.md)
+[Stage 4 report (2-page PDF)](docs/STAGE4.pdf) · [Report and evidence](docs/STAGE4.md) · [New questions](docs/GENERALIZATION.md) · [All 24 answers](answers.json) · [Contact sheet](contact_sheet.png) · [Compared with Stage 3](results/stage4/comparison.csv) · [Setup](#setup-and-run) · [Agent log](AGENT_LOG.md) · [Changelog](CHANGELOG.md)
 
 ## Stage 4 results
 
-**Fresh check** · The search improved from **7/16 to 9/16** on additional questions written after the code was frozen. It found 4 of 10 visible targets and rejected 5 of 6 absent requests. On 15 earlier questions used for development, the count rose from 7 to 15. [Comparison, limitations and instructions](docs/GENERALIZATION.md).
+Stage 3 met **18/24** local judgments. Checking positions and motion raised that to **22/24**. Verifying the backpack and exchange brought it to **24/24**. All four absent requests stayed rejected. Q12 remains borderline.
 
-Our search scored **24/24** on the local review windows. The submitted Stage 3 code scored **18/24** on these questions. Position and motion checks brought that to **22/24**. Checking where objects rest and when people reach across a surface changed just two answers. The other 22 stayed identical, including all four rejections. We developed these checks on the same four clips.
+The revised Stage 4 search scored **9/16 on fresh questions**, up from 7/16. It found four of ten visible targets and rejected five of six absent requests. An earlier set of 15 questions went from 7 to 15 after tuning. Both sets use the same four clips. [Review the seven remaining errors](docs/GENERALIZATION.md).
 
 [Backpack and exchange, before and after](results/stage4/interaction.jpg) · [Compare all 24 against the previous Stage 4 run](results/stage4/interaction/comparison.csv)
 
@@ -16,7 +16,7 @@ Our search scored **24/24** on the local review windows. The submitted Stage 3 c
 
 [First four improvements](results/stage4/changes.jpg) · [Two posture sequences](results/stage4/transitions.jpg) · [Detector evidence](results/stage4/generalization/public-trace.json) · [Speed measurements](results/stage4/generalization/measurements.json)
 
-The current version kept all 24 answer records. Its first pass took **38.64 s** after loading. Cached repeats took a median **32.0 ms** and p95 **342.4 ms**. On the 16 fresh questions, first-pass median latency was **3.91 s**. [Timing and controls](docs/GENERALIZATION.md#timing-and-controls).
+Reusing detector proposals reduced the median repeat search from **678.7 ms to 32.0 ms** on the same Stage 4 code. All 24 answers and first-pass evidence traces matched. The cached run still took **38.64 s** for its first pass after loading. A separate first pass on 16 new questions took **3.91 s** per query at the median. [Controlled comparison](docs/STAGE4.md#measuring-the-detector-bottleneck).
 
 ## Stage 3 results
 

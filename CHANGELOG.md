@@ -7,6 +7,7 @@
 - Reused detector proposals across repeated searches. Measured the same Stage 4 search with and without reuse and saved cold and per-query timings. See the [report](docs/STAGE4.md).
 - Added query-derived contrast and checks for object support and handoffs using stored previews. The [two changes](results/stage4/interaction.jpg) brought the local count to 24/24. Kept the previous answers and timings for comparison and added a timestamp-shift control.
 - Expanded full-frame and crop search, checked local activity and image content, and guarded against background matches after time filtering. Kept all 24 supplied answers. Earlier development questions improved from 7/15 to 15/15. A separate frozen check improved from 7/16 to 9/16. [Results, errors and costs](docs/GENERALIZATION.md).
+- Added a [two-page report](docs/STAGE4.pdf) with two timestamped failures and a controlled cache comparison for the final search. Saved both runs with individual timings and evidence. No change to search or answers.
 
 ## Stage 3
 
