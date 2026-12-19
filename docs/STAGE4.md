@@ -1,8 +1,10 @@
 # Stage 4 · Repeated search and event timing
 
-[Two-page report with frames](STAGE4.pdf) · [24 answers](../answers.json) · [Contact sheet](../contact_sheet.png) · [Agent log](../AGENT_LOG.md) · [Run the tests](../README.md#reproduce-stage-4)
+[Two-page report with frames](STAGE4.pdf) · [24 answers](../answers.json) · [Contact sheet](../contact_sheet.png) · [Agent log](../AGENT_LOG.md) · [Experiments and future work](EXPERIMENTS_AND_FUTURE_WORK.md) · [Run the tests](../README.md#reproduce-stage-4)
 
-**The submitted Stage 3 search met 18 of 24 local judgments.** Position and movement checks raised that to 22. Checking object placement and handoffs brought the result to 24. All four absent requests stayed rejected. After we froze the final search, it answered **9 of 16 fresh questions** correctly on the same footage. We have no results on unseen videos.
+**New requests got slower.** Extra visual checks raised the median on [16 fresh requests](../results/stage4/generalization/fresh-stage-comparison.csv) from 0.98 s in Stage 3 to 3.91 s in Stage 4. The cache speeds up repeated detections only. The 32.0 ms median applies to repeats of the public questions.
+
+**The submitted Stage 3 search met 18 of 24 local judgments.** Position and movement checks raised that to 22. Checking object placement and handoffs brought the result to 24. All four absent requests stayed rejected. After we froze the final search, it answered **9 of 16 fresh questions** correctly on the same footage. The system leaned toward rejection. It rejected 5 of 6 absent requests and found only 4 of 10 real targets. We have no results on unseen videos.
 
 ## Measuring the detector bottleneck
 
@@ -18,9 +20,21 @@ Grounding DINO repeatedly located the same objects in the same previews. We cach
 
 **Method.** Same Apple M2, public questions in the same order, CLIP ViT-B/32 on MPS and Grounding DINO Tiny on four CPU threads. Cold start includes loading local weights and the index. First pass measures the 24 requests after loading. We excluded it from warm statistics, then timed 72 calls over three passes, including feature extraction, ranking and verification. We synchronized MPS before and after each call. We excluded file output and used nearest-rank p95. [Uncached timings](../results/stage4/generalization/uncached/timings.csv) · [Cached timings](../results/stage4/generalization/timings.csv)
 
-**Index.** Both builds produced identical files of 44,994,073 bytes for 480 frames at 2 fps across four videos. Each sample keeps embeddings for a full frame and two motion crops at 224 px, plus a JPEG preview up to 768 px. The [Stage 4 build](../results/stage4/index.json) took 28.88 s, or 32.73 s with model loading. Stage 3 took 31.40 s and 36.44 s respectively. One build per stage, with the same algorithm.
+**Index.** Both builds produced identical files of 44,994,073 bytes for 480 frames at 2 fps across four videos. Each sample keeps embeddings for a full frame and two motion crops at 224 px, plus a JPEG preview up to 768 px. The [Stage 4 build](../results/stage4/index.json) took 28.88 s, or 32.73 s with model loading. Stage 3 took 31.40 s and 36.44 s respectively. With one build per stage and unchanged indexing code, we treat the difference as timing noise.
 
-## Two failures we investigated
+## Two failures on fresh questions
+
+### R11 · A football on the gym floor in front of the bleachers
+
+Search returned **V3 at 52.5 s**. The frame shows the court, bleachers and drinks table. There is no football. The detector marked a 5 × 5 pixel patch near a person’s head in a 512 × 288 preview. The stability check likely accepted it because the crop provided too little context. We would expand the crop, check for contact with the floor when the query requires it, and compare false alarms on empty courts with misses on real balls.
+
+### R16 · The attendant in blue rising from a chair
+
+Search returned **`NOT_FOUND`**, so there was no returned timestamp. In **V4**, the attendant is seated at **9 s**, rising at **9.5 s** and upright at **10 s**. The five candidates included 10 s. The verifier saw 9.5 s as a neighboring frame but could never select it as the answer. We would let both half-second neighbors compete as transition times, then check whether the search recovers short movements while still rejecting people who remain standing.
+
+[See the marked false detection and the three posture frames on page 2](STAGE4.pdf#page=2)
+
+## Earlier errors corrected on the supplied questions
 
 **Q22 · V2, 16.5 s to 19 s.** The bus was visible but had not reached the orange lift. The new check located the lift at 18 s and verified the moving bus covered its position at 19 s, before the estimated cyclist appearance at 28.5 s. Overlap in the image approximates depth.
 
@@ -41,6 +55,6 @@ Grounding DINO repeatedly located the same objects in the same previews. We cach
 
 [All comparisons](../results/stage4/comparison.csv) · [Position and movement](../results/stage4/changes.jpg) · [Interactions](../results/stage4/interaction.jpg) · [Posture sequences](../results/stage4/transitions.jpg) · [Q21 to Q24](../results/stage4/new-queries.jpg)
 
-Hand-written rules select checks from the text. All 78 unit tests passed. The [isolated search](../results/stage4/generalization/isolation.txt) reproduced all 55 decisions after renaming clips and queries, reversing query order and shifting timestamps by 7.25 s. The 15 development questions improved from 7 to 15 after tuning. On the separate fresh set, the initial and revised Stage 4 versions scored 7 and 9 out of 16. We found four of ten targets and correctly rejected five of six absent requests. R16 missed the chair rise and R11 falsely detected a football in a tiny patch at V3, 52.5 s. [All seven misses and further experiments](GENERALIZATION.md)
+Hand-written rules select checks from the text. Search contains no hardcoded query IDs, clip names or answer timestamps. All 78 unit tests passed. The [isolated search](../results/stage4/generalization/isolation.txt) reproduced all 55 decisions after renaming clips and queries, reversing query order and shifting timestamps by 7.25 s. The 15 development questions improved from 7 to 15 after tuning. On the separate fresh set, the initial and revised Stage 4 versions scored 7 and 9 out of 16. [All seven misses and further experiments](GENERALIZATION.md)
 
 [Historical interaction study](INTERACTIONS.md) · [Earlier timing runs](../results/stage4/interaction/before/measurements.json) · [Initial interaction timings](../results/stage4/measurements.json)

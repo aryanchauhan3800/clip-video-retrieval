@@ -14,6 +14,7 @@
 | Test the frozen version. | The drawing and exchange improved. Six targets were missed and a football was falsely accepted. | Keep the [7/16 to 9/16 comparison](docs/GENERALIZATION.md) separate from tuning and report the slower long-running queries. |
 | Check dependence on specific IDs and timestamps. | All 55 answers matched in an isolated search with renamed inputs and times shifted by 7.25 s. | Record this separately from evidence about new questions. |
 | Repeat the cache test on the frozen search. | Four passes per setting. All 24 result records and evidence traces matched. Median repeat time fell from 678.7 to 32.0 ms. | Retain bounded proposal reuse. Report first-pass and new-question costs separately in the [two-page report](docs/STAGE4.pdf). |
+| Separate new-query cost from cache reuse and investigate two remaining errors. | Replayed Stage 3 on the same 16 fresh requests. Checked the R11 box at 52.5 s and R16 posture sequence at 9–10 s. | Report the slowdown, keep the labels frozen and document both proposed tests in the [report](docs/STAGE4.md). |
 
 ## Stage 3
 

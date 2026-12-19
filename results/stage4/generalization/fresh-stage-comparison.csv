@@ -1,0 +1,17 @@
+id,stage3_ms,stage4_ms,stage3_judgment,stage4_judgment
+R01,6396.982,4569.597,missed match,missed match
+R02,1669.094,3398.194,missed match,in window
+R03,693.562,5023.584,false match,correct rejection
+R04,918.026,4783.023,in window,missed match
+R05,677.875,5047.372,outside window,missed match
+R06,36.992,351.976,correct rejection,correct rejection
+R07,747.086,1163.792,outside window,in window
+R08,1505.44,1468.439,correct rejection,correct rejection
+R09,2457.917,1139.452,missed match,missed match
+R10,578.692,1228.812,in window,in window
+R11,38.833,4724.012,false match,false match
+R12,1044.994,1179.298,correct rejection,correct rejection
+R13,1405.283,1163.872,missed match,missed match
+R14,1185.441,5393.9,missed match,in window
+R15,38.262,4428.819,false match,correct rejection
+R16,1220.582,8001.807,missed match,missed match

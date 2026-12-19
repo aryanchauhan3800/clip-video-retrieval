@@ -2,9 +2,11 @@
 
 Search silent MP4s by text. Build the index once, then search from a separate process using only the index and a JSON file of requests.
 
-[Stage 4 report (2-page PDF)](docs/STAGE4.pdf) · [Report and evidence](docs/STAGE4.md) · [New questions](docs/GENERALIZATION.md) · [All 24 answers](answers.json) · [Contact sheet](contact_sheet.png) · [Compared with Stage 3](results/stage4/comparison.csv) · [Setup](#setup-and-run) · [Agent log](AGENT_LOG.md) · [Changelog](CHANGELOG.md)
+[Stage 4 report (2-page PDF)](docs/STAGE4.pdf) · [Report and evidence](docs/STAGE4.md) · [New questions](docs/GENERALIZATION.md) · [All 24 answers](answers.json) · [Contact sheet](contact_sheet.png) · [Compared with Stage 3](results/stage4/comparison.csv) · [Setup](#setup-and-run) · [Agent log](AGENT_LOG.md) · [Experiments and future work](docs/EXPERIMENTS_AND_FUTURE_WORK.md) · [Changelog](CHANGELOG.md)
 
 ## Stage 4 results
+
+**New searches got slower.** The extra checks raised the median from 0.98 s in Stage 3 to 3.91 s in Stage 4 on the [same 16 fresh questions](results/stage4/generalization/fresh-stage-comparison.csv). Reusing detector proposals helped only on repeated detections. On the 24 public questions, Stage 4’s warm median fell from 678.7 ms to 32.0 ms with caching. All 24 answers and first-pass evidence traces matched. [Controlled comparison](docs/STAGE4.md#measuring-the-detector-bottleneck)
 
 Stage 3 met **18/24** local judgments. Checking positions and motion raised that to **22/24**. Verifying the backpack and exchange brought it to **24/24**. All four absent requests stayed rejected. Q12 remains borderline.
 
@@ -15,8 +17,6 @@ The revised Stage 4 search scored **9/16 on fresh questions**, up from 7/16. It 
 ![Final four requests with markers for the subject and visible context](results/stage4/new-queries.jpg)
 
 [First four improvements](results/stage4/changes.jpg) · [Two posture sequences](results/stage4/transitions.jpg) · [Detector evidence](results/stage4/generalization/public-trace.json) · [Speed measurements](results/stage4/generalization/measurements.json)
-
-Reusing detector proposals reduced the median repeat search from **678.7 ms to 32.0 ms** on the same Stage 4 code. All 24 answers and first-pass evidence traces matched. The cached run still took **38.64 s** for its first pass after loading. A separate first pass on 16 new questions took **3.91 s** per query at the median. [Controlled comparison](docs/STAGE4.md#measuring-the-detector-bottleneck).
 
 ## Stage 3 results
 
