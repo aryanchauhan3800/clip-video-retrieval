@@ -30,7 +30,9 @@ We kept the same full-frame vectors while varying prompts and region weights. Th
 | Two prompts, 50% motion crop | 4/5 | 4/8 | 8/13 | V1 · 3 s |
 | Two prompts, 75% motion crop | 5/5 | 6/8 | **11/13** | V4 · 33.5 s |
 
-The fixed grid gave the scene and the strongest crop equal weight. Switching to two motion crops and two prompts at equal weight still missed Q11. Increasing the crop weight to 75% moved the answer into the hallway. Repeating that test with the original query also found the bend. This supports the importance of local evidence for Q11. The four-video experiment gives limited evidence for using the same weight elsewhere.
+**More crops alone did not help.** Six fixed crops tied the baseline at 8/13. With two motion crops and the same two [automatically generated prompts](../README.md#how-the-two-prompts-work), increasing the crop weight from 50% to 75% moved Q11 into the hallway. The original wording also found the bend at 75%. The comparison supports using local evidence for Q11. Crop placement, prompt wording and weight all changed between the grid and the final method, so we cannot attribute the entire gain to placement.
+
+**Where motion crops can fail.** Camera movement can dominate both regions. A small object that stays still gives no motion cue once it blends into the background. Q07 illustrates the risk of trusting a correct timestamp as proof of localization.
 
 The winning Q11 crop covers the bent torso, hands and floor bag. The bun and shoes are clearer in [nearby frames](../results/stage2/q11-sequence.jpg). Those three enlarged views use the same inspection rectangle for context. The [before/after images](../results/stage2/interactions.jpg) use exactly the rank-one timestamps from the two saved answer files. [Credits](../CREDIT.txt)
 
@@ -42,7 +44,7 @@ The final method recovered Q01 and Q04 and retained the other three earlier hits
 |---|---|---|---|---|
 | Q01 | V4 · 1 s | V1 · 39.5 s | Hit | **Clear.** Several rows of benches are visible. Adding V4 had drawn the baseline to a hallway with lockers. |
 | Q02 | V2 · 17.5 s | V2 · 20 s | Hit | **Clear.** A large white coach crosses the near lane of the parking lot. |
-| [Q03](../results/stage2/review/q03-cycle.jpg) | V2 · 30.5 s | V2 · 37.5 s | Hit | **Late but plausible.** The rider has just emerged from behind the red SUV near the right edge and is out of view by 38.5 s. The bicycle is still visible at 37.5 s, but the position between parked cars is much clearer at 34.5 s. |
+| [Q03](../results/stage2/review/q03-cycle.jpg) | V2 · 30.5 s | V2 · 37.5 s | Hit | **Later in the same crossing.** Both frames count. Stage 2 caught the cyclist seven seconds later, just before leaving view at the right edge. The position between parked cars is clearer at 34.5 s. |
 | [Q04](../results/stage2/review/q04-bench.jpg) | V1 · 25.5 s | V1 · 40.5 s | Hit | **Valid.** One person is seated on the pink bench beside the window. The baseline also shows this person. Fixed crops lost the scene (V3 at 12.5 s). At 59 s a second sitter is closer to the window. The query permits any seated person on that bench. |
 | Q05 | V2 · 49 s | V2 · 49 s | Hit | **Depends on the meaning of “gone.”** The pedestrian walks left after the foreground crossings. A bus remains visible on the distant road. A strict requirement that no bus be visible anywhere would exclude this frame. |
 | [Q06](../results/stage2/review/q06-backpack.jpg) | V1 · 3.5 s | V1 · 14.5 s | Miss | **Visually correct.** A passerby briefly obscures the backpack. At 14.5 s its camouflage pattern and the black bench are clear again. We resumed counting at 15 s, half a second too late. The baseline at 3.5 s also shows the bag. |
@@ -54,21 +56,43 @@ The final method recovered Q01 and Q04 and retained the other three earlier hits
 | [Q12](../results/stage2/review/q12-reach.jpg) | V3 · 54.5 s | V3 · 53.5 s | Hit | **Borderline.** The person in light blue extends an arm beside the drinks. It could be a gesture past the table. The baseline time of 54.5 s falls exactly on the excluded endpoint. A clearer reach toward the items occurs at 43 s. |
 | [Q13](../results/stage2/review/q13-rise.jpg) | V4 · 43.5 s | V4 · 44 s | Miss | **Wrong action.** The person in blue is already standing. The sequence shows them seated at 8.5 s, rising at 9.5 s and upright at 10.5 s. |
 
-**How the judgment affects the count.** We report **11/13** using the same windows for every method. Accepting Q06 on visual review alone would give 12/13 if Q03 and Q12 both count. Requiring a clearer reach for Q12 would bring that count back to 11/13. These are examples of how a reviewer might score the same frames. We kept all predictions and labels unchanged.
+**Why we report 11/13.** The fixed windows exclude Q06 and include Q12. If we vary only those two judgments, the visual count ranges from **10 to 12 out of 13**. This describes how reviewers might disagree on the same frames. We used the original windows and predictions for every comparison.
+
+| Reading | Q06 · visible backpack | Q12 · ambiguous reach | Total |
+|---|---|---|---:|
+| Require both the time window and clear visual evidence | Exclude | Exclude | 10/13 |
+| **Original time windows** | **Exclude** | **Include** | **11/13** |
+| Accept the visible bag and require a clearer reach | Include | Exclude | 11/13 |
+| Accept both frames | Include | Include | 12/13 |
 
 ## Cost
 
-The runs used an Apple M2 with 8 GB RAM, MPS and [CLIP ViT-B/32](https://huggingface.co/openai/clip-vit-base-patch32/tree/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268) at revision `3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268`. The method comparison below uses 480 timestamps at 2 fps. A build covers decoding through writing the index, excluding model loading. Each warm median covers 130 searches after a warm-up pass, including parsing, text encoding, scoring and selection. It excludes loading, JSON I/O and rendering.
+We used an Apple M2 with 8 GB RAM, MPS and [CLIP ViT-B/32](https://huggingface.co/openai/clip-vit-base-patch32/tree/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268) at revision `3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268`. Build time covers decoding through saving the index and excludes model loading. The tables use the same Stage 2 build and warm search measurement wherever a configuration repeats.
 
-| Run | Image vectors | Index bytes | Build | Warm median |
-|---|---:|---:|---:|---:|
-| Frozen Stage 1 | 480 | 992,476 | [38.868 s](../results/stage2/baseline/index.json) | [20.382 ms](../results/stage2/baseline/search.json) |
-| Fixed grid | 3,360 | 6,890,958 | [53.735 s](../results/stage2/grid-index.json) | [12.261 ms](../results/stage2/grid-search.json) |
-| Motion | 1,440 | 2,974,400 | [28.282 s](../results/stage2/index.json) | [29.836 ms](../results/stage2/search.json) |
-| Full repeat | 480 | 992,476 | [15.703 s](../results/stage2/repeat/full-index.json) | [9.623 ms](../results/stage2/repeat/full-search.json) |
-| Motion repeat | 1,440 | 2,974,400 | [31.377 s](../results/stage2/repeat/motion-index.json) | [28.017 ms](../results/stage2/repeat/motion-search.json) |
+| Method at 2 fps | Frames | Image vectors | Index size | Build | Warm median |
+|---|---:|---:|---:|---:|---:|
+| Stage 1 code | 480 | 480 | 0.99 MB | [15.7 s](../results/stage2/repeat/full-index.json) | 8.4 ms |
+| Stage 2 | 480 | 1,440 | 2.97 MB | [33.7 s](../results/stage2/sampling/2fps-index.json) | 17.3 ms |
 
-The original full-frame build was unexpectedly slow. In a consecutive repeat the motion index took about twice as long to build, used three times the storage and needed two text encodings per ordinary query. Both repeats reproduced the corresponding saved arrays, answers and scores. The few timing runs show substantial variation.
+**How we timed search.** We loaded one encoder and all three indexes in the same process. After warming each index, we ran three rounds, rotating the method order. Each median pools 390 queries per configuration (13 questions × 10 passes × 3 rounds). The timer includes parsing, text encoding, scoring and selection. It excludes loading, file output and rendering. [Procedure and per-round medians](../results/stage2/latency/README.md) · [Raw measurements](../results/stage2/latency/warm-search.csv)
+
+**Why earlier numbers differ.** Two older 2 fps runs gave [28.0 ms](../results/stage2/repeat/motion-search.json) and [17.3 ms](../results/stage2/sampling/2fps-search.json). Each timed 130 warm queries in a separate process and returned identical answers. We did not measure system load, so we cannot isolate the cause. The common rerun above produced 17.282 ms. The [older build](../results/stage2/repeat/motion-index.json) also took 31.4 s instead of 33.7 s. Build times are individual observations.
+
+<details>
+<summary>Original experiment logs</summary>
+
+The first full-frame build took 38.9 s. Its repeat took 15.7 s. We kept the logs to show run-to-run variation. The first grid and motion experiments used different numbers of crops.
+
+| Original run | Build | Warm search |
+|---|---|---|
+| Full frame | [Index](../results/stage2/baseline/index.json) | [Search](../results/stage2/baseline/search.json) |
+| Six fixed crops | [Index](../results/stage2/grid-index.json) | [Search](../results/stage2/grid-search.json) |
+| Two motion crops | [Index](../results/stage2/index.json) | [Search](../results/stage2/search.json) |
+| Full repeat | [Index](../results/stage2/repeat/full-index.json) | [Search](../results/stage2/repeat/full-search.json) |
+| Motion repeat | [Index](../results/stage2/repeat/motion-index.json) | [Search](../results/stage2/repeat/motion-search.json) |
+| Motion at 1 fps | [Index](../results/stage2/sampling/1fps-index.json) | [Search](../results/stage2/sampling/1fps-search.json) |
+
+</details>
 
 ## Why we kept 2 fps
 
@@ -76,12 +100,12 @@ Could a cheaper index still capture the best frame? We rebuilt the **Stage 2 mot
 
 | Sampling | Frames | Index size | Build | Warm median | Q01–05 | Q06–13 | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| [1 fps](../results/stage2/sampling/1fps-answers.json) | 240 | 1.49 MB | [18.2 s](../results/stage2/sampling/1fps-index.json) | [16.7 ms](../results/stage2/sampling/1fps-search.json) | 5/5 | 5/8 | 10/13 |
-| [2 fps](../answers.json) | 480 | 2.97 MB | [33.7 s](../results/stage2/sampling/2fps-index.json) | [17.3 ms](../results/stage2/sampling/2fps-search.json) | 5/5 | 6/8 | **11/13** |
+| [1 fps](../results/stage2/sampling/1fps-answers.json) | 240 | 1.49 MB | [18.2 s](../results/stage2/sampling/1fps-index.json) | 17.1 ms | 5/5 | 5/8 | 10/13 |
+| [2 fps](../answers.json) | 480 | 2.97 MB | [33.7 s](../results/stage2/sampling/2fps-index.json) | 17.3 ms | 5/5 | 6/8 | **11/13** |
 
-These are separate runs from the method comparison above. The 2 fps answers and scores matched the saved Stage 2 file exactly. Timings vary between runs. One run per rate on four familiar clips gives limited evidence about speed or accuracy elsewhere.
+**Why the search times are close.** At 1 fps the index is half the size, but both rates still encode two text prompts for each ordinary query. Only the number of frame comparisons falls. The 0.2 ms difference is small relative to the [variation across rounds](../results/stage2/latency/README.md). The 2 fps answers and scores exactly reproduced the saved Stage 2 file.
 
-**What changed.** At 1 fps, Q06 moved to 0 s and gained a hit, although both frames show the bag. Q10 moved from 9 s to 52 s, losing the requested position to the left of the chairs. Q11 lost the bend in V4 at 33.5 s and selected the waiting room in V1 at 5 s. We kept **2 fps** because it preserved both action results and gave us a frame every half second for brief transitions. [All 13 results](../results/stage2/sampling/comparison.csv) · [Action frames at both rates](../results/stage2/sampling/actions.jpg)
+**The net difference was one question.** At 1 fps we gained Q06 (the bag is visible at both rates) and lost Q10 and Q11. Q10 moved from 9 s to 52 s, and Q11 switched from the bend at 33.5 s in V4 to the waiting room at 5 s in V1. One question on this development set is too little evidence to claim a general accuracy advantage. We kept **2 fps** for the half-second sampling interval, which can preserve brief transitions. [All 13 results](../results/stage2/sampling/comparison.csv) · [Action frames at both rates](../results/stage2/sampling/actions.jpg)
 
 ### Q13 · Sampling and ranking
 
@@ -91,7 +115,7 @@ These are separate runs from the method comparison above. The 2 fps answers and 
 
 At 1 fps the samples went from 9 s to 10 s, skipping the clearest moment of the rise. At 2 fps the 9.5 s frame scored **0.332967** and ranked **5th of 480** across all four clips. Both rates ranked V4 at **44 s** first (0.341194), when the person was already standing. [Top five at each rate](../results/stage2/sampling/q13-top5.csv) · [Frame credits](../CREDIT.txt)
 
-**Q13 remains a miss at both rates.** At 2 fps we have the evidence, but the score favors a later pose. A next experiment would check the five highest-ranked candidates for a seated pose just before each frame and a standing pose just after. We have not tested that change.
+**Q13 remains a miss at both rates.** At 2 fps the correct frame was available, but the score favored a later pose. **Future work.** We could rerank the top five by looking for a seated pose just before each frame and a standing pose just after it. We have not tested this proposal.
 
 ## Reproduction
 
@@ -115,7 +139,7 @@ A separate search in a clean directory with only the four runtime modules, saved
 
 ### Reproduce the sampling comparison
 
-From the repository root with `VIDEOS` set as above, build a separate index per rate. The final command inspects Q13 offline using the same two prompts and frame scores as search. It leaves the answers unchanged.
+From the repository root with `VIDEOS` set as above, build a separate index per rate. The CLI logs a single warm run. To reproduce the pooled medians, follow the [three-round timing procedure](../results/stage2/latency/README.md) after building all indexes. The final command inspects Q13 offline using the same two prompts and frame scores as search. It leaves the answers unchanged.
 
 ```sh
 for fps in 1 2

@@ -11,6 +11,7 @@
 | Check borderline results against nearby frames. | Q03 catches the rider just before leaving view. Q06 shows the backpack 0.5 s before its window. Q12 is ambiguous and Q13 misses the rise. | Link the evidence and separate visual judgments from the fixed 11/13 count. |
 | Compare the Q11 failure and review the later Q04 seat. | Checked both top frames against the saved answers. The second sitter at 59 s is closer to the window. | Show the later view as context and keep 40.5 s as the Stage 2 answer. |
 | Test whether 1 fps saves work and fixes Q13. | Rebuilt both indexes. At 1 fps we skipped the rise at 9.5 s. At 2 fps it ranked fifth. Both selected 44 s. | Keep 2 fps for Q10 and Q11, record Q13 as a miss and propose checking nearby poses. |
+| Recheck inconsistent timing and disputed labels. | Rotated three indexes through one process. Each reproduced its saved answers over 390 timed queries. | Use one warm median per configuration. Keep 11/13 and explain how two judgments affect it. |
 
 ## Stage 1
 

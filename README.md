@@ -6,7 +6,9 @@ Search silent MP4s by text. Build the index once and query it in a separate proc
 
 ## Stage 2 results
 
-We ran the Stage 1 code on all four videos before changing search. Adding two crops around movement and adjusting the text prompts raised matches from **8/13 to 11/13** against our development windows. The [notes](NOTES.md) explain which results remain uncertain. A [separate sampling test](docs/STAGE2.md#why-we-kept-2-fps) compared 1 fps with 2 fps and showed why Q13 still failed.
+On the same four videos and 13 questions, Stage 1 matched **8/13** of our fixed development windows. Six fixed crops also matched **8/13**. Two crops around movement with revised prompts and weights matched **11/13**. Counting both disputed cases (Q06 and Q12) or neither gives a [visual range of 10–12/13](docs/STAGE2.md#regressions-and-ambiguous-matches).
+
+We kept [2 fps](docs/STAGE2.md#why-we-kept-2-fps) for half-second coverage of brief actions. The difference from 1 fps was one question. For Q13, 2 fps captured the rise from the chair, but that frame ranked fifth.
 
 **Q11** asks for a person bending over a bag on the floor.
 
@@ -40,6 +42,17 @@ Indexing defaults to 2 fps, batches of 16 images and `--views motion`. Use `--vi
 
 - For ordinary queries, the default score is 25% full-frame cosine similarity plus 75% of the better of two crop similarities at the same time. The grid uses equal weights. Full-frame mode uses one cosine.
 - For supported ordering questions, all modes use full-frame vectors. The score combines 75% target similarity with 25% mean reference peak similarity. If no window qualifies, the target alone determines the result. See [how event order works](docs/EVALUATION.md#ranking).
+
+## How the two prompts work
+
+For every ordinary query in motion mode, [`view_prompts`](regions.py) removes a leading “find” or “show”, an optional “me” after it and trailing periods. It inserts the remaining text into two fixed templates. The function takes only the query text. It receives no query ID, clip ID, timestamp or evaluation label.
+
+| View | Template | Example for “Find a red umbrella.” |
+|---|---|---|
+| Full frame | `a surveillance image of {text}.` | a surveillance image of a red umbrella. |
+| Both crops | `a video of {text}.` | a video of a red umbrella. |
+
+**Limits.** This approach assumes a mostly stationary camera. Camera motion can draw both crops away from the action. A stationary object can blend into the background and give no motion cue. The full frame still contributes to the score, but a correct frame alone cannot prove the model located the object.
 
 ## Reproduce the comparisons
 
