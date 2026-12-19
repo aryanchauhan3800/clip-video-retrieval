@@ -10,6 +10,9 @@
 | Improve repeated search before adding interaction checks. | All 24 predictions and traces matched with proposal reuse on and off. Repeated median fell from 1,000.8 to 31.2 ms. | Cache only raw detector proposals. Disclose first-pass cost and memory use. |
 | Combine contrast with interaction checks without hardcoding answers. | Two answers moved into the original windows. A close-up revealed a bystander’s hand in the first overlay. After the geometry fix, the marker covers the reach. | Compare all 24 against the previous local run. Use `--no-interactions` to disable the slower checks. |
 | Check the result with different wording and absent requests. | The wrong bench color exposed a false detection on a seated person. The full crop description scored below the plain noun. | Added a shared attribute comparison. Report [these retests](docs/INTERACTIONS.md) separately. |
+| Generalize beyond the original questions. | Recorded 7/15 on the earlier search, inspected markers and kept the windows fixed. The retest scored 15/15. | Freeze the search and label 16 different questions before comparing either version. |
+| Test the frozen version. | The drawing and exchange improved. Six targets were missed and a football was falsely accepted. | Keep the [7/16 to 9/16 comparison](docs/GENERALIZATION.md) separate from tuning and report the slower long-running queries. |
+| Check dependence on specific IDs and timestamps. | All 55 answers matched in an isolated search with renamed inputs and times shifted by 7.25 s. | Record this separately from evidence about new questions. |
 
 ## Stage 3
 

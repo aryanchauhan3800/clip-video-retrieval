@@ -2,6 +2,8 @@
 
 [Stage 4 report](STAGE4.md) · [Side-by-side frames](../results/stage4/interaction.jpg) · [All 24 comparisons](../results/stage4/interaction/comparison.csv)
 
+This describes the first interaction experiment at `f94da6b`. The [later tests](GENERALIZATION.md) added activity near the detected surface, single reaches and wearable checks.
+
 ## Where contrast helped
 
 [Comparing the full question with its nouns alone](../results/stage4/interaction/ranking-only.json) reduced hits from 12 to 11 on 14 eligible queries. It lost Q10 and left Q06 and Q19 unchanged at the top. We limited this method to explicit placement and exchange phrases. The rules use the wording, never a question number. CLIP stays frozen.
@@ -30,7 +32,7 @@ These four cases informed development and are excluded from the public counts. T
 
 ## Repeating the experiment
 
-Use the index and setup in the [README](../README.md#reproduce-stage-4). The first command disables only the new interaction checks. The second uses the same saved vectors and previews. The third tests variations of the requests.
+Use the index and setup in the [README](../README.md#reproduce-stage-4) with the historical commit above. The first command disables only the new interaction checks. The second uses the same saved vectors and previews. The third tests variations of the requests.
 
 ```sh
 python main.py search --index index --queries queries.json --no-interactions --out index/previous.json
@@ -38,4 +40,4 @@ python main.py search --index index --queries queries.json --out index/current.j
 python main.py search --index index --queries results/stage4/interaction/probes.json --out index/probes.json
 ```
 
-**Limits.** Bounding boxes approximate contact. They cannot confirm an item changed hands. Sunglasses contribute to text similarity only. A wrong initial clip, camera movement, crowds or new phrasing can defeat the checks. A specific phrase can score below the plain noun even when the object is present. This conservative test can reject a real match. Q12 at V3, 53.5 s remains a borderline hit.
+**Limits.** Bounding boxes approximate contact. They cannot confirm an item changed hands. In this version, sunglasses contributed to text similarity only. A wrong initial clip, camera movement, crowds or new phrasing can defeat the checks. A specific phrase can score below the plain noun even when the object is present. This conservative test can reject a real match. Q12 at V3, 53.5 s remains a borderline hit.

@@ -2,9 +2,11 @@
 
 Search silent MP4s by text. Build the index once, then search from a separate process using only the index and a JSON file of requests.
 
-[Stage 4 report](docs/STAGE4.md) · [All 24 answers](answers.json) · [Contact sheet](contact_sheet.png) · [Compared with Stage 3](results/stage4/comparison.csv) · [Setup](#setup-and-run) · [Agent log](AGENT_LOG.md) · [Changelog](CHANGELOG.md)
+[Stage 4 report](docs/STAGE4.md) · [New questions](docs/GENERALIZATION.md) · [All 24 answers](answers.json) · [Contact sheet](contact_sheet.png) · [Compared with Stage 3](results/stage4/comparison.csv) · [Setup](#setup-and-run) · [Agent log](AGENT_LOG.md) · [Changelog](CHANGELOG.md)
 
 ## Stage 4 results
+
+**Fresh check** · The search improved from **7/16 to 9/16** on additional questions written after the code was frozen. It found 4 of 10 visible targets and rejected 5 of 6 absent requests. On 15 earlier questions used for development, the count rose from 7 to 15. [Comparison, limitations and instructions](docs/GENERALIZATION.md).
 
 Our search scored **24/24** on the local review windows. The submitted Stage 3 code scored **18/24** on these questions. Position and motion checks brought that to **22/24**. Checking where objects rest and when people reach across a surface changed just two answers. The other 22 stayed identical, including all four rejections. We developed these checks on the same four clips.
 
@@ -12,9 +14,9 @@ Our search scored **24/24** on the local review windows. The submitted Stage 3 c
 
 ![Final four requests with markers for the subject and visible context](results/stage4/new-queries.jpg)
 
-[First four improvements](results/stage4/changes.jpg) · [Two posture sequences](results/stage4/transitions.jpg) · [Detector evidence](results/stage4/search.json) · [Speed measurements](results/stage4/measurements.json)
+[First four improvements](results/stage4/changes.jpg) · [Two posture sequences](results/stage4/transitions.jpg) · [Detector evidence](results/stage4/generalization/public-trace.json) · [Speed measurements](results/stage4/generalization/measurements.json)
 
-The first 24 searches after loading took **41.19 s**, up from **30.70 s**. Repeating the queries with cached detector proposals took a median **32.1 ms** per query, up from **31.5 ms**. See [measurements and limitations](docs/STAGE4.md#measuring-the-detector-bottleneck).
+The current version kept all 24 answer records. Its first pass took **38.64 s** after loading. Cached repeats took a median **32.0 ms** and p95 **342.4 ms**. On the 16 fresh questions, first-pass median latency was **3.91 s**. [Timing and controls](docs/GENERALIZATION.md#timing-and-controls).
 
 ## Stage 3 results
 
@@ -82,7 +84,7 @@ Indexing defaults to 2 fps, batches of 16 images and `--views motion`. Use `--vi
 
 ### Reproduce Stage 4
 
-Search selects a rule from the text and scores up to five separated candidate moments for supported spatial or posture relations. Explicit object placement and handoffs use up to eight candidates at least a second apart inside the clip chosen by the existing verifier. Use `--no-interactions` to reproduce the earlier Stage 4 search. Other questions keep the existing verifier. Use the same two commands above for any number of MP4 files with unique stems and any new JSON query list. Use a different output path when trying your own queries.
+The search chooses checks from the wording. It tries up to five moments for posture, crossing and ordered motion, eight for left/right positions and twelve for walking without a time condition. Placement, exchanges and single reaches use up to eight moments in the strongest candidate clip. A separate picture check examines up to three clips. The `--no-interactions` option disables the interaction, depiction and interval checks. For an exact historical version, use its commit. Use the same commands with a different path to search any new set of videos or questions. [Run both extra sets](docs/GENERALIZATION.md#reproduce).
 
 Run the following checks separately on the four public clips. The benchmark launches a new worker, excludes a warm-up pass and records three timed passes. The Stage 3 switch replays the previous rules in this checkout. The archived baseline used the actual [submitted commit](results/stage4/baseline/commit.txt).
 
@@ -104,7 +106,7 @@ python contact_sheet.py --videos "$VIDEOS" --locations results/stage4/locations.
 
 The last four commands are offline checks and rendering. The replay uses the saved candidate trace. The isolated test audits archived Stage 3 data, changes all clip and query IDs, reverses query order and shifts all indexed times by 7.25 seconds. Search receives no review files. The supplied location file uses the target box from each new relation check and reuses display markers for identical older answers. Omit `--locations` for plain frames. Rendered frames and review windows never enter retrieval.
 
-[Extra wording probes](results/stage4/probes/queries.json) run with the same search command. Asking for the pedestrian on the left gave V2 at 49 s. Switching to the right without a same-driveway condition found [a distant pedestrian at 29 s](results/stage4/probes/right.jpg). Rephrasing the chair rise gave V4 at 9.5 s. A request for a rightward walk after both crossings was rejected. These [diagnostics](results/stage4/probes/answers.json) use familiar scenes and do not enter the accuracy count.
+[Extra wording probes](results/stage4/probes/queries.json) run with the same search command. The left-side pedestrian stayed at V2, 49 s. The right-side probe moved from [a distant pedestrian at 29 s](results/stage4/probes/right.jpg) to the foreground walker at 40.5 s. The chair rise stayed at V4, 9.5 s and the rightward walk after the crossings was rejected. The [eight diagnostic results](results/stage4/generalization/probe-answers.json) include the four [interaction checks](results/stage4/interaction/probes.json). We exclude these from accuracy counts.
 
 <details>
 <summary>Historical Stage 3 reproduction and verification experiments</summary>

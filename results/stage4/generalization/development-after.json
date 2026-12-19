@@ -1,0 +1,92 @@
+[
+  {
+    "id": "N01",
+    "status": "FOUND",
+    "video_id": "V1",
+    "time_s": 42.5,
+    "score": 0.300063
+  },
+  {
+    "id": "N02",
+    "status": "FOUND",
+    "video_id": "V1",
+    "time_s": 14.5,
+    "score": 0.281791
+  },
+  {
+    "id": "N03",
+    "status": "NOT_FOUND"
+  },
+  {
+    "id": "N04",
+    "status": "FOUND",
+    "video_id": "V2",
+    "time_s": 38.0,
+    "score": 0.277768
+  },
+  {
+    "id": "N05",
+    "status": "FOUND",
+    "video_id": "V2",
+    "time_s": 30.5,
+    "score": 0.307843
+  },
+  {
+    "id": "N06",
+    "status": "NOT_FOUND"
+  },
+  {
+    "id": "N07",
+    "status": "FOUND",
+    "video_id": "V3",
+    "time_s": 43.0,
+    "score": 0.339813
+  },
+  {
+    "id": "N08",
+    "status": "FOUND",
+    "video_id": "V3",
+    "time_s": 38.0,
+    "score": 0.305754
+  },
+  {
+    "id": "N09",
+    "status": "NOT_FOUND"
+  },
+  {
+    "id": "N10",
+    "status": "FOUND",
+    "video_id": "V4",
+    "time_s": 52.5,
+    "score": 0.329127
+  },
+  {
+    "id": "N11",
+    "status": "FOUND",
+    "video_id": "V4",
+    "time_s": 51.5,
+    "score": 0.319058
+  },
+  {
+    "id": "N12",
+    "status": "NOT_FOUND"
+  },
+  {
+    "id": "N13",
+    "status": "FOUND",
+    "video_id": "V4",
+    "time_s": 59.0,
+    "score": 0.344729
+  },
+  {
+    "id": "N14",
+    "status": "FOUND",
+    "video_id": "V4",
+    "time_s": 33.0,
+    "score": 0.320429
+  },
+  {
+    "id": "N15",
+    "status": "NOT_FOUND"
+  }
+]

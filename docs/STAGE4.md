@@ -4,9 +4,13 @@
 
 [Stage 3 comparison](../results/stage4/comparison.csv) · [First four improvements](../results/stage4/changes.jpg) · [Last two changes](../results/stage4/interaction.jpg) · [Final four](../results/stage4/new-queries.jpg) · [Posture sequences](../results/stage4/transitions.jpg)
 
+## Results with new questions
+
+The [broader search](GENERALIZATION.md) kept all 24 answers and improved 7/15 to 15/15 on questions used for debugging. It scored 9/16 on a separate test written after freezing the code. Both sets use the same videos. The sections below trace the earlier development steps.
+
 ## What went wrong
 
-CLIP ranks candidate frames. For supported phrases, hand-written English rules choose which positions or movements to check using Grounding DINO boxes in saved previews. Position and motion checks test up to five separated candidates. Other requests start with Stage 3 verification. IDs, filenames and fixed answers play no role.
+CLIP ranks candidate frames. For supported phrases, hand-written English rules choose which positions or movements to check using Grounding DINO boxes in saved previews. The initial position and motion checks tested up to five separated candidates. Other requests start with Stage 3 verification. IDs, filenames and fixed answers play no role.
 
 | Request | Observation and change |
 |---|---|
@@ -35,7 +39,8 @@ Apple M2 with CLIP on MPS and Grounding DINO on four CPU threads. Both builds pr
 | [Submitted Stage 3](../results/stage4/baseline/measurements.json) | 11.87 s | 23.11 s | 571.1 ms | 1,274.2 ms |
 | [Before interaction checks](../results/stage4/interaction/before/measurements.json) | 9.00 s | 30.70 s | 31.5 ms | 69.6 ms |
 | [With interaction checks](../results/stage4/measurements.json) | 8.38 s | 41.19 s | 32.1 ms | 81.4 ms |
+| [Broader search](../results/stage4/generalization/measurements.json) | 8.15 s | 38.64 s | 32.0 ms | 342.4 ms |
 
 Each process used local weights and identical query order. After one warm-up, we timed 72 calls over three passes, including text encoding, ranking and verification. We synchronized MPS at both boundaries. File output and rendering were excluded. System caches stayed intact. We used nearest-rank p95. First passes are single runs and sensitive to machine load.
 
-The extra checks raised first-pass detector calls from 46 to 65. Median repeat times rose from 48 to 518 ms for Q06 and 27 to 71 ms for Q19. Q06 still encodes object crops. The 96-entry cache holds raw proposals keyed by pixels, dimensions and labels. All 195 repeated detector calls hit. A fresh process starts empty. Answers and checks matched with reuse disabled. The earlier cache experiment measured [1,000.8 ms without reuse](../results/stage4/interaction/before/uncached/measurements.json) and [31.2 ms with it](../results/stage4/interaction/before/historical-cached.json) before adding interaction checks.
+In the initial interaction experiment, the extra checks raised first-pass detector calls from 46 to 65. Median repeat times rose from 48 to 518 ms for Q06 and 27 to 71 ms for Q19. Q06 still encodes object crops. The 96-entry cache holds raw proposals keyed by pixels, dimensions and labels. All 195 repeated detector calls hit. A fresh process starts empty. Answers and checks matched with reuse disabled. The earlier cache experiment measured [1,000.8 ms without reuse](../results/stage4/interaction/before/uncached/measurements.json) and [31.2 ms with it](../results/stage4/interaction/before/historical-cached.json) before adding interaction checks.
